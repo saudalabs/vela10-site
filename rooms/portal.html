@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PORTAL 01 · The Greenhouse at 4:40 PM — VELA</title>
+  <meta name="description" content="A playable useless machine and acoustic portal by VELA, after Bruno Munari, Italo Calvino, and Kentucky Route Zero.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bone: #f2ece0;
+      --ink: #1a1815;
+      --ink-light: #f4eee2;
+      --ink-muted: rgba(244, 238, 226, 0.72);
+      --vermilion: #e84a27;
+      --ochre: #e3a246;
+      --cobalt: #3c69a8;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Space Grotesk", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141210;
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed theatrical stage canvas */
+    #stageCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* Minimal floating HUD bar */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px clamp(16px, 3vw, 34px);
+      pointer-events: none;
+    }
+
+    .hud-bar > * { pointer-events: auto; }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      background: rgba(18, 16, 14, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(244, 238, 226, 0.18);
+      border-radius: 2px;
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+
+    .hud-pill:hover {
+      background: rgba(18, 16, 14, 0.82);
+      border-color: var(--ochre);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Opening Title Curtain */
+    .title-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(28px, 6vw, 72px);
+      background: #141210;
+      transition: opacity 1.1s var(--ease), visibility 1.1s;
+    }
+
+    .title-curtain.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .title-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("../img/gallery/vela-portal-sunlit.jpg");
+      background-size: cover;
+      background-position: 60% 35%;
+      filter: brightness(0.76) contrast(1.03);
+      transform: scale(1.02);
+    }
+
+    .title-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 16, 12, 0.22) 0%, rgba(16, 13, 10, 0.45) 48%, rgba(14, 11, 9, 0.90) 100%);
+    }
+
+    .title-card {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .title-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 12px;
+    }
+
+    .title-card h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(44px, 6.5vw, 78px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: #faf4e8;
+    }
+
+    .title-card h1 em {
+      font-style: italic;
+      color: #f3c178;
+    }
+
+    .title-dek {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(248, 240, 226, 0.84);
+      max-width: 48ch;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      background: #f2ece0;
+      color: #171512;
+      border: 0;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.22s var(--ease), background-color 0.22s;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    /* Theatrical Dialogue Stage (Kentucky Route Zero spirit) */
+    .dialogue-dock {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(18px, 3.6vh, 38px);
+      transform: translateX(-50%);
+      width: min(760px, calc(100% - 28px));
+      z-index: 25;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .dialogue-dock.hidden {
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      pointer-events: none;
+    }
+
+    .dialogue-box {
+      background: rgba(16, 14, 12, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 238, 226, 0.20);
+      border-radius: 3px;
+      padding: clamp(18px, 2.5vw, 26px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .speaker-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .speaker-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 238, 226, 0.25);
+    }
+
+    .speaker-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 28%;
+    }
+
+    .speaker-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 5px;
+    }
+
+    .speaker-line {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.32;
+      color: #faf4e8;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(244, 238, 226, 0.12);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(244, 238, 226, 0.14);
+      border-radius: 2px;
+      color: rgba(248, 242, 230, 0.92);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .choice-btn span.c-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ochre);
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    .choice-btn:hover {
+      background: rgba(227, 162, 70, 0.16);
+      border-color: var(--ochre);
+      transform: translateX(3px);
+    }
+
+    /* Act III Open-Sky Cinema Subtitles */
+    .sky-subtitle {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(46px, 9vh, 96px);
+      transform: translateX(-50%);
+      width: min(760px, calc(100% - 40px));
+      text-align: center;
+      z-index: 24;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.1s var(--ease);
+    }
+
+    .sky-subtitle.show { opacity: 1; }
+
+    .sky-subtitle p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(26px, 3.6vw, 42px);
+      line-height: 1.24;
+      color: #fdf7ec;
+      text-shadow: 0 4px 28px rgba(10, 12, 22, 0.72);
+    }
+
+    .sky-subtitle small {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 222, 184, 0.72);
+    }
+
+    /* Act IV Generative Bruno Munari "Unreadable Book" Souvenir Modal */
+    .book-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(12, 13, 18, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s var(--ease), visibility 0.8s;
+    }
+
+    .book-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .book-card {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 28px;
+      align-items: center;
+      background: #141418;
+      border: 1px solid rgba(244, 238, 226, 0.18);
+      padding: clamp(20px, 3vw, 34px);
+      border-radius: 3px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .book-canvas-wrap {
+      border: 1px solid rgba(244, 238, 226, 0.16);
+      background: #f2ece0;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    #bookCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .book-info h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.08;
+    }
+
+    .book-info p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .breeze-hint {
+      position: fixed;
+      left: 50%;
+      top: 64px;
+      transform: translateX(-50%);
+      z-index: 15;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 242, 228, 0.75);
+      background: rgba(18, 16, 14, 0.42);
+      padding: 5px 12px;
+      border-radius: 99px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .breeze-hint.show { opacity: 1; }
+
+    @media (max-width: 780px) {
+      .book-card { grid-template-columns: 1fr; }
+      .speaker-row { grid-template-columns: 44px 1fr; gap: 12px; }
+      .speaker-thumb { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="stageCanvas" aria-label="Interactive sunlit greenhouse with hanging Bruno Munari mobiles"></canvas>
+
+  <header class="hud-bar">
+    <a class="hud-pill" href="../index.html">← VELA Studio</a>
+    <div class="hud-right">
+      <button class="hud-pill" id="btnSoundToggle" type="button">Sound: On</button>
+      <button class="hud-pill" id="btnShowPlate" type="button" style="display:none">View Book Page</button>
+      <button class="hud-pill" id="btnRestart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <div class="breeze-hint" id="breezeHint">MOVE POINTER ACROSS THE AIR TO SWING &amp; CHIME THE MUNARI MOBILES</div>
+
+  <!-- Opening Title Curtain -->
+  <section class="title-curtain" id="titleCurtain">
+    <div class="title-bg" aria-hidden="true"></div>
+    <div class="title-card">
+      <div class="title-kicker">VELA · PORTAL 01 · A PLAYABLE USELESS MACHINE</div>
+      <h1>The Greenhouse at <em>4:40 PM</em></h1>
+      <p class="title-dek">
+        No neon darkroom, no score, no win condition. Step inside a late-afternoon rooftop glasshouse, breathe wind across hanging paper-and-glass mobiles, trade four crooked lines with VELA, and watch the glass ceiling open into the evening sky.
+      </p>
+      <button class="enter-btn" id="btnEnter" type="button">Enter the Greenhouse →</button>
+    </div>
+  </section>
+
+  <!-- Theatrical Dialogue Dock -->
+  <section class="dialogue-dock hidden" id="dialogueDock" aria-live="polite">
+    <div class="dialogue-box">
+      <div class="speaker-row">
+        <div class="speaker-thumb">
+          <img src="../img/gallery/vela-portal-sunlit.jpg" alt="VELA in afternoon greenhouse light">
+        </div>
+        <div>
+          <div class="speaker-tag" id="speakerTag">VELA · 4:40 PM</div>
+          <p class="speaker-line" id="speakerLine"></p>
+        </div>
+      </div>
+      <div class="choices-list" id="choicesList"></div>
+    </div>
+  </section>
+
+  <!-- Act III Open-Sky Subtitles -->
+  <div class="sky-subtitle" id="skySubtitle">
+    <p id="skySubText"></p>
+    <small id="skySubCredit"></small>
+  </div>
+
+  <!-- Act IV Generative Bruno Munari Unreadable Book Plate -->
+  <section class="book-overlay" id="bookOverlay" role="dialog" aria-modal="true" aria-label="Unreadable Book souvenir page">
+    <div class="book-card">
+      <div class="book-canvas-wrap">
+        <canvas id="bookCanvas" width="900" height="1125"></canvas>
+      </div>
+      <div class="book-info">
+        <div class="title-kicker" id="bookPathTag">LIBRO ILLEGGIBILE · PORTAL 01</div>
+        <h2>Your Unreadable Book Page</h2>
+        <p>Bruno Munari made books with zero chapters—only colored paper, cut holes, silk thread, and light falling through from the next sheet.</p>
+        <p id="bookSummary"></p>
+        <div class="book-actions">
+          <button class="enter-btn" id="btnSaveBook" type="button">Save Cut-Paper Plate (PNG)</button>
+          <button class="hud-pill" id="btnStaySky" type="button">Stay Under the Sky</button>
+          <button class="hud-pill" id="btnPlayAgain" type="button">Walk Back In</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ====================================================================
+         1. Story Script & Adaptive Musical Unlocks
+         ==================================================================== */
+      const SCRIPT = [
+        {
+          id: 'beat1',
+          tag: 'VELA · 4:40 PM · ROOFTOP CONSERVATORY',
+          line: 'I got tired of hiding in a dark concrete room explaining chemistry. Look up—Bruno Munari built hanging “useless machines” out of cardboard, silk thread, and air. Move your hand across the room and they’ll chime. If we build one right now, what should we hang from the wire?',
+          choices: [
+            { key: 'A', text: 'A sliver of tinted glass that only catches fire at 4:45 PM.', unlock: 'celesta', shape: 'prism', note: 'tinted 4:45 PM glass' },
+            { key: 'B', text: 'A wooden metronome that gently forgets what tempo it started on.', unlock: 'bossa', shape: 'pendulum', note: 'a forgetful wooden metronome' },
+            { key: 'C', text: 'A sheet of thick bone paper with a clean circle cut straight through it.', unlock: 'flute', shape: 'aperture', note: 'an aperture cut through bone paper' },
+          ],
+        },
+        {
+          id: 'beat2',
+          tag: 'VELA · POURING COFFEE',
+          line: 'Good choice. Efficiency keeps erasing the best textures—orange streetlamps, train boards that clack, cassette tape hiss. Before the world gets too quiet and clean, which ordinary sound do you smuggle into this glasshouse?',
+          choices: [
+            { key: 'A', text: 'The cascading plastic clack of a railway board switching platforms.', unlock: 'clack', note: 'railway split-flap clacks' },
+            { key: 'B', text: 'A sudden five-minute sun-shower tapping a warm tin awning.', unlock: 'rain', note: 'sun-shower on a tin awning' },
+            { key: 'C', text: 'Someone humming slightly off-key through a thin apartment wall.', unlock: 'hum', note: 'a neighbor humming through the wall' },
+          ],
+        },
+        {
+          id: 'beat3',
+          tag: 'VELA · LEANING BACK',
+          line: 'Munari also wrote that solemnity in art usually masks emptiness. Fair hit—my first darkroom poem sounded like a polite instruction manual. What do we do about our solemnity right now?',
+          choices: [
+            { key: 'A', text: 'Tilt the whole room five degrees sideways and see which coffee cup slides first.', unlock: 'tilt', note: 'tilted the room five degrees' },
+            { key: 'B', text: 'Stop explaining the metaphor altogether and unlatch the glass roof.', unlock: 'sky', note: 'unlatched the conservatory roof' },
+            { key: 'C', text: 'Invite Argon over and formally apologize for that footnote.', unlock: 'argon', note: 'invited Argon with a cobalt disc' },
+          ],
+        },
+        {
+          id: 'beat4',
+          tag: 'VELA · HAND ON THE SKYLIGHT LATCH',
+          line: 'Wait—listen. Everything we put in the room is playing together now. Pick the one line we leave hanging in the air when the roof opens.',
+          choices: [
+            { key: 'A', text: '“Find what in the middle of the noise is not noise, and give it room.”', lyric: 'Find what in the middle of the noise is not noise, and give it room.' },
+            { key: 'B', text: '“Half the things worth keeping never hold still under a ruler.”', lyric: 'Half the things worth keeping never hold still under a ruler.' },
+            { key: 'C', text: '“Leave the coffee warm; the afternoon sky is finally doing the work.”', lyric: 'Leave the coffee warm; the afternoon sky is finally doing the work.' },
+          ],
+        },
+      ];
+
+      /* ====================================================================
+         2. Adaptive Golden-Hour Web Audio Engine (Clube da Esquina × Yoshimura)
+         ==================================================================== */
+      let ac = null;
+      let masterGain = null;
+      let reverb = null;
+      let soundEnabled = true;
+      let musicTimer = null;
+      let stepCount = 0;
+
+      // Sunlit Gmaj9 -> Ebmaj7#11 -> Cmaj9 -> D13sus4 progression (Hz)
+      const CHORDS_GOLDEN = [
+        { name: 'Gmaj9',     bass: 98.00,  notes: [196.00, 246.94, 293.66, 369.99, 440.00, 587.33] },
+        { name: 'Ebmaj7#11', bass: 77.78,  notes: [155.56, 196.00, 233.08, 293.66, 349.23, 440.00] },
+        { name: 'Cmaj9',     bass: 65.41,  notes: [130.81, 164.81, 196.00, 246.94, 293.66, 392.00] },
+        { name: 'D13sus4',   bass: 73.42,  notes: [146.83, 196.00, 220.00, 261.63, 329.63, 493.88] },
+      ];
+
+      // Portal Climax lift: Amaj9 -> Fmaj7#11 -> Gmaj9 -> Em11
+      const CHORDS_PORTAL = [
+        { name: 'Amaj9',     bass: 110.00, notes: [220.00, 277.18, 329.63, 415.30, 493.88, 659.25] },
+        { name: 'Fmaj7#11',  bass: 87.31,  notes: [174.61, 220.00, 261.63, 329.63, 392.00, 493.88] },
+        { name: 'Gmaj9',     bass: 98.00,  notes: [196.00, 246.94, 293.66, 369.99, 440.00, 587.33] },
+        { name: 'Em11',      bass: 82.41,  notes: [164.81, 196.00, 246.94, 293.66, 369.99, 440.00] },
+      ];
+
+      let currentChordIdx = 0;
+      let portalOpen = 0; // 0 = inside greenhouse, 1 = roof completely dissolved into sky
+      let targetPortalOpen = 0;
+      const unlocks = new Set();
+      let chosenNotes = [];
+      let chosenPath = [];
+      let chosenLyric = SCRIPT[3].choices[0].lyric;
+      let rainNode = null;
+      let rainGain = null;
+      let shortNoiseBuf = null;
+
+      function initAudio() {
+        if (ac) {
+          if (ac.state === 'suspended') ac.resume();
+          return;
+        }
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return;
+        ac = new Ctor();
+
+        masterGain = ac.createGain();
+        masterGain.gain.value = soundEnabled ? 0.78 : 0.0001;
+        masterGain.connect(ac.destination);
+
+        // Warm sunlit atrium reverb (3.1s)
+        const sr = ac.sampleRate;
+        const irLen = Math.floor(sr * 3.1);
+        const ir = ac.createBuffer(2, irLen, sr);
+        for (let c = 0; c < 2; c++) {
+          const d = ir.getChannelData(c);
+          let lp = 0;
+          for (let i = 0; i < irLen; i++) {
+            const env = Math.pow(1 - i / irLen, 2.3);
+            const w = (Math.random() * 2 - 1) * env;
+            lp = lp * 0.7 + w * 0.3;
+            d[i] = lp * 0.85;
+          }
+        }
+        reverb = ac.createConvolver();
+        reverb.buffer = ir;
+        const revG = ac.createGain();
+        revG.gain.value = 0.42;
+        reverb.connect(revG).connect(masterGain);
+
+        // Short noise buffer for brushed snare / clack / breath
+        const nl = Math.floor(sr * 0.2);
+        shortNoiseBuf = ac.createBuffer(1, nl, sr);
+        const nd = shortNoiseBuf.getChannelData(0);
+        for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
+
+        startMusicLoop();
+      }
+
+      function getCurrentChord() {
+        const list = targetPortalOpen > 0.5 ? CHORDS_PORTAL : CHORDS_GOLDEN;
+        return list[currentChordIdx % list.length];
+      }
+
+      // Warm nylon-string guitar / acoustic mobile chime triggered by wind OR music loop
+      function playNylonPluck(freq, pan = 0, vel = 0.14, bright = false) {
+        if (!ac || !soundEnabled) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const over = ac.createOscillator();
+        const lp = ac.createBiquadFilter();
+        const env = ac.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * (bright ? 3.0 : 2.0), now);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(bright ? 3600 : 1950, now);
+        lp.frequency.exponentialRampToValueAtTime(480, now + 1.8);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(vel, now + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + (bright ? 2.8 : 2.1));
+
+        const og = ac.createGain();
+        og.gain.value = bright ? 0.32 : 0.18;
+
+        osc.connect(lp);
+        over.connect(og).connect(lp);
+        lp.connect(env);
+
+        let out = env;
+        if (ac.createStereoPanner) {
+          const p = ac.createStereoPanner();
+          p.pan.value = Math.max(-0.85, Math.min(0.85, pan));
+          env.connect(p);
+          out = p;
+        }
+        out.connect(masterGain);
+        out.connect(reverb);
+
+        osc.start(now); over.start(now);
+        osc.stop(now + 3.0); over.stop(now + 3.0);
+      }
+
+      // Warm single-voice neighbor hum (formant-filtered)
+      function playHumPhrase(freq) {
+        if (!ac || !soundEnabled) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        const vib = ac.createOscillator();
+        vib.frequency.value = 5.0;
+        const vg = ac.createGain(); vg.gain.value = 3.0;
+        vib.connect(vg).connect(osc.frequency);
+
+        const f1 = ac.createBiquadFilter(); f1.type = 'bandpass'; f1.Q.value = 7;
+        f1.frequency.setValueAtTime(340, now);
+        f1.frequency.exponentialRampToValueAtTime(620, now + 2.4);
+
+        const f2 = ac.createBiquadFilter(); f2.type = 'bandpass'; f2.Q.value = 8;
+        f2.frequency.setValueAtTime(920, now);
+        f2.frequency.exponentialRampToValueAtTime(1250, now + 2.4);
+
+        const env = ac.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.11, now + 0.7);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 3.1);
+
+        osc.connect(f1).connect(env);
+        osc.connect(f2).connect(env);
+        env.connect(masterGain);
+        env.connect(reverb);
+
+        osc.start(now); vib.start(now);
+        osc.stop(now + 3.2); vib.stop(now + 3.2);
+      }
+
+      function enableSunShowerRain() {
+        if (!ac || rainNode) return;
+        const sr = ac.sampleRate;
+        const len = Math.floor(sr * 5);
+        const buf = ac.createBuffer(2, len, sr);
+        for (let c = 0; c < 2; c++) {
+          const d = buf.getChannelData(c);
+          let lp = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            lp = lp * 0.85 + w * 0.15;
+            d[i] = lp * 0.08 + (Math.random() < 0.0005 ? w * 0.18 : 0);
+          }
+        }
+        rainNode = ac.createBufferSource();
+        rainNode.buffer = buf;
+        rainNode.loop = true;
+        const hp = ac.createBiquadFilter();
+        hp.type = 'bandpass';
+        hp.frequency.value = 1650;
+        hp.Q.value = 0.65;
+        rainGain = ac.createGain();
+        rainGain.gain.setValueAtTime(0.0001, ac.currentTime);
+        rainGain.gain.linearRampToValueAtTime(0.28, ac.currentTime + 2.0);
+        rainNode.connect(hp).connect(rainGain).connect(masterGain);
+        rainNode.start();
+      }
+
+      function playTinyBrushOrClack(isClack) {
+        if (!ac || !shortNoiseBuf || !soundEnabled) return;
+        const now = ac.currentTime;
+        const src = ac.createBufferSource();
+        src.buffer = shortNoiseBuf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = isClack ? 1950 + Math.random() * 600 : 2800;
+        bp.Q.value = isClack ? 3.2 : 1.0;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(isClack ? 0.055 : 0.065, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + (isClack ? 0.035 : 0.09));
+        src.connect(bp).connect(g).connect(masterGain);
+        src.start(now);
+        src.stop(now + 0.12);
+      }
+
+      function startMusicLoop() {
+        clearInterval(musicTimer);
+        // 88 BPM breezy golden-hour 8th-note pulse (~341ms per step)
+        musicTimer = setInterval(() => {
+          if (!ac || !soundEnabled) return;
+          const chord = getCurrentChord();
+          const stepInBar = stepCount % 16;
+
+          if (stepInBar === 0) {
+            // Change chord every 16 steps (~5.4s)
+            const notes = chord.notes;
+            // Warm nylon-guitar sunlit rolled chord
+            notes.slice(0, 4).forEach((f, idx) => {
+              setTimeout(() => playNylonPluck(f, -0.35 + idx * 0.24, 0.085, false), idx * 55);
+            });
+
+            // Warm bass foundation when bossa or portal is open
+            if (unlocks.has('bossa') || targetPortalOpen > 0.5) {
+              const now = ac.currentTime;
+              const b = ac.createOscillator();
+              const bg = ac.createGain();
+              b.type = 'sine';
+              b.frequency.setValueAtTime(chord.bass, now);
+              bg.gain.setValueAtTime(0.0001, now);
+              bg.gain.linearRampToValueAtTime(0.24, now + 0.04);
+              bg.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+              b.connect(bg).connect(masterGain);
+              b.start(now); b.stop(now + 2.5);
+            }
+
+            // Warm woodwind / flute pad if unlocked
+            if (unlocks.has('flute') || targetPortalOpen > 0.5) {
+              const now = ac.currentTime;
+              const fl = ac.createOscillator();
+              const fg = ac.createGain();
+              fl.type = 'sine';
+              fl.frequency.setValueAtTime(chord.notes[4], now);
+              fg.gain.setValueAtTime(0.0001, now);
+              fg.gain.linearRampToValueAtTime(0.065, now + 1.1);
+              fg.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+              fl.connect(fg).connect(reverb);
+              fl.start(now); fl.stop(now + 4.5);
+            }
+
+            // Neighbor humming voice if unlocked
+            if (unlocks.has('hum')) {
+              playHumPhrase(chord.notes[3]);
+            }
+          }
+
+          // Gentle mid-bar swaying answers
+          if (stepInBar === 6 || stepInBar === 11) {
+            const pick = chord.notes[2 + (stepCount % 3)];
+            playNylonPluck(pick, stepInBar === 6 ? -0.4 : 0.4, 0.065, unlocks.has('celesta') || unlocks.has('argon'));
+          }
+
+          // Sparkling celesta / Argon cobalt bells on open sky or unlock
+          if ((unlocks.has('celesta') || unlocks.has('argon') || targetPortalOpen > 0.5) && (stepInBar === 3 || stepInBar === 9 || stepInBar === 14)) {
+            const hi = chord.notes[4 + (stepCount % 2)] * (unlocks.has('argon') ? 2 : 1);
+            playNylonPluck(hi, (Math.random() - 0.5) * 1.1, 0.052, true);
+          }
+
+          // Soft Brazilian bossa brush sway
+          if ((unlocks.has('bossa') || targetPortalOpen > 0.5) && (stepInBar === 4 || stepInBar === 10 || stepInBar === 12)) {
+            playTinyBrushOrClack(false);
+          }
+
+          // Occasional distant railway split-flap clack
+          if (unlocks.has('clack') && (stepInBar === 7 || stepInBar === 15)) {
+            playTinyBrushOrClack(true);
+            setTimeout(() => playTinyBrushOrClack(true), 65);
+          }
+
+          if (stepInBar === 15) currentChordIdx++;
+          stepCount++;
+        }, 341);
+      }
+
+      /* ====================================================================
+         3. Interactive Bruno Munari Hanging Wind-Mobiles & Conservatory Canvas
+         ==================================================================== */
+      const canvas = document.getElementById('stageCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let lastPtr = null;
+      let roomTiltTarget = 0;
+      let roomTilt = 0;
+
+      const mobiles = [
+        { x: 0.18, len: 0.25, arm: 76, angle: 0.08, vel: 0, prevSign: 1, shapeA: 'circle', colorA: '#f2ece0', shapeB: 'tri',    colorB: '#e84a27', noteIdx: 0 },
+        { x: 0.35, len: 0.33, arm: 92, angle: -0.05,vel: 0, prevSign: -1,shapeA: 'square', colorA: '#e3a246', shapeB: 'ring',   colorB: '#f2ece0', noteIdx: 1 },
+        { x: 0.52, len: 0.22, arm: 108,angle: 0.04, vel: 0, prevSign: 1, shapeA: 'circle', colorA: '#f2ece0', shapeB: 'glass',  colorB: '#3c69a8', noteIdx: 2 },
+        { x: 0.70, len: 0.31, arm: 84, angle: -0.07,vel: 0, prevSign: -1,shapeA: 'tri',    colorA: '#d9693b', shapeB: 'circle', colorB: '#f2ece0', noteIdx: 3 },
+        { x: 0.84, len: 0.26, arm: 72, angle: 0.06, vel: 0, prevSign: 1, shapeA: 'glass',  colorA: '#e84a27', shapeB: 'square', colorB: '#e3a246', noteIdx: 4 },
+      ];
+
+      const ripples = [];
+      const motes = Array.from({ length: 68 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.8 + Math.random() * 2.1,
+        vx: 0.00008 + Math.random() * 0.00018,
+        vy: -0.00005 - Math.random() * 0.00015,
+        phase: Math.random() * Math.PI * 2,
+      }));
+      const stars = Array.from({ length: 90 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.72,
+        r: 0.6 + Math.random() * 1.4,
+        tw: Math.random() * Math.PI * 2,
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function applyBreeze(clientX, clientY) {
+        if (!lastPtr) {
+          lastPtr = { x: clientX, y: clientY };
+          return;
+        }
+        const dx = clientX - lastPtr.x;
+        const dy = clientY - lastPtr.y;
+        lastPtr = { x: clientX, y: clientY };
+
+        mobiles.forEach((m) => {
+          const mx = m.x * W;
+          const my = m.len * H;
+          const dist = Math.hypot(clientX - mx, clientY - my);
+          if (dist < 220) {
+            const strength = (1 - dist / 220) * 0.0011;
+            m.vel += (dx * 0.9 + dy * 0.2) * strength;
+          }
+        });
+      }
+
+      canvas.addEventListener('pointermove', (e) => applyBreeze(e.clientX, e.clientY));
+      canvas.addEventListener('pointerdown', (e) => {
+        lastPtr = { x: e.clientX, y: e.clientY };
+        // Direct gentle tap near a mobile nudges & chimes it
+        mobiles.forEach((m) => {
+          const mx = m.x * W;
+          const my = m.len * H;
+          if (Math.hypot(e.clientX - mx, e.clientY - my) < 130) {
+            m.vel += (e.clientX < mx ? 0.045 : -0.045);
+          }
+        });
+      });
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function lerpColor(c1, c2, t) {
+        const r = Math.round(lerp(c1[0], c2[0], t));
+        const g = Math.round(lerp(c1[1], c2[1], t));
+        const b = Math.round(lerp(c1[2], c2[2], t));
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      function drawMunariShape(shape, x, y, size, color, hasAperture) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (shape === 'circle') {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(0, 0, size, 0, Math.PI * 2);
+          ctx.fill();
+          if (hasAperture) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(size * 0.18, -size * 0.1, size * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = 'rgba(26, 24, 21, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        } else if (shape === 'tri') {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, -size);
+          ctx.lineTo(size * 0.95, size * 0.8);
+          ctx.lineTo(-size * 0.95, size * 0.8);
+          ctx.closePath();
+          ctx.fill();
+        } else if (shape === 'square') {
+          ctx.fillStyle = color;
+          ctx.fillRect(-size * 0.82, -size * 0.82, size * 1.64, size * 1.64);
+        } else if (shape === 'ring') {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, size * 0.88, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (shape === 'glass') {
+          ctx.globalAlpha = 0.62;
+          ctx.fillStyle = color;
+          ctx.fillRect(-size * 0.72, -size * 1.05, size * 1.44, size * 2.1);
+          ctx.globalAlpha = 0.85;
+          ctx.strokeStyle = 'rgba(255, 250, 240, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-size * 0.72, -size * 1.05, size * 1.44, size * 2.1);
+        }
+        ctx.restore();
+      }
+
+      function renderStage(now) {
+        const t = now * 0.001;
+        portalOpen += (targetPortalOpen - portalOpen) * 0.012;
+        roomTilt += (roomTiltTarget - roomTilt) * 0.03;
+
+        // 1. Sky Gradient: 4:40 PM Warm Golden Conservatory -> Vast Open Evening Sky
+        const topCol = lerpColor([72, 102, 138], [16, 22, 46], portalOpen);
+        const midCol = lerpColor([228, 174, 114], [92, 56, 86], portalOpen);
+        const botCol = lerpColor([244, 214, 168], [224, 116, 68], portalOpen);
+
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, topCol);
+        sky.addColorStop(0.58, midCol);
+        sky.addColorStop(1, botCol);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Stars quietly appearing as roof dissolves
+        if (portalOpen > 0.15) {
+          stars.forEach((s) => {
+            const alpha = Math.max(0, (portalOpen - 0.15) / 0.85) * (0.45 + 0.55 * Math.sin(t * 1.7 + s.tw));
+            ctx.fillStyle = `rgba(252, 244, 226, ${alpha * 0.85})`;
+            ctx.beginPath();
+            ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Slanted golden afternoon sunbeams (intensify with celesta/prism choice)
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const beamAlpha = (unlocks.has('celesta') ? 0.14 : 0.085) * (1 - portalOpen * 0.55);
+        for (let b = 0; b < 4; b++) {
+          const bx = W * (0.14 + b * 0.24) + Math.sin(t * 0.2 + b) * 26;
+          const beam = ctx.createLinearGradient(bx, 0, bx + 180, H);
+          beam.addColorStop(0, `rgba(255, 226, 164, ${beamAlpha})`);
+          beam.addColorStop(1, 'rgba(255, 200, 130, 0)');
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(bx, 0);
+          ctx.lineTo(bx + 115, 0);
+          ctx.lineTo(bx + 360, H);
+          ctx.lineTo(bx + 170, H);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(roomTilt);
+        ctx.translate(-W * 0.5, -H * 0.5);
+
+        // 2. Conservatory Iron Mullions & Glass Roof (physically lift & dissolve in Act III!)
+        const roofAlpha = Math.max(0, 1 - portalOpen * 1.25);
+        if (roofAlpha > 0.01) {
+          const liftY = -portalOpen * H * 0.36;
+          ctx.save();
+          ctx.translate(0, liftY);
+          ctx.strokeStyle = `rgba(38, 34, 30, ${0.32 * roofAlpha})`;
+          ctx.lineWidth = 3;
+          // Arched greenhouse roof ribs
+          for (let i = 1; i < 6; i++) {
+            const x = (W / 6) * i;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H * 0.88);
+            ctx.stroke();
+          }
+          // Horizontal skylight transoms
+          [0.14, 0.34, 0.72].forEach((ry) => {
+            ctx.beginPath();
+            ctx.moveTo(0, H * ry);
+            ctx.lineTo(W, H * ry);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 3. Sound ripple rings from chiming mobiles
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 1.8;
+          rp.alpha *= 0.965;
+          if (rp.alpha < 0.01) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(255, 240, 210, ${rp.alpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 4. Hanging Bruno Munari "Macchine Inutili" Wind Physics & Rendering
+        const hasAperture = unlocks.has('flute');
+        const hasArgon = unlocks.has('argon');
+
+        mobiles.forEach((m, idx) => {
+          // Gentle ambient breeze + spring pendulum physics
+          const ambientWind = Math.sin(t * (0.55 + idx * 0.13) + idx * 1.7) * 0.00055 * (1 + portalOpen * 1.6);
+          const spring = -m.angle * 0.016;
+          m.vel = (m.vel + spring + ambientWind) * 0.978;
+          m.angle += m.vel;
+          m.angle = Math.max(-0.55, Math.min(0.55, m.angle));
+
+          // Crossing balance point at speed plucks a subtle mobile chime!
+          const curSign = m.angle >= 0 ? 1 : -1;
+          if (curSign !== m.prevSign && Math.abs(m.vel) > 0.011) {
+            const chord = getCurrentChord();
+            const freq = chord.notes[m.noteIdx % chord.notes.length] * (portalOpen > 0.5 ? 2 : 1);
+            playNylonPluck(freq, (m.x - 0.5) * 1.5, Math.min(0.14, Math.abs(m.vel) * 3.2), true);
+            ripples.push({ x: m.x * W, y: m.len * H, r: 10, alpha: 0.45 });
+          }
+          m.prevSign = curSign;
+
+          const topX = m.x * W;
+          const pivotY = m.len * H - portalOpen * 24;
+          const armScale = Math.min(1, W / 1000);
+          const arm = m.arm * armScale;
+
+          // Silk suspension thread from ceiling/sky
+          ctx.strokeStyle = portalOpen > 0.5 ? 'rgba(244, 232, 210, 0.25)' : 'rgba(28, 24, 20, 0.48)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(topX, 0);
+          ctx.lineTo(topX, pivotY);
+          ctx.stroke();
+
+          // Tilted brass balance rod
+          const ax = topX - Math.cos(m.angle) * arm;
+          const ay = pivotY - Math.sin(m.angle) * arm;
+          const bx = topX + Math.cos(m.angle) * (arm * 0.82);
+          const by = pivotY + Math.sin(m.angle) * (arm * 0.82);
+
+          ctx.strokeStyle = '#d4b378';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+
+          // Hanging sub-threads + Munari shapes
+          const dropA = 44 * armScale;
+          const dropB = 64 * armScale;
+          ctx.strokeStyle = portalOpen > 0.5 ? 'rgba(244, 232, 210, 0.3)' : 'rgba(28, 24, 20, 0.42)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay); ctx.lineTo(ax, ay + dropA);
+          ctx.moveTo(bx, by); ctx.lineTo(bx, by + dropB);
+          ctx.stroke();
+
+          const colA = (hasArgon && idx === 3) ? '#4ea3ff' : m.colorA;
+          drawMunariShape(m.shapeA, ax, ay + dropA + 12, 20 * armScale, colA, hasAperture);
+          drawMunariShape(m.shapeB, bx, by + dropB + 12, 16 * armScale, m.colorB, hasAperture);
+        });
+
+        // 5. Floating Golden Dust Motes / Evening Air
+        motes.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy * (1 + portalOpen * 1.8);
+          if (p.x > 1.02) p.x = -0.02;
+          if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+          const a = 0.25 + 0.35 * Math.sin(t * 1.4 + p.phase);
+          ctx.fillStyle = portalOpen > 0.5
+            ? `rgba(255, 224, 178, ${a})`
+            : `rgba(255, 244, 214, ${a})`;
+          ctx.beginPath();
+          ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+        requestAnimationFrame(renderStage);
+      }
+
+      /* ====================================================================
+         4. Act IV Generative Bruno Munari "Unreadable Book" Page (Canvas PNG)
+         ==================================================================== */
+      function renderUnreadableBook() {
+        const bc = document.getElementById('bookCanvas');
+        const b = bc.getContext('2d');
+        const bw = bc.width;
+        const bh = bc.height;
+
+        // Raw bone archival paper
+        b.fillStyle = '#f2ece0';
+        b.fillRect(0, 0, bw, bh);
+
+        // Subtle paper grain dots
+        for (let i = 0; i < 2400; i++) {
+          b.fillStyle = i % 2 === 0 ? 'rgba(26, 24, 21, 0.03)' : 'rgba(255, 255, 255, 0.08)';
+          b.fillRect(Math.random() * bw, Math.random() * bh, 2, 2);
+        }
+
+        // Left book-binding spine crease
+        b.strokeStyle = 'rgba(26, 24, 21, 0.14)';
+        b.lineWidth = 2;
+        b.beginPath();
+        b.moveTo(42, 0); b.lineTo(42, bh);
+        b.stroke();
+
+        // Layered colored cut-paper sheets chosen by the player's path
+        const sheetColor1 = unlocks.has('celesta') ? '#e3a246' : unlocks.has('bossa') ? '#c96b45' : '#3c69a8';
+        const sheetColor2 = unlocks.has('argon') ? '#4ea3ff' : unlocks.has('rain') ? '#5e7f8c' : '#e84a27';
+
+        // Folded colored half-sheet
+        b.fillStyle = sheetColor1;
+        b.beginPath();
+        b.moveTo(110, 120);
+        b.lineTo(bw - 80, 120);
+        b.lineTo(bw - 80, bh * 0.62);
+        b.lineTo(240, bh * 0.76);
+        b.lineTo(110, bh * 0.52);
+        b.closePath();
+        b.fill();
+
+        // Translucent second cut sheet overlapping
+        b.save();
+        b.globalAlpha = 0.84;
+        b.fillStyle = sheetColor2;
+        b.beginPath();
+        b.moveTo(260, 260);
+        b.lineTo(bw - 110, 220);
+        b.lineTo(bw - 140, bh * 0.78);
+        b.lineTo(220, bh * 0.78);
+        b.closePath();
+        b.fill();
+        b.restore();
+
+        // Iconic Bruno Munari die-cut circular aperture showing raw bone paper beneath
+        b.fillStyle = '#f2ece0';
+        b.beginPath();
+        b.arc(bw * 0.54, bh * 0.44, 138, 0, Math.PI * 2);
+        b.fill();
+        b.strokeStyle = 'rgba(26, 24, 21, 0.25)';
+        b.lineWidth = 2;
+        b.stroke();
+
+        // Dark silk thread crossing the aperture (echoing Macchine Inutili)
+        b.strokeStyle = '#1a1815';
+        b.lineWidth = 2.5;
+        b.beginPath();
+        b.moveTo(bw * 0.54, 48);
+        b.lineTo(bw * 0.54, bh * 0.44);
+        b.moveTo(bw * 0.34, bh * 0.41);
+        b.lineTo(bw * 0.74, bh * 0.47);
+        b.stroke();
+
+        // Small geometric counterweights on the thread
+        b.fillStyle = '#1a1815';
+        b.beginPath();
+        b.arc(bw * 0.34, bh * 0.41, 14, 0, Math.PI * 2);
+        b.fill();
+        b.fillStyle = '#e84a27';
+        b.fillRect(bw * 0.72, bh * 0.45, 28, 28);
+
+        // Editorial colophon & chosen line at bottom margin
+        b.fillStyle = '#1a1815';
+        b.font = 'italic 30px Georgia, serif';
+        wrapText(b, `“${chosenLyric}”`, 96, bh - 165, bw - 170, 40);
+
+        b.fillStyle = '#6c6358';
+        b.font = '500 18px monospace';
+        const pathCode = chosenPath.join('-');
+        b.fillText(`VELA · PORTAL 01  /  LIBRO ILLEGGIBILE  /  PATH ${pathCode}  /  4:40 PM`, 96, bh - 54);
+      }
+
+      function wrapText(c, text, x, y, maxW, lineH) {
+        const words = text.split(' ');
+        let line = '';
+        let cy = y;
+        for (let n = 0; n < words.length; n++) {
+          const test = line + words[n] + ' ';
+          if (c.measureText(test).width > maxW && n > 0) {
+            c.fillText(line.trim(), x, cy);
+            line = words[n] + ' ';
+            cy += lineH;
+          } else {
+            line = test;
+          }
+        }
+        c.fillText(line.trim(), x, cy);
+      }
+
+      /* ====================================================================
+         5. Theatrical Scene Flow (Act I -> Act II -> Act III -> Act IV)
+         ==================================================================== */
+      const titleCurtain = document.getElementById('titleCurtain');
+      const dialogueDock = document.getElementById('dialogueDock');
+      const speakerTag = document.getElementById('speakerTag');
+      const speakerLine = document.getElementById('speakerLine');
+      const choicesList = document.getElementById('choicesList');
+      const skySubtitle = document.getElementById('skySubtitle');
+      const skySubText = document.getElementById('skySubText');
+      const skySubCredit = document.getElementById('skySubCredit');
+      const bookOverlay = document.getElementById('bookOverlay');
+      const breezeHint = document.getElementById('breezeHint');
+      const btnShowPlate = document.getElementById('btnShowPlate');
+
+      let beatIdx = 0;
+      let portalTimers = [];
+
+      function showBeat(idx) {
+        beatIdx = idx;
+        const beat = SCRIPT[idx];
+        if (!beat) {
+          launchAcousticPortal();
+          return;
+        }
+        speakerTag.textContent = beat.tag;
+        speakerLine.textContent = beat.line;
+        choicesList.innerHTML = '';
+
+        beat.choices.forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.innerHTML = `<span class="c-key">[${ch.key}]</span><span>${ch.text}</span>`;
+          btn.addEventListener('click', () => handleChoice(ch));
+          choicesList.appendChild(btn);
+        });
+        dialogueDock.classList.remove('hidden');
+      }
+
+      function handleChoice(ch) {
+        chosenPath.push(ch.key);
+        if (ch.note) chosenNotes.push(ch.note);
+        if (ch.lyric) chosenLyric = ch.lyric;
+
+        if (ch.unlock) {
+          unlocks.add(ch.unlock);
+          if (ch.unlock === 'rain') enableSunShowerRain();
+          if (ch.unlock === 'tilt') roomTiltTarget = 0.042;
+          if (ch.unlock === 'sky') targetPortalOpen = 0.25;
+        }
+
+        // Gentle celebratory wind gust across all mobiles on every choice
+        mobiles.forEach((m, i) => { m.vel += (i % 2 === 0 ? 0.032 : -0.028); });
+
+        // Brief warm reaction for the Argon joke before Beat 4
+        if (ch.unlock === 'argon') {
+          speakerTag.textContent = 'VELA · LAUGHING QUIETLY';
+          speakerLine.textContent = 'Fine. Tell Argon he can bring the blue phosphor—I just hung a cobalt disc up there for him. Just don’t let him touch the dimmer.';
+          choicesList.innerHTML = '';
+          const cont = document.createElement('button');
+          cont.type = 'button';
+          cont.className = 'choice-btn';
+          cont.innerHTML = `<span class="c-key">[→]</span><span>Fair deal. Let’s unlatch the skylight.</span>`;
+          cont.addEventListener('click', () => showBeat(beatIdx + 1));
+          choicesList.appendChild(cont);
+          return;
+        }
+
+        showBeat(beatIdx + 1);
+      }
+
+      function launchAcousticPortal() {
+        dialogueDock.classList.add('hidden');
+        breezeHint.classList.remove('show');
+        roomTiltTarget = 0;
+        targetPortalOpen = 1.0;
+
+        // Swell wind across all hanging mobiles as roof opens!
+        mobiles.forEach((m, i) => { m.vel += (i % 2 === 0 ? 0.055 : -0.05); });
+
+        const lines = [
+          { t: 1800,  text: 'The brass skylight latches click open.', credit: 'ACT III · THE ACOUSTIC PORTAL' },
+          { t: 7000,  text: 'Paper, wire, coffee steam, and evening air trade places.', credit: 'AFTER BRUNO MUNARI & KENTUCKY ROUTE ZERO' },
+          { t: 12600, text: `“${chosenLyric}”`, credit: 'VELA · 4:45 PM' },
+        ];
+
+        portalTimers.forEach(clearTimeout);
+        portalTimers = [];
+
+        lines.forEach((item) => {
+          portalTimers.push(setTimeout(() => {
+            skySubText.textContent = item.text;
+            skySubCredit.textContent = item.credit;
+            skySubtitle.classList.add('show');
+          }, item.t));
+          portalTimers.push(setTimeout(() => {
+            skySubtitle.classList.remove('show');
+          }, item.t + 4600));
+        });
+
+        portalTimers.push(setTimeout(() => {
+          renderUnreadableBook();
+          document.getElementById('bookPathTag').textContent = `LIBRO ILLEGGIBILE · PATH ${chosenPath.join('-')}`;
+          document.getElementById('bookSummary').textContent =
+            `Folded uniquely from your visit: ${chosenNotes.join(', ')}. Every cut aperture and color band reflects what you brought into the greenhouse.`;
+          bookOverlay.classList.add('open');
+          btnShowPlate.style.display = 'inline-flex';
+        }, 18400));
+      }
+
+      function resetExperience() {
+        portalTimers.forEach(clearTimeout);
+        portalTimers = [];
+        unlocks.clear();
+        chosenNotes = [];
+        chosenPath = [];
+        roomTiltTarget = 0;
+        targetPortalOpen = 0;
+        portalOpen = 0;
+        currentChordIdx = 0;
+        if (rainNode) { try { rainNode.stop(); } catch {} rainNode = null; }
+        bookOverlay.classList.remove('open');
+        skySubtitle.classList.remove('show');
+        btnShowPlate.style.display = 'none';
+        breezeHint.classList.add('show');
+        showBeat(0);
+      }
+
+      /* Controls */
+      document.getElementById('btnEnter').addEventListener('click', () => {
+        initAudio();
+        titleCurtain.classList.add('hidden');
+        breezeHint.classList.add('show');
+        setTimeout(() => showBeat(0), 650);
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', (e) => {
+        soundEnabled = !soundEnabled;
+        e.target.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        if (masterGain && ac) {
+          masterGain.gain.setTargetAtTime(soundEnabled ? 0.78 : 0.0001, ac.currentTime, 0.06);
+        }
+      });
+
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        initAudio();
+        titleCurtain.classList.add('hidden');
+        resetExperience();
+      });
+
+      document.getElementById('btnStaySky').addEventListener('click', () => {
+        bookOverlay.classList.remove('open');
+        breezeHint.classList.add('show');
+      });
+
+      btnShowPlate.addEventListener('click', () => {
+        bookOverlay.classList.add('open');
+      });
+
+      document.getElementById('btnPlayAgain').addEventListener('click', resetExperience);
+
+      document.getElementById('btnSaveBook').addEventListener('click', () => {
+        const bc = document.getElementById('bookCanvas');
+        const a = document.createElement('a');
+        a.download = `vela-portal-01-unreadable-book-${chosenPath.join('').toLowerCase()}.png`;
+        a.href = bc.toDataURL('image/png');
+        a.click();
+      });
+
+      requestAnimationFrame(renderStage);
+    })();
+  </script>
+</body>
+</html>

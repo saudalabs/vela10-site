@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="chicha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXOTHERM // 152 — VELA 135° Experiment</title>
+  <meta name="description" content="A 135-degree break from minimalism: 6,000 living Physarum slime-mold agents fused with SOPHIE-inspired latex/chrome material synthesis, euphoric hyperpop chords, and a 152 BPM Tamborzão × Chicago Footwork groove.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --ink: #ffffff;
+      --accent1: #c8ff00; /* Peruvian Chicha Acid Lime */
+      --accent2: #ff0099; /* Electric Screen-Print Magenta */
+      --accent3: #00f0ff; /* Chrome Cyan */
+      --panel: rgba(8, 8, 12, 0.78);
+      --border: rgba(200, 255, 0, 0.36);
+      --font-display: "Archivo Black", Impact, "Arial Black", sans-serif;
+      --font-sans: "Space Grotesk", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    [data-palette="chrome"] {
+      --accent1: #e8f4ff;
+      --accent2: #ff66cc;
+      --accent3: #52e5ff;
+      --border: rgba(232, 244, 255, 0.35);
+    }
+
+    [data-palette="positron"] {
+      --accent1: #ff3b1f;
+      --accent2: #a24dff;
+      --accent3: #ffe866;
+      --border: rgba(255, 59, 31, 0.45);
+    }
+
+    [data-palette="cordel"] {
+      --accent1: #ffcf48;
+      --accent2: #ff5522;
+      --accent3: #f4ebd0;
+      --border: rgba(255, 207, 72, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    /* Full-bleed Physarum Artificial Life Canvas */
+    #bioCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      image-rendering: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Bold Chicha-Poster HUD Frame */
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px clamp(12px, 2.4vw, 24px);
+    }
+
+    .hud-top, .hud-bottom {
+      pointer-events: auto;
+    }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--border);
+    }
+
+    .title-lock {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent1);
+      text-decoration: none;
+    }
+
+    .title-lock h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.8vw, 32px);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 var(--accent2);
+    }
+
+    .top-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .xbtn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s, background-color 0.12s, border-color 0.12s;
+    }
+
+    .xbtn:hover {
+      border-color: var(--accent1);
+      transform: translateY(-1px);
+    }
+
+    .xbtn.play-hot {
+      background: var(--accent1);
+      border-color: var(--accent1);
+      color: #050507;
+      box-shadow: 0 0 20px rgba(200, 255, 0, 0.45);
+    }
+
+    .xbtn.on {
+      background: var(--accent2);
+      border-color: var(--accent2);
+      color: #ffffff;
+    }
+
+    /* Bottom Tactile Performance Deck */
+    .hud-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .deck-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 4 Giant Euphoria Chord Pads (Impossible to sound ugly!) */
+    .chord-pads {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .chord-pad {
+      position: relative;
+      padding: 11px 12px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .chord-pad strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent1);
+    }
+
+    .chord-pad span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .chord-pad:hover { border-color: var(--accent1); }
+
+    .chord-pad.active {
+      background: linear-gradient(135deg, rgba(255, 0, 153, 0.32), rgba(200, 255, 0, 0.18));
+      border-color: var(--accent1);
+      box-shadow: inset 0 0 18px rgba(255, 0, 153, 0.35);
+    }
+
+    /* SOPHIE Material & Footwork FX Triggers */
+    .fx-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fx-pad {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 1.5px solid var(--accent3);
+      background: rgba(0, 240, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.08s, background-color 0.12s;
+    }
+
+    .fx-pad:active, .fx-pad.fired {
+      transform: scale(0.95);
+      background: var(--accent3);
+      color: #050507;
+    }
+
+    .fx-pad.drop-btn {
+      border-color: var(--accent2);
+      background: rgba(255, 0, 153, 0.18);
+    }
+
+    .fx-pad.drop-btn:active, .fx-pad.drop-btn.fired {
+      background: var(--accent2);
+      color: #ffffff;
+    }
+
+    /* Sliders & Step LEDs */
+    .knobs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .knob {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .knob input {
+      width: 74px;
+      accent-color: var(--accent1);
+      cursor: pointer;
+    }
+
+    .step-bar {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
+      width: 100%;
+    }
+
+    .step-led {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background-color 0.06s;
+    }
+
+    .step-led.hit {
+      background: var(--accent1);
+      box-shadow: 0 0 10px var(--accent1);
+    }
+
+    .step-led.kick-mark {
+      border-bottom: 2px solid var(--accent2);
+    }
+
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent1);
+    }
+
+    @media (max-width: 780px) {
+      .chord-pads { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bioCanvas" aria-label="Living Physarum slime-mold audio-reactive organism"></canvas>
+
+  <div class="hud">
+    <header class="hud-top">
+      <div class="title-lock">
+        <a class="back-btn" href="../index.html">← VELA</a>
+        <h1>EXOTHERM // 152</h1>
+      </div>
+      <div class="top-btns">
+        <button class="xbtn play-hot" id="btnStart" type="button">▶ IGNITE 152 BPM</button>
+        <button class="xbtn on" data-stem="drums" type="button">Tamborzão</button>
+        <button class="xbtn on" data-stem="bass" type="button">808 Glide</button>
+        <button class="xbtn on" data-stem="chords" type="button">Chrome Pop</button>
+        <button class="xbtn on" data-stem="vox" type="button">Vox Chop</button>
+        <button class="xbtn" id="btnPalette" type="button">Color: Chicha</button>
+        <button class="xbtn" id="btnExportWav" type="button">Render 16s (.WAV)</button>
+      </div>
+    </header>
+
+    <section class="hud-bottom">
+      <div class="step-bar" id="stepBar" aria-hidden="true"></div>
+
+      <div class="chord-pads" id="chordPads">
+        <button class="chord-pad active" data-chord="0" type="button">
+          <strong>[1] C#m9 · Euphoria</strong>
+          <span>Shimmering opening lift</span>
+        </button>
+        <button class="chord-pad" data-chord="1" type="button">
+          <strong>[2] Amaj9 · Liquid</strong>
+          <span>Wide golden hyperpop swell</span>
+        </button>
+        <button class="chord-pad" data-chord="2" type="button">
+          <strong>[3] Eadd9 · Antigravity</strong>
+          <span>Bright sunlit chrome peak</span>
+        </button>
+        <button class="chord-pad" data-chord="3" type="button">
+          <strong>[4] B6/9 · Snap Back</strong>
+          <span>Tension pull to downbeat</span>
+        </button>
+      </div>
+
+      <div class="deck-row">
+        <div class="fx-strip">
+          <button class="fx-pad" id="fxBubble" type="button">Bubble Pop [Q]</button>
+          <button class="fx-pad" id="fxClang" type="button">Chrome Clang [W]</button>
+          <button class="fx-pad" id="fxStutter" type="button">1/32 Footwork [E]</button>
+          <button class="fx-pad drop-btn" id="fxDrop" type="button">⚡ Antigravity Drop [SPACE]</button>
+          <button class="xbtn on" id="btnAutoChords" type="button">Auto-Progress: On</button>
+        </div>
+
+        <div class="knobs-row">
+          <label class="knob">
+            <span>BPM</span>
+            <input id="bpmSlider" type="range" min="126" max="164" step="1" value="152">
+            <span id="bpmVal">152</span>
+          </label>
+          <label class="knob">
+            <span>MATERIAL</span>
+            <input id="matSlider" type="range" min="0" max="100" step="1" value="48" title="Morph between Rubber/Latex, Liquid Chrome, and Hard Metal">
+            <span id="matVal">CHROME</span>
+          </label>
+          <label class="knob">
+            <span>SLIME</span>
+            <input id="chaosSlider" type="range" min="10" max="90" step="1" value="38">
+            <span id="chaosVal">38°</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="deck-row">
+        <span class="status-line" id="statusLine">DRAG ANYWHERE ON THE SLIME MOLD TO FEED ATTRACTORS &amp; BEND THE CHROME FILTER · KEYS 1-4 JAM CHORDS</span>
+        <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.55)">6,400 PHYSARUM AGENTS · SOPHIE MATERIAL SYNTH · 152 BPM TAMBORZÃO</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ====================================================================
+         1. Real-Time Physarum Polycephalum (6,400 Living Slime-Mold Agents)
+         ==================================================================== */
+      const canvas = document.getElementById('bioCanvas');
+      const ctx = canvas.getContext('2d');
+      const SIM_W = 360;
+      const SIM_H = 216;
+      const NUM_AGENTS = 6400;
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = SIM_W;
+      offCanvas.height = SIM_H;
+      const offCtx = offCanvas.getContext('2d');
+      const imgData = offCtx.createImageData(SIM_W, SIM_H);
+      const pixels = imgData.data;
+
+      let trail = new Float32Array(SIM_W * SIM_H);
+      let nextTrail = new Float32Array(SIM_W * SIM_H);
+
+      const agentX = new Float32Array(NUM_AGENTS);
+      const agentY = new Float32Array(NUM_AGENTS);
+      const agentA = new Float32Array(NUM_AGENTS);
+
+      const PALETTES = {
+        chicha:   { label: 'Color: Chicha',   c1: [255, 0, 153],  c2: [200, 255, 0],  c3: [0, 240, 255] },
+        chrome:   { label: 'Color: Chrome',   c1: [82, 229, 255], c2: [255, 102, 204],c3: [248, 252, 255] },
+        positron: { label: 'Color: Positron', c1: [162, 77, 255], c2: [255, 59, 31],  c3: [255, 244, 155] },
+        cordel:   { label: 'Color: Cordel',   c1: [255, 85, 34],  c2: [255, 207, 72], c3: [248, 242, 224] },
+      };
+      const PAL_KEYS = Object.keys(PALETTES);
+      let palIdx = 0;
+
+      let sensorAngleDeg = 38;
+      let kickEnergy = 0;
+      let chromeFlash = 0;
+      let pointerAttractor = null; // { x, y } in sim coords
+
+      function seedAgents() {
+        const cx = SIM_W * 0.5;
+        const cy = SIM_H * 0.5;
+        for (let i = 0; i < NUM_AGENTS; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const r = Math.sqrt(Math.random()) * Math.min(SIM_W, SIM_H) * 0.42;
+          agentX[i] = cx + Math.cos(ang) * r;
+          agentY[i] = cy + Math.sin(ang) * r;
+          agentA[i] = ang + Math.PI;
+        }
+      }
+
+      function shockwaveAgents(power = 1.0) {
+        kickEnergy = Math.min(1.6, kickEnergy + power);
+        // Deposit central pheromone pulse ring on big drops
+        const cx = Math.floor(SIM_W * 0.5);
+        const cy = Math.floor(SIM_H * 0.5);
+        for (let a = 0; a < 48; a++) {
+          const rad = 28 + Math.random() * 44;
+          const th = (a / 48) * Math.PI * 2;
+          const px = (cx + Math.round(Math.cos(th) * rad) + SIM_W) % SIM_W;
+          const py = (cy + Math.round(Math.sin(th) * rad) + SIM_H) % SIM_H;
+          trail[py * SIM_W + px] = Math.min(1.8, trail[py * SIM_W + px] + 1.2 * power);
+        }
+      }
+
+      function stepPhysarum() {
+        const sensorAngle = (sensorAngleDeg * Math.PI) / 180;
+        const turnSpeed = sensorAngle * 0.85;
+        const sensorDist = 7 + kickEnergy * 5;
+        const moveSpeed = 1.25 + kickEnergy * 1.45;
+
+        // If user is touching/dragging, paint rich pheromone food at pointer!
+        if (pointerAttractor) {
+          const px = Math.floor(pointerAttractor.x);
+          const py = Math.floor(pointerAttractor.y);
+          for (let dy = -5; dy <= 5; dy++) {
+            for (let dx = -5; dx <= 5; dx++) {
+              if (dx * dx + dy * dy <= 25) {
+                const gx = (px + dx + SIM_W) % SIM_W;
+                const gy = (py + dy + SIM_H) % SIM_H;
+                trail[gy * SIM_W + gx] = 1.75;
+              }
+            }
+          }
+        }
+
+        // Sense, turn, move, deposit
+        for (let i = 0; i < NUM_AGENTS; i++) {
+          let x = agentX[i];
+          let y = agentY[i];
+          let a = agentA[i];
+
+          const fx = (Math.floor(x + Math.cos(a) * sensorDist) + SIM_W) % SIM_W;
+          const fy = (Math.floor(y + Math.sin(a) * sensorDist) + SIM_H) % SIM_H;
+          const lx = (Math.floor(x + Math.cos(a - sensorAngle) * sensorDist) + SIM_W) % SIM_W;
+          const ly = (Math.floor(y + Math.sin(a - sensorAngle) * sensorDist) + SIM_H) % SIM_H;
+          const rx = (Math.floor(x + Math.cos(a + sensorAngle) * sensorDist) + SIM_W) % SIM_W;
+          const ry = (Math.floor(y + Math.sin(a + sensorAngle) * sensorDist) + SIM_H) % SIM_H;
+
+          const fVal = trail[fy * SIM_W + fx];
+          const lVal = trail[ly * SIM_W + lx];
+          const rVal = trail[ry * SIM_W + rx];
+
+          if (fVal > lVal && fVal > rVal) {
+            // stay course
+          } else if (fVal < lVal && fVal < rVal) {
+            a += (Math.random() < 0.5 ? -turnSpeed : turnSpeed);
+          } else if (lVal > rVal) {
+            a -= turnSpeed;
+          } else if (rVal > lVal) {
+            a += turnSpeed;
+          }
+
+          x = (x + Math.cos(a) * moveSpeed + SIM_W) % SIM_W;
+          y = (y + Math.sin(a) * moveSpeed + SIM_H) % SIM_H;
+
+          agentX[i] = x;
+          agentY[i] = y;
+          agentA[i] = a;
+
+          const idx = Math.floor(y) * SIM_W + Math.floor(x);
+          const v = trail[idx] + 0.36;
+          trail[idx] = v > 1.6 ? 1.6 : v;
+        }
+
+        // 3x3 Diffusion + evaporation pass
+        const decay = 0.905;
+        for (let y = 1; y < SIM_H - 1; y++) {
+          const row = y * SIM_W;
+          for (let x = 1; x < SIM_W - 1; x++) {
+            const idx = row + x;
+            const sum =
+              trail[idx - SIM_W - 1] + trail[idx - SIM_W] + trail[idx - SIM_W + 1] +
+              trail[idx - 1]         + trail[idx] * 2.0   + trail[idx + 1] +
+              trail[idx + SIM_W - 1] + trail[idx + SIM_W] + trail[idx + SIM_W + 1];
+            nextTrail[idx] = (sum * 0.1) * decay;
+          }
+        }
+        const tmp = trail; trail = nextTrail; nextTrail = tmp;
+
+        // Colorize into maximalist Chicha/Chrome/Positron ImageData
+        const pal = PALETTES[PAL_KEYS[palIdx]];
+        const flash = chromeFlash;
+        for (let i = 0; i < SIM_W * SIM_H; i++) {
+          const val = Math.min(1, trail[i] * (0.95 + kickEnergy * 0.45));
+          const p = i * 4;
+          if (val < 0.03) {
+            pixels[p] = 5; pixels[p + 1] = 5; pixels[p + 2] = 8; pixels[p + 3] = 255;
+          } else if (val < 0.5) {
+            const u = val * 2;
+            pixels[p]     = pal.c1[0] * u + flash * 80;
+            pixels[p + 1] = pal.c1[1] * u + flash * 80;
+            pixels[p + 2] = pal.c1[2] * u + flash * 90;
+            pixels[p + 3] = 255;
+          } else {
+            const u = (val - 0.5) * 2;
+            const mix = u * u;
+            pixels[p]     = pal.c1[0] * (1 - u) + pal.c2[0] * u * (1 - mix) + pal.c3[0] * mix;
+            pixels[p + 1] = pal.c1[1] * (1 - u) + pal.c2[1] * u * (1 - mix) + pal.c3[1] * mix;
+            pixels[p + 2] = pal.c1[2] * (1 - u) + pal.c2[2] * u * (1 - mix) + pal.c3[2] * mix;
+            pixels[p + 3] = 255;
+          }
+        }
+
+        offCtx.putImageData(imgData, 0, 0);
+        ctx.drawImage(offCanvas, 0, 0, canvas.width, canvas.height);
+
+        kickEnergy *= 0.84;
+        chromeFlash *= 0.82;
+      }
+
+      function resizeDisplay() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeDisplay);
+      resizeDisplay();
+      seedAgents();
+
+      /* ====================================================================
+         2. SOPHIE Material Synthesis + 152 BPM Tamborzão × Footwork Engine
+         ==================================================================== */
+      // Euphoric Hyperpop C#m9 -> Amaj9 -> Eadd9 -> B6/9 (impossible to sound ugly!)
+      const EUPHORIA_CHORDS = [
+        { name: 'C#m9',  bass: 69.30,  arp: [277.18, 329.63, 415.30, 493.88, 622.25, 830.61], vox: 554.37 },
+        { name: 'Amaj9', bass: 55.00,  arp: [220.00, 277.18, 329.63, 415.30, 493.88, 659.25], vox: 440.00 },
+        { name: 'Eadd9', bass: 82.41,  arp: [329.63, 415.30, 493.88, 622.25, 739.99, 987.77], vox: 659.25 },
+        { name: 'B6/9',  bass: 61.74,  arp: [246.94, 311.13, 369.99, 415.30, 554.37, 739.99], vox: 493.88 },
+      ];
+
+      // Authentic Afro-Brazilian Tamborzão + Footwork 16-step skeleton
+      const KICK_STEPS   = [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0]; // Staggered Tamborzão bounce!
+      const RIM_STEPS    = [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1]; // Dry snappy rim + Footwork syncopation
+      const TOM_STEPS    = [0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0]; // Stereo bouncing 808 toms
+      const CHORD_STEPS  = [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0]; // Euphoric bubblegum-chrome stabs
+      const VOX_STEPS    = [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]; // Chopped formant vocal hooks
+
+      let ac = null;
+      let masterBus = null;
+      let masterFilter = null;
+      let clubReverb = null;
+      let noiseBuf = null;
+      let playing = false;
+      let bpm = 152;
+      let materialPos = 0.48; // 0 = rubber/bubble, 0.5 = liquid chrome, 1 = industrial metal
+      let currentChord = 0;
+      let autoChords = true;
+      let stepIdx = 0;
+      let barIdx = 0;
+      let nextNoteTime = 0;
+      let schedTimer = null;
+      let dropMuteBars = 0;
+      let stutterActive = false;
+
+      const stems = { drums: true, bass: true, chords: true, vox: true };
+
+      function makeSatCurve(drive = 2.6) {
+        const n = 1024;
+        const c = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          c[i] = Math.tanh(x * drive) / Math.tanh(drive);
+        }
+        return c;
+      }
+
+      function initAudio() {
+        if (ac) {
+          if (ac.state === 'suspended') ac.resume();
+          return ac;
+        }
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        ac = new Ctor();
+
+        masterBus = ac.createGain();
+        masterBus.gain.value = 0.85;
+
+        masterFilter = ac.createBiquadFilter();
+        masterFilter.type = 'lowpass';
+        masterFilter.frequency.value = 16000;
+        masterFilter.Q.value = 1.2;
+
+        const shaper = ac.createWaveShaper();
+        shaper.curve = makeSatCurve(1.85);
+
+        const comp = ac.createDynamicsCompressor();
+        comp.threshold.value = -10;
+        comp.knee.value = 12;
+        comp.ratio.value = 5.5;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.14;
+
+        // Tight metallic club reverb (1.6s)
+        const sr = ac.sampleRate;
+        const irLen = Math.floor(sr * 1.6);
+        const ir = ac.createBuffer(2, irLen, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch);
+          for (let i = 0; i < irLen; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.8) * 0.7;
+          }
+        }
+        clubReverb = ac.createConvolver();
+        clubReverb.buffer = ir;
+        const revG = ac.createGain();
+        revG.gain.value = 0.28;
+
+        masterBus.connect(masterFilter).connect(shaper).connect(comp).connect(ac.destination);
+        clubReverb.connect(revG).connect(comp);
+
+        const nl = Math.floor(sr * 0.2);
+        noiseBuf = ac.createBuffer(1, nl, sr);
+        const nd = noiseBuf.getChannelData(0);
+        for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
+
+        return ac;
+      }
+
+      // ---- SOPHIE & Tamborzão Synthesis Voices (usable in Live OR Offline WAV!) ----
+      function trigKick(ctxA, dest, time, accent = 1.0) {
+        const osc = ctxA.createOscillator();
+        const click = ctxA.createOscillator();
+        const env = ctxA.createGain();
+        const cEnv = ctxA.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(168, time);
+        osc.frequency.exponentialRampToValueAtTime(48, time + 0.085);
+        osc.frequency.exponentialRampToValueAtTime(36, time + 0.22);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.55 * accent, time + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+
+        // Punchy surdo/rubber transient click
+        click.type = 'triangle';
+        click.frequency.setValueAtTime(420, time);
+        click.frequency.exponentialRampToValueAtTime(90, time + 0.025);
+        cEnv.gain.setValueAtTime(0.22 * accent, time);
+        cEnv.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
+
+        osc.connect(env).connect(dest);
+        click.connect(cEnv).connect(dest);
+        osc.start(time); click.start(time);
+        osc.stop(time + 0.26); click.stop(time + 0.04);
+      }
+
+      function trigRimOrLatex(ctxA, dest, rev, nBuf, time, mat) {
+        // Rubber snap (upward chirp) morphing into snappy dry metallic rimshot!
+        const osc = ctxA.createOscillator();
+        const env = ctxA.createGain();
+        osc.type = mat > 0.5 ? 'square' : 'triangle';
+        const f0 = mat < 0.4 ? 260 : 720;
+        const f1 = mat < 0.4 ? 980 : 1480; // latex pitch snaps UP!
+        osc.frequency.setValueAtTime(f0, time);
+        osc.frequency.exponentialRampToValueAtTime(f1, time + 0.032);
+
+        const bp = ctxA.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1100 + mat * 1800;
+        bp.Q.value = 3.2;
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.26, time + 0.002);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+
+        osc.connect(bp).connect(env).connect(dest);
+        if (rev) env.connect(rev);
+        osc.start(time); osc.stop(time + 0.065);
+
+        // Crisp dry noise snap layer
+        if (nBuf) {
+          const ns = ctxA.createBufferSource();
+          ns.buffer = nBuf;
+          const hp = ctxA.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 2600;
+          const ng = ctxA.createGain();
+          ng.gain.setValueAtTime(0.14, time);
+          ng.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
+          ns.connect(hp).connect(ng).connect(dest);
+          ns.start(time); ns.stop(time + 0.045);
+        }
+      }
+
+      function trigFootworkTom(ctxA, dest, time, step) {
+        const osc = ctxA.createOscillator();
+        const env = ctxA.createGain();
+        const pitches = [196, 155, 130, 174];
+        const f = pitches[step % pitches.length];
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f * 1.45, time);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.72, time + 0.11);
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.24, time + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.13);
+
+        let out = env;
+        if (ctxA.createStereoPanner) {
+          const pan = ctxA.createStereoPanner();
+          pan.pan.value = step % 2 === 0 ? -0.65 : 0.65;
+          env.connect(pan);
+          out = pan;
+        }
+        osc.connect(env);
+        out.connect(dest);
+        osc.start(time); osc.stop(time + 0.14);
+      }
+
+      function trig808Glide(ctxA, dest, time, freq, glideUp = false, dur = 0.34) {
+        const osc = ctxA.createOscillator();
+        const sh = ctxA.createWaveShaper();
+        sh.curve = makeSatCurve(2.8);
+        const env = ctxA.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        if (glideUp) {
+          osc.frequency.setValueAtTime(freq, time + dur * 0.45);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.5, time + dur * 0.92);
+        }
+
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.36, time + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+        osc.connect(sh).connect(env).connect(dest);
+        osc.start(time); osc.stop(time + dur + 0.03);
+      }
+
+      function trigChromeChord(ctxA, dest, rev, time, chord, mat, step) {
+        // Lush, gleaming SOPHIE/hyperpop detuned supersaw-style chord stab
+        const lp = ctxA.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1400 + mat * 5200, time);
+        lp.frequency.exponentialRampToValueAtTime(480 + mat * 1400, time + 0.32);
+        lp.Q.value = 1.5 + mat * 3.5;
+
+        const env = ctxA.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.16, time + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.36);
+
+        const notes = chord.arp.slice(0, 4);
+        notes.forEach((f, idx) => {
+          const o = ctxA.createOscillator();
+          o.type = mat > 0.35 ? 'sawtooth' : 'triangle';
+          o.frequency.setValueAtTime(f, time);
+          o.detune.setValueAtTime((idx - 1.5) * 9, time);
+          const g = ctxA.createGain();
+          g.gain.value = 0.26;
+          o.connect(g).connect(lp);
+          o.start(time); o.stop(time + 0.4);
+        });
+
+        // Sparkling hyperpop top bell note
+        const top = ctxA.createOscillator();
+        const tEnv = ctxA.createGain();
+        top.type = 'sine';
+        top.frequency.setValueAtTime(chord.arp[4 + (step % 2)], time);
+        tEnv.gain.setValueAtTime(0.0001, time);
+        tEnv.gain.linearRampToValueAtTime(0.095, time + 0.006);
+        tEnv.gain.exponentialRampToValueAtTime(0.0001, time + 0.28);
+        top.connect(tEnv).connect(dest);
+        if (rev) tEnv.connect(rev);
+        top.start(time); top.stop(time + 0.3);
+
+        lp.connect(env).connect(dest);
+        if (rev) env.connect(rev);
+      }
+
+      function trigVoxChop(ctxA, dest, rev, time, baseFreq, step) {
+        // Stuttered bright pitch-shifted Footwork/PC Music vocal formant chop!
+        const vowels = [[730, 1200], [520, 1950], [380, 1050], [640, 1650]];
+        const [f1, f2] = vowels[step % vowels.length];
+        const osc = ctxA.createOscillator();
+        osc.type = 'sawtooth';
+        const pitchMult = step % 4 === 0 ? 1.5 : 1.0;
+        osc.frequency.setValueAtTime(baseFreq * pitchMult, time);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * pitchMult * 1.04, time + 0.08);
+
+        const bp1 = ctxA.createBiquadFilter(); bp1.type = 'bandpass'; bp1.frequency.value = f1; bp1.Q.value = 6.5;
+        const bp2 = ctxA.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = f2; bp2.Q.value = 8.0;
+
+        const env = ctxA.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(0.18, time + 0.008);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + 0.13);
+
+        osc.connect(bp1).connect(env);
+        osc.connect(bp2).connect(env);
+        env.connect(dest);
+        if (rev) env.connect(rev);
+        osc.start(time); osc.stop(time + 0.15);
+      }
+
+      // ---- Manual SOPHIE Material FX Triggers ----
+      function fireBubblePop() {
+        const ctxA = initAudio();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        // Authentic SOPHIE liquid bubble physics: rapid upward exponential sine chirps!
+        for (let i = 0; i < 6; i++) {
+          const st = now + i * 0.052;
+          const osc = ctxA.createOscillator();
+          const env = ctxA.createGain();
+          const fStart = 180 + i * 95 + Math.random() * 80;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(fStart, st);
+          osc.frequency.exponentialRampToValueAtTime(fStart * 3.8, st + 0.048);
+          env.gain.setValueAtTime(0.0001, st);
+          env.gain.linearRampToValueAtTime(0.24, st + 0.004);
+          env.gain.exponentialRampToValueAtTime(0.0001, st + 0.055);
+          osc.connect(env).connect(masterBus);
+          env.connect(clubReverb);
+          osc.start(st); osc.stop(st + 0.06);
+        }
+        chromeFlash = 0.85;
+        shockwaveAgents(0.7);
+      }
+
+      function fireChromeClang() {
+        const ctxA = initAudio();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        // Inharmonic metallic FM pipe clang (SOPHIE "Ponyboy" / "Faceshopping" physics!)
+        const car = ctxA.createOscillator();
+        const mod = ctxA.createOscillator();
+        const modG = ctxA.createGain();
+        const env = ctxA.createGain();
+
+        const base = 310 + materialPos * 260;
+        car.type = 'sine';
+        mod.type = 'square';
+        car.frequency.setValueAtTime(base, now);
+        mod.frequency.setValueAtTime(base * 2.756, now);
+        modG.gain.setValueAtTime(base * 4.5, now);
+        modG.gain.exponentialRampToValueAtTime(40, now + 0.42);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.28, now + 0.003);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+        mod.connect(modG).connect(car.frequency);
+        car.connect(env).connect(masterBus);
+        env.connect(clubReverb);
+        car.start(now); mod.start(now);
+        car.stop(now + 0.58); mod.stop(now + 0.58);
+        chromeFlash = 1.0;
+        shockwaveAgents(1.0);
+      }
+
+      /* ====================================================================
+         3. Lookahead 16th-Note Step Sequencer
+         ==================================================================== */
+      const stepBar = document.getElementById('stepBar');
+      const stepLeds = [];
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement('div');
+        d.className = 'step-led' + (KICK_STEPS[i] ? ' kick-mark' : '');
+        stepBar.appendChild(d);
+        stepLeds.push(d);
+      }
+
+      const chordPads = document.querySelectorAll('.chord-pad');
+      function highlightChordPad(idx) {
+        chordPads.forEach((p, i) => p.classList.toggle('active', i === idx));
+      }
+
+      function scheduleStep(step, time) {
+        const chord = EUPHORIA_CHORDS[currentChord];
+        const stepDur = 60 / bpm / 4;
+
+        // UI LED sync
+        const delayMs = Math.max(0, (time - ac.currentTime) * 1000);
+        setTimeout(() => {
+          stepLeds.forEach((el, i) => el.classList.toggle('hit', i === step));
+        }, delayMs);
+
+        // Antigravity Drop riser bar
+        if (dropMuteBars > 0) {
+          if (step % 2 === 0 && stems.chords) {
+            trigChromeChord(ac, masterBus, clubReverb, time, chord, Math.min(1, materialPos + step / 24), step);
+          }
+          if (step === 15) {
+            dropMuteBars--;
+            if (dropMuteBars === 0) {
+              setTimeout(() => {
+                shockwaveAgents(1.6);
+                chromeFlash = 1.0;
+                statusLine.textContent = `DROP LANDED // ${bpm} BPM TAMBORZÃO ACTIVE`;
+              }, delayMs);
+            }
+          }
+          return;
+        }
+
+        if (stems.drums) {
+          if (KICK_STEPS[step]) {
+            trigKick(ac, masterBus, time, step === 0 ? 1.1 : 0.92);
+            setTimeout(() => shockwaveAgents(step === 0 ? 0.85 : 0.45), delayMs);
+          }
+          if (RIM_STEPS[step]) {
+            trigRimOrLatex(ac, masterBus, clubReverb, noiseBuf, time, materialPos);
+          }
+          if (TOM_STEPS[step]) {
+            trigFootworkTom(ac, masterBus, time, step);
+          }
+          if (stutterActive) {
+            // 1/32 rapid Footwork micro-stutter
+            trigRimOrLatex(ac, masterBus, clubReverb, noiseBuf, time + stepDur * 0.5, 0.8);
+            trigFootworkTom(ac, masterBus, time + stepDur * 0.5, step + 1);
+          }
+        }
+
+        if (stems.bass && (step === 0 || step === 6 || step === 11)) {
+          trig808Glide(ac, masterBus, time, chord.bass, step === 11, stepDur * 3.4);
+        }
+
+        if (stems.chords && CHORD_STEPS[step]) {
+          trigChromeChord(ac, masterBus, clubReverb, time, chord, materialPos, step);
+        }
+
+        if (stems.vox && VOX_STEPS[step]) {
+          trigVoxChop(ac, masterBus, clubReverb, time, chord.vox, step);
+        }
+      }
+
+      function schedulerLoop() {
+        while (nextNoteTime < ac.currentTime + 0.12) {
+          scheduleStep(stepIdx, nextNoteTime);
+          const stepDur = 60 / bpm / 4;
+          nextNoteTime += stepDur;
+          stepIdx = (stepIdx + 1) % 16;
+          if (stepIdx === 0) {
+            barIdx++;
+            if (autoChords && barIdx % 2 === 0) {
+              currentChord = (currentChord + 1) % EUPHORIA_CHORDS.length;
+              highlightChordPad(currentChord);
+            }
+          }
+        }
+      }
+
+      /* ====================================================================
+         4. 16-Second Studio WAV Master Exporter (OfflineAudioContext)
+         ==================================================================== */
+      function encodeWav(buf) {
+        const chs = buf.numberOfChannels, sr = buf.sampleRate, frames = buf.length;
+        const align = chs * 2, dataSize = frames * align;
+        const ab = new ArrayBuffer(44 + dataSize);
+        const v = new DataView(ab);
+        const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+        ws(0, 'RIFF'); v.setUint32(4, 36 + dataSize, true); ws(8, 'WAVE');
+        ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+        v.setUint16(22, chs, true); v.setUint32(24, sr, true);
+        v.setUint32(28, sr * align, true); v.setUint16(32, align, true);
+        v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, dataSize, true);
+        const L = buf.getChannelData(0), R = chs > 1 ? buf.getChannelData(1) : L;
+        let off = 44;
+        for (let i = 0; i < frames; i++) {
+          const l = Math.max(-1, Math.min(1, L[i])), r = Math.max(-1, Math.min(1, R[i]));
+          v.setInt16(off, l < 0 ? l * 0x8000 : l * 0x7fff, true); off += 2;
+          v.setInt16(off, r < 0 ? r * 0x8000 : r * 0x7fff, true); off += 2;
+        }
+        return new Blob([ab], { type: 'audio/wav' });
+      }
+
+      const btnExportWav = document.getElementById('btnExportWav');
+      const statusLine = document.getElementById('statusLine');
+
+      btnExportWav.addEventListener('click', async () => {
+        const OffCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OffCtor) return;
+        btnExportWav.disabled = true;
+        btnExportWav.textContent = 'Rendering…';
+        statusLine.textContent = 'MASTERING 8-BAR EXOTHERM CLUB LOOP (44.1 KHZ WAV)…';
+
+        try {
+          const sr = 44100;
+          const stepDur = 60 / bpm / 4;
+          const totalBars = 8;
+          const totalSec = totalBars * 16 * stepDur + 0.8;
+          const off = new OffCtor(2, Math.ceil(sr * totalSec), sr);
+
+          const bus = off.createGain(); bus.gain.value = 0.85;
+          const sh = off.createWaveShaper(); sh.curve = makeSatCurve(1.85);
+          const comp = off.createDynamicsCompressor();
+          comp.threshold.value = -10; comp.ratio.value = 5.5;
+          bus.connect(sh).connect(comp).connect(off.destination);
+
+          const nl = Math.floor(sr * 0.2);
+          const nBuf = off.createBuffer(1, nl, sr);
+          const nd = nBuf.getChannelData(0);
+          for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
+
+          for (let b = 0; b < totalBars; b++) {
+            const chord = EUPHORIA_CHORDS[Math.floor(b / 2) % EUPHORIA_CHORDS.length];
+            for (let s = 0; s < 16; s++) {
+              const t = (b * 16 + s) * stepDur + 0.02;
+              if (stems.drums) {
+                if (KICK_STEPS[s]) trigKick(off, bus, t, s === 0 ? 1.1 : 0.92);
+                if (RIM_STEPS[s]) trigRimOrLatex(off, bus, null, nBuf, t, materialPos);
+                if (TOM_STEPS[s]) trigFootworkTom(off, bus, t, s);
+              }
+              if (stems.bass && (s === 0 || s === 6 || s === 11)) {
+                trig808Glide(off, bus, t, chord.bass, s === 11, stepDur * 3.4);
+              }
+              if (stems.chords && CHORD_STEPS[s]) {
+                trigChromeChord(off, bus, null, t, chord, materialPos, s);
+              }
+              if (stems.vox && VOX_STEPS[s]) {
+                trigVoxChop(off, bus, null, t, chord.vox, s);
+              }
+            }
+          }
+
+          const rendered = await off.startRendering();
+          const blob = encodeWav(rendered);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `vela-exotherm-${bpm}bpm.wav`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          statusLine.textContent = `EXPORTED: VELA-EXOTHERM-${bpm}BPM.WAV`;
+        } finally {
+          btnExportWav.disabled = false;
+          btnExportWav.textContent = 'Render 16s (.WAV)';
+        }
+      });
+
+      /* ====================================================================
+         5. Controls, Keyboard Jam & Pointer Slime-Mold Interaction
+         ==================================================================== */
+      const btnStart = document.getElementById('btnStart');
+      btnStart.addEventListener('click', () => {
+        initAudio();
+        if (!playing) {
+          playing = true;
+          stepIdx = 0;
+          barIdx = 0;
+          nextNoteTime = ac.currentTime + 0.05;
+          schedTimer = setInterval(schedulerLoop, 25);
+          btnStart.textContent = '■ STOP ORGANISM';
+          statusLine.textContent = `LIVE // ${bpm} BPM TAMBORZÃO × SOPHIE CHROME · PRESS 1–4 FOR CHORDS, SPACE FOR DROP`;
+        } else {
+          playing = false;
+          clearInterval(schedTimer);
+          btnStart.textContent = '▶ IGNITE 152 BPM';
+          statusLine.textContent = 'PAUSED · CLICK IGNITE TO RESUME';
+        }
+      });
+
+      document.querySelectorAll('[data-stem]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.stem;
+          stems[k] = !stems[k];
+          btn.classList.toggle('on', stems[k]);
+        });
+      });
+
+      chordPads.forEach((pad) => {
+        pad.addEventListener('pointerdown', () => {
+          initAudio();
+          const idx = Number(pad.dataset.chord);
+          currentChord = idx;
+          highlightChordPad(idx);
+          const chord = EUPHORIA_CHORDS[idx];
+          trigChromeChord(ac, masterBus, clubReverb, ac.currentTime, chord, materialPos, 0);
+          trig808Glide(ac, masterBus, ac.currentTime, chord.bass, false, 0.45);
+          shockwaveAgents(0.9);
+          chromeFlash = 0.65;
+        });
+      });
+
+      const btnAutoChords = document.getElementById('btnAutoChords');
+      btnAutoChords.addEventListener('click', () => {
+        autoChords = !autoChords;
+        btnAutoChords.classList.toggle('on', autoChords);
+        btnAutoChords.textContent = autoChords ? 'Auto-Progress: On' : 'Auto-Progress: Off';
+      });
+
+      const btnPalette = document.getElementById('btnPalette');
+      btnPalette.addEventListener('click', () => {
+        palIdx = (palIdx + 1) % PAL_KEYS.length;
+        const key = PAL_KEYS[palIdx];
+        document.documentElement.setAttribute('data-palette', key);
+        btnPalette.textContent = PALETTES[key].label;
+      });
+
+      const fxBubble = document.getElementById('fxBubble');
+      const fxClang = document.getElementById('fxClang');
+      const fxStutter = document.getElementById('fxStutter');
+      const fxDrop = document.getElementById('fxDrop');
+
+      fxBubble.addEventListener('pointerdown', () => { fireBubblePop(); fxBubble.classList.add('fired'); setTimeout(() => fxBubble.classList.remove('fired'), 180); });
+      fxClang.addEventListener('pointerdown', () => { fireChromeClang(); fxClang.classList.add('fired'); setTimeout(() => fxClang.classList.remove('fired'), 180); });
+      fxStutter.addEventListener('pointerdown', () => { stutterActive = true; fxStutter.classList.add('fired'); });
+      window.addEventListener('pointerup', () => { stutterActive = false; fxStutter.classList.remove('fired'); pointerAttractor = null; });
+      fxDrop.addEventListener('pointerdown', () => {
+        initAudio();
+        if (!playing) btnStart.click();
+        dropMuteBars = 1;
+        fireBubblePop();
+        statusLine.textContent = '⚡ ANTIGRAVITY RISER… BRACE FOR 808 DROP!';
+      });
+
+      document.getElementById('bpmSlider').addEventListener('input', (e) => {
+        bpm = Number(e.target.value);
+        document.getElementById('bpmVal').textContent = String(bpm);
+      });
+
+      document.getElementById('matSlider').addEventListener('input', (e) => {
+        materialPos = Number(e.target.value) / 100;
+        const label = materialPos < 0.34 ? 'LATEX' : materialPos < 0.72 ? 'CHROME' : 'METAL';
+        document.getElementById('matVal').textContent = label;
+      });
+
+      document.getElementById('chaosSlider').addEventListener('input', (e) => {
+        sensorAngleDeg = Number(e.target.value);
+        document.getElementById('chaosVal').textContent = `${sensorAngleDeg}°`;
+      });
+
+      // Pointer attracts Physarum slime mold AND bends the live master chrome filter!
+      function updatePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        pointerAttractor = { x: nx * SIM_W, y: ny * SIM_H };
+        if (masterFilter && ac) {
+          const cutoff = 520 + (1 - ny) * 15000;
+          masterFilter.frequency.setTargetAtTime(cutoff, ac.currentTime, 0.04);
+          masterFilter.Q.setTargetAtTime(1.2 + nx * 6.0, ac.currentTime, 0.04);
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (e) => { updatePointer(e); });
+      canvas.addEventListener('pointermove', (e) => { if (e.buttons > 0) updatePointer(e); });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          chordPads[Number(e.key) - 1].dispatchEvent(new Event('pointerdown'));
+        } else if (e.key.toLowerCase() === 'q') {
+          fxBubble.dispatchEvent(new Event('pointerdown'));
+        } else if (e.key.toLowerCase() === 'w') {
+          fxClang.dispatchEvent(new Event('pointerdown'));
+        } else if (e.key.toLowerCase() === 'e') {
+          stutterActive = true; fxStutter.classList.add('fired');
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          fxDrop.dispatchEvent(new Event('pointerdown'));
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key.toLowerCase() === 'e') {
+          stutterActive = false; fxStutter.classList.remove('fired');
+        }
+      });
+
+      function animate() {
+        stepPhysarum();
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

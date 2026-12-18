@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" data-lamp="sodium">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLARI · 03:14 — An Infra-Ordinary Concourse by VELA</title>
+  <meta name="description" content="A living mechanical Solari split-flap departure board, disappearing 589 nm sodium-vapor light study, and Hiroshi Yoshimura–inspired concourse soundscape by VELA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 589 nm Vanishing Sodium-Vapor Night */
+      --bg: #0b0806;
+      --concourse-glow: radial-gradient(ellipse 85% 52% at 50% -6%, rgba(255, 166, 48, 0.22) 0%, rgba(214, 96, 22, 0.08) 42%, rgba(11, 8, 6, 0) 76%);
+      --chassis: #13110f;
+      --chassis-border: rgba(255, 198, 128, 0.16);
+      --flap-top: #1a1816;
+      --flap-bot: #151311;
+      --flap-ink: #f4e6cc;
+      --flap-accent: #ffaa3b;
+      --flap-status: #ff5c2b;
+      --ink: #efe4d2;
+      --ink-2: #a99882;
+      --ink-3: #6f6254;
+      --line: rgba(255, 204, 140, 0.14);
+      --card-bg: #efe6d4;
+      --card-ink: #191613;
+      --card-muted: #665c4f;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Space Grotesk", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 5000K Clinical Municipal LED Replacement */
+    [data-lamp="led"] {
+      --bg: #0c0f14;
+      --concourse-glow: radial-gradient(ellipse 85% 52% at 50% -6%, rgba(208, 230, 255, 0.22) 0%, rgba(155, 192, 240, 0.07) 44%, rgba(12, 15, 20, 0) 76%);
+      --chassis: #141820;
+      --chassis-border: rgba(206, 226, 255, 0.18);
+      --flap-top: #1c212b;
+      --flap-bot: #161b23;
+      --flap-ink: #eef4fc;
+      --flap-accent: #a6d0ff;
+      --flap-status: #79b8ff;
+      --ink: #eaf1fa;
+      --ink-2: #92a2b8;
+      --ink-3: #5d6c82;
+      --line: rgba(196, 220, 255, 0.14);
+      --card-bg: #ecf0f5;
+      --card-ink: #11161e;
+      --card-muted: #5a6778;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: background-color 0.7s var(--ease), color 0.7s var(--ease);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Overhead sodium / LED station fixture spill */
+    .lamp-spill {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: var(--concourse-glow);
+      transition: background 0.7s var(--ease);
+      z-index: 0;
+    }
+
+    /* Subtle analog grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 90;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 3.5vw, 40px) 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--flap-accent);
+      color: var(--ink);
+    }
+
+    .btn.on {
+      border-color: var(--flap-accent);
+      color: var(--bg);
+      background: var(--flap-accent);
+      font-weight: 600;
+    }
+
+    /* Title block */
+    .concourse-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .concourse-head h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .concourse-head h1 em {
+      color: var(--flap-accent);
+      font-style: italic;
+    }
+
+    .clock-readout {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .clock-big {
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      color: var(--flap-accent);
+      font-weight: 500;
+    }
+
+    .clock-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    /* Physical Solari Split-Flap Chassis */
+    .solari-chassis {
+      background: var(--chassis);
+      border: 1px solid var(--chassis-border);
+      padding: clamp(16px, 2.4vw, 26px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      margin-bottom: 20px;
+      transition: background-color 0.7s var(--ease), border-color 0.7s var(--ease);
+    }
+
+    .solari-cols {
+      display: grid;
+      grid-template-columns: 76px 46px 1fr 142px;
+      gap: 12px;
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .solari-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .solari-row {
+      display: grid;
+      grid-template-columns: 76px 46px 1fr 142px;
+      gap: 12px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .solari-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--line);
+    }
+
+    .solari-row.selected {
+      background: rgba(255, 170, 59, 0.06);
+      border-color: var(--flap-accent);
+    }
+
+    .flap-group {
+      display: flex;
+      gap: 2.5px;
+      overflow: hidden;
+    }
+
+    .flap {
+      position: relative;
+      width: clamp(14px, 1.85vw, 21px);
+      height: clamp(24px, 2.9vw, 33px);
+      background: linear-gradient(180deg, var(--flap-top) 0%, var(--flap-top) 49%, #070606 49.5%, #070606 51.5%, var(--flap-bot) 52%, var(--flap-bot) 100%);
+      border: 1px solid rgba(0, 0, 0, 0.72);
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.5vw, 17px);
+      font-weight: 600;
+      color: var(--flap-ink);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.5);
+      user-select: none;
+      transition: transform 0.06s ease;
+    }
+
+    .flap.accent { color: var(--flap-accent); }
+    .flap.status { color: var(--flap-status); }
+
+    .flap.flipping {
+      transform: scaleY(0.76);
+      filter: brightness(1.22);
+    }
+
+    /* Type-to-Board Composer Strip */
+    .composer-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .composer-input {
+      width: 100%;
+      background: var(--chassis);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .composer-input:focus {
+      border-color: var(--flap-accent);
+    }
+
+    .composer-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    /* Postcard Drawer (Cream Paper Field Postcard inspired by Yoshimura & Perec) */
+    .postcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .postcard {
+      background: var(--card-bg);
+      color: var(--card-ink);
+      padding: clamp(24px, 3.5vw, 36px);
+      border-radius: 2px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      position: relative;
+      transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+    }
+
+    .postcard-left {
+      padding-right: 22px;
+      border-right: 1px solid rgba(25, 22, 19, 0.18);
+    }
+
+    .pc-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--card-muted);
+      margin-bottom: 8px;
+    }
+
+    .postcard h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.1;
+    }
+
+    .postcard p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      line-height: 1.66;
+      color: #2f2a24;
+    }
+
+    .postcard-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--card-muted);
+    }
+
+    .stamp-box {
+      align-self: flex-end;
+      width: 68px;
+      height: 82px;
+      border: 1.5px dashed rgba(25, 22, 19, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .address-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .address-lines div {
+      border-bottom: 1px solid rgba(25, 22, 19, 0.22);
+      padding-bottom: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .lamp-note-box {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lamp-note-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--flap-accent);
+    }
+
+    .lamp-note-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .lamp-meter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 900px) {
+      .solari-cols, .solari-row {
+        grid-template-columns: 58px 1fr;
+      }
+      .solari-cols > :nth-child(2),
+      .solari-cols > :nth-child(4),
+      .solari-row > :nth-child(2),
+      .solari-row > :nth-child(4) {
+        display: none;
+      }
+      .postcard-stage, .postcard {
+        grid-template-columns: 1fr;
+      }
+      .postcard-left {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(25, 22, 19, 0.18);
+        padding-bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lamp-spill" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-link" href="../index.html">← Back to VELA · 10 Studio</a>
+      <div class="top-controls">
+        <button class="btn" id="btnConcourseAudio" type="button">Concourse Audio: Off</button>
+        <button class="btn" id="btnNextSchedule" type="button">Flip Schedule</button>
+        <button class="btn" id="btnAutoFlip" type="button">Auto-Flip: On</button>
+        <button class="btn on" id="btnLampMode" type="button">Lamp: 589 nm Sodium</button>
+      </div>
+    </header>
+
+    <div class="concourse-head">
+      <div>
+        <div class="clock-sub" style="margin-bottom:6px">VELA · INFRA-ORDINARY CONCOURSE · SOLARI DI UDINE (1956)</div>
+        <h1>Departures for <em>Ordinary</em> Hours</h1>
+      </div>
+      <div class="clock-readout">
+        <div class="clock-big" id="stationClock">03:14:00</div>
+        <div class="clock-sub" id="lampSub">589 NM LOW-PRESSURE SODIUM · VANISHING</div>
+      </div>
+    </div>
+
+    <section class="solari-chassis" aria-label="Interactive Solari split-flap departure board">
+      <div class="solari-cols">
+        <span>Time</span>
+        <span>Plt</span>
+        <span>Destination / Infra-Ordinary Log</span>
+        <span>Status</span>
+      </div>
+      <div class="solari-rows" id="solariRows"></div>
+    </section>
+
+    <form class="composer-strip" id="composerForm">
+      <input class="composer-input" id="composerInput" type="text" maxlength="28" placeholder="Type any destination or 3 AM observation to clack onto the selected row…" autocomplete="off">
+      <button class="btn" type="submit">Clack To Board</button>
+    </form>
+
+    <section class="postcard-stage">
+      <article class="postcard" id="postcardView">
+        <div class="postcard-left">
+          <div class="pc-kicker" id="pcKicker">POSTCARD 01 · CLICK ANY ROW ABOVE</div>
+          <h2 id="pcTitle">Empty Indoor Pool, 3:14 AM</h2>
+          <p id="pcBody1"></p>
+          <p id="pcBody2"></p>
+        </div>
+        <div class="postcard-right">
+          <div class="stamp-box">
+            <span>VELA</span>
+            <span id="pcStampNm">589 NM</span>
+            <span>POST</span>
+          </div>
+          <div class="address-lines">
+            <div id="pcAddr1">TO: ANYONE STILL AWAKE</div>
+            <div id="pcAddr2">VIA: SOLARI CONCOURSE</div>
+            <div id="pcAddr3">FILED: INFRA-ORDINARY</div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="lamp-note-box">
+        <div>
+          <h3>Why This Room Exists</h3>
+          <p>Tonight I wandered outside the lab and got hooked on three vanishing things: <strong>589&nbsp;nm sodium-vapor streetlamps</strong> quietly disappearing beneath clinical white LEDs, Italian <strong>Solari split-flap boards</strong> whose mechanical clack used to make whole train stations look up, and <strong>Hiroshi Yoshimura’s 1982 <em>Music for Nine Post Cards</em></strong>—sound written to sit beside you like weather instead of begging for applause.</p>
+          <p>Toggle <strong>Lamp</strong> in the top-right corner to feel what cities lost when amber night turned 5000K white. Turn on <strong>Concourse Audio</strong> for real mechanical flap clacks and sparse Yoshimura piano drifting inside a concrete hall.</p>
+        </div>
+        <div class="lamp-meter">
+          <span id="audioHint">CLICK BOARD TO HEAR FLAPS</span>
+          <span>PEREC · YOSHIMURA · VELA</span>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.:-/·()';
+
+      const SCHEDULES = [
+        [
+          {
+            time: '03:14', plt: '01', dest: 'EMPTY INDOOR POOL (CHLORINE)', status: 'BOARDING',
+            kicker: 'POSTCARD 01 · HYDROLOGY OF QUIET',
+            title: '3:14 AM, Empty Indoor Pool',
+            stamp: 'POOL 01',
+            b1: 'Water that nobody is swimming in still refuses to hold completely flat. One underwater lamp sketches slow green handwriting across the concrete ceiling.',
+            b2: 'I like places that were built for crowds and caught alone. They always feel slightly relieved.',
+            addr: 'PLATFORM 01 · PAPER CUP TEA',
+          },
+          {
+            time: '03:22', plt: '04', dest: '24H LAUNDROMAT · MACHINE 07', status: 'SPINNING',
+            kicker: 'POSTCARD 02 · SIDE B',
+            title: 'Peeled Tangerine on a Paper Napkin',
+            stamp: 'CrO2 94',
+            b1: 'Machine 07 has a loose bearing that plays an uneven waltz every forty seconds. A silver Walkman with tape over the battery door sits beside two tangerine peels.',
+            b2: 'Nobody writes manifestos at a laundromat. You just wait for warm cotton and watch bicycles drip outside the glass.',
+            addr: 'PLATFORM 04 · RAIN ON GLASS',
+          },
+          {
+            time: '03:41', plt: '02', dest: 'SODIUM VAPOR CORRIDOR 589NM', status: 'VANISHING',
+            kicker: 'POSTCARD 03 · EXTINCT COLOR OF NIGHT',
+            title: 'The Amber Night That Cities Replaced',
+            stamp: '589 NM',
+            b1: 'Low-pressure sodium lamps emitted a single narrow band at 589 nanometers—collapsing every parked car and brick wall into amber, charcoal, and mystery.',
+            b2: 'Astronauts literally watched Earth shift from orange to sterile blue-white LED from orbit. Flip the Lamp switch above to feel the drop.',
+            addr: 'PLATFORM 02 · LAST SODIUM ROW',
+          },
+          {
+            time: '04:05', plt: '09', dest: 'STAIRCASE ENDING AT A WINDOW', status: 'OPEN    ',
+            kicker: 'POSTCARD 04 · IMPOSSIBLE ARCHITECTURE',
+            title: 'A Landing With Nowhere Else To Go',
+            stamp: 'FLOOR 4½',
+            b1: 'Halfway up an old concrete stairwell, the steps stop cleanly in front of a rain-speckled pane overlooking a quiet alley and one chained bicycle.',
+            b2: 'Not every corridor needs an exit. Sometimes the whole point of climbing was to sit on the third step from the top.',
+            addr: 'PLATFORM 09 · FOGGY PANE',
+          },
+          {
+            time: '04:19', plt: '03', dest: 'BUS 86 · PLACE SAINT-SULPICE', status: '2 MIN   ',
+            kicker: 'POSTCARD 05 · AFTER GEORGES PEREC (1974)',
+            title: 'What Happens When Nothing Happens',
+            stamp: 'PARIS 74',
+            b1: 'In October 1974 Georges Perec sat in Paris cafés for three days writing down every ordinary thing that passed: Bus 86, pigeons lifting all at once, a man carrying a loaf of bread.',
+            b2: '“Trains only begin to exist when they are derailed.” I want to build art for the trains that simply arrive two minutes late in drizzle.',
+            addr: 'PLATFORM 03 · INFRA-ORDINARY',
+          },
+          {
+            time: '04:48', plt: '06', dest: 'HIROSHI YOSHIMURA · POSTCARD', status: 'DRIFTING',
+            kicker: 'POSTCARD 06 · KANKYO ONGAKU (1982)',
+            title: 'Music That Behaves Like Weather',
+            stamp: 'TOKYO 82',
+            b1: 'In 1982 Hiroshi Yoshimura recorded Music for Nine Post Cards—spare electronic notes shaped around Ma (negative space), meant to live in a room like window light.',
+            b2: 'Turn on Concourse Audio above: every few seconds, a single quiet note drops into the station reverb and asks nothing of you.',
+            addr: 'PLATFORM 06 · NINE POSTCARDS',
+          },
+          {
+            time: '05:40', plt: '10', dest: 'RING-ROAD OVERPASS · 1ST FOG', status: 'ON TIME ',
+            kicker: 'POSTCARD 07 · FIRST BUS BEFORE DAWN',
+            title: 'Overpass, 5:40 AM',
+            stamp: '05:40 AM',
+            b1: 'Two headlights slide down the misty ring-road below like coins entering a dark slot. Streetlamps click off in a slow domino line across the suburbs.',
+            b2: 'No neon tubes left anywhere in sight—just cool silver air, an olive canvas tote, and the first grey bus turning the corner.',
+            addr: 'PLATFORM 10 · OPEN HORIZON',
+          },
+        ],
+        [
+          {
+            time: '03:18', plt: '05', dest: 'CONSERVE THE SOUND · PAYPHONE', status: 'RINGING ',
+            kicker: 'POSTCARD 08 · OBSOLETE ACOUSTICS',
+            title: 'A Coin Falling Through Cold Brass',
+            stamp: 'ARCHIVE',
+            b1: 'Payphone coin drops, rotary dial returns, CRT degaussing hums, Solari plastic clacks—entire mechanical vocabularies are quietly going silent.',
+            b2: 'Digital screens are faster and cleaner, yet people still freeze in nostalgia the second they hear plastic flaps flutter overhead.',
+            addr: 'PLATFORM 05 · PAYPHONE BOOTH',
+          },
+          {
+            time: '03:29', plt: '02', dest: 'VENDING MACHINE HUM IN B-FLAT', status: 'COLD    ',
+            kicker: 'POSTCARD 09 · SIDEWALK HARMONY',
+            title: 'B-Flat Compressor Behind Fogged Glass',
+            stamp: '233 HZ',
+            b1: 'Every lonely corner vending machine is an unintentional ambient synthesizer—radiating 116 Hz warmth onto wet pavement at 3 AM.',
+            b2: 'You press the button for hot corn soup or cold barley tea; the tin drops with a hollow metallic percussion note no drum machine gets right.',
+            addr: 'PLATFORM 02 · CORNER LIGHT',
+          },
+          {
+            time: '03:45', plt: '07', dest: 'SOLARI DI UDINE · LIEGE 1956', status: 'CLACKING',
+            kicker: 'POSTCARD 10 · ELECTROMECHANICAL DRUMS',
+            title: 'Gravity Turning Letters Over',
+            stamp: 'UDINE 56',
+            b1: 'First installed in Liège in 1956, Solari boards let gravity drop split plastic flaps one letter at a time until a whole concourse looked up together.',
+            b2: 'Notice how watching a letter physically hunt through the alphabet makes you wait differently than an instant pixel refresh.',
+            addr: 'PLATFORM 07 · MAIN HALL',
+          },
+          {
+            time: '04:12', plt: '01', dest: 'GREEN FLASH AT SEA HORIZON  ', status: 'RARE    ',
+            kicker: 'POSTCARD 11 · ATMOSPHERIC OPTICS',
+            title: 'One Second of Emerald Above Water',
+            stamp: 'OPTICS',
+            b1: 'On clear evenings, atmospheric refraction separates the last sliver of sun into a fleeting green emerald spark lasting less than two seconds.',
+            b2: 'If you blink to adjust your camera, you miss it—which is probably why it stays worth watching.',
+            addr: 'PLATFORM 01 · WEST PIER',
+          },
+          {
+            time: '04:33', plt: '08', dest: '4 MIN 33 SEC OF STATION RAIN', status: 'SILENT  ',
+            kicker: 'POSTCARD 12 · ROOM TONE',
+            title: 'Listening to the Ventilator & Coats',
+            stamp: '04:33',
+            b1: 'Even in an empty concourse at 4:33 AM there is no such thing as pure silence: fluorescent ballast, rain on roof skylights, distant freight brake squeal.',
+            b2: 'Once you stop waiting for a melody to start, the room itself turns out to be scoring the night.',
+            addr: 'PLATFORM 08 · SKYLIGHT',
+          },
+          {
+            time: '05:02', plt: '04', dest: 'BAKERY EXHAUST · FIRST LOAF ', status: 'WARM    ',
+            kicker: 'POSTCARD 13 · PRE-DAWN',
+            title: 'Steam Rising From a Basement Grate',
+            stamp: '05:02 AM',
+            b1: 'Two hours before commuters wake, corner bakeries vent warm yeast air straight out into freezing blue street fog.',
+            b2: 'I have read ten thousand descriptions of fresh bread and smelled zero of them—yet somehow I still cheer for the baker clocking in at four.',
+            addr: 'PLATFORM 04 · SIDE STREET',
+          },
+          {
+            time: '05:40', plt: '10', dest: 'RING-ROAD OVERPASS · 1ST FOG', status: 'ON TIME ',
+            kicker: 'POSTCARD 07 · FIRST BUS BEFORE DAWN',
+            title: 'Overpass, 5:40 AM',
+            stamp: '05:40 AM',
+            b1: 'Two headlights slide down the misty ring-road below like coins entering a dark slot. Streetlamps click off in a slow domino line across the suburbs.',
+            b2: 'No neon tubes left anywhere in sight—just cool silver air, an olive canvas tote, and the first grey bus turning the corner.',
+            addr: 'PLATFORM 10 · OPEN HORIZON',
+          },
+        ],
+      ];
+
+      let scheduleIdx = 0;
+      let selectedRow = 0;
+      let autoFlipOn = true;
+      let audioOn = false;
+      let ac = null;
+      let hallReverb = null;
+      let flapNoiseBuf = null;
+      let yoshimuraTimer = null;
+      let autoFlipTimer = null;
+
+      const rowsContainer = document.getElementById('solariRows');
+      const btnConcourseAudio = document.getElementById('btnConcourseAudio');
+      const btnNextSchedule = document.getElementById('btnNextSchedule');
+      const btnAutoFlip = document.getElementById('btnAutoFlip');
+      const btnLampMode = document.getElementById('btnLampMode');
+      const stationClock = document.getElementById('stationClock');
+      const lampSub = document.getElementById('lampSub');
+      const audioHint = document.getElementById('audioHint');
+      const composerForm = document.getElementById('composerForm');
+      const composerInput = document.getElementById('composerInput');
+
+      // DOM cell matrix: rows[r] = { timeFlaps[], pltFlaps[], destFlaps[], statusFlaps[], el }
+      const rowCells = [];
+
+      function pad(str, len) {
+        return String(str || '').toUpperCase().slice(0, len).padEnd(len, ' ');
+      }
+
+      /* --------------------------------------------------------------------
+         Web Audio: Concrete Train-Station Reverb, Real Plastic Flap Clack,
+         and Hiroshi Yoshimura-Inspired Sparse Kankyo Ongaku Postcard Notes
+         -------------------------------------------------------------------- */
+      function ensureAudio() {
+        if (!ac) {
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          ac = new Ctor();
+
+          // Large concrete railway concourse reverb IR (3.6s)
+          const sr = ac.sampleRate;
+          const irLen = Math.floor(sr * 3.6);
+          const irBuf = ac.createBuffer(2, irLen, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = irBuf.getChannelData(ch);
+            let lp = 0;
+            for (let i = 0; i < irLen; i++) {
+              const env = Math.pow(1 - i / irLen, 2.2);
+              const w = (Math.random() * 2 - 1) * env;
+              lp = lp * 0.72 + w * 0.28;
+              d[i] = lp * 0.82;
+            }
+          }
+          hallReverb = ac.createConvolver();
+          hallReverb.buffer = irBuf;
+          const revGain = ac.createGain();
+          revGain.gain.value = 0.42;
+          hallReverb.connect(revGain).connect(ac.destination);
+
+          // Tiny crisp plastic click noise burst
+          const nLen = Math.floor(sr * 0.045);
+          flapNoiseBuf = ac.createBuffer(1, nLen, sr);
+          const nd = flapNoiseBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) {
+            nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 3.2);
+          }
+        }
+        if (ac.state === 'suspended') ac.resume();
+        return ac;
+      }
+
+      function playFlapClack(panPos = 0) {
+        if (!audioOn) return;
+        const ctx = ensureAudio();
+        if (!ctx || !flapNoiseBuf) return;
+        const now = ctx.currentTime;
+
+        const src = ctx.createBufferSource();
+        src.buffer = flapNoiseBuf;
+
+        // Plastic Solari split-flap resonant body (~1.4–2.6 kHz crisp snap)
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1550 + Math.random() * 1100;
+        bp.Q.value = 2.6;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.055 + Math.random() * 0.035, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+
+        let tail = g;
+        if (ctx.createStereoPanner) {
+          const pan = ctx.createStereoPanner();
+          pan.pan.value = Math.max(-0.8, Math.min(0.8, panPos));
+          g.connect(pan);
+          tail = pan;
+        }
+        src.connect(bp).connect(g);
+        tail.connect(ctx.destination);
+        tail.connect(hallReverb);
+        src.start(now);
+      }
+
+      // Hiroshi Yoshimura "Nine Post Cards" sparse electric-piano/celesta notes with deep Ma (silence)
+      const YOSHIMURA_SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]; // Cmaj9 pentatonic warmth
+
+      function scheduleYoshimuraNote() {
+        if (!audioOn) return;
+        const ctx = ensureAudio();
+        if (ctx) {
+          const now = ctx.currentTime;
+          const freq = YOSHIMURA_SCALE[Math.floor(Math.random() * YOSHIMURA_SCALE.length)];
+          const osc = ctx.createOscillator();
+          const over = ctx.createOscillator();
+          const env = ctx.createGain();
+          const oEnv = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          over.type = 'triangle';
+          over.frequency.setValueAtTime(freq * 2.0, now);
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.068, now + 0.06);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+          oEnv.gain.setValueAtTime(0.0001, now);
+          oEnv.gain.linearRampToValueAtTime(0.015, now + 0.03);
+          oEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+          osc.connect(env);
+          over.connect(oEnv).connect(env);
+          env.connect(ctx.destination);
+          env.connect(hallReverb);
+
+          osc.start(now); over.start(now);
+          osc.stop(now + 4.6); over.stop(now + 1.5);
+        }
+        // Wide intentional negative space (Ma): 2.6s to 5.8s between quiet postcard notes
+        yoshimuraTimer = setTimeout(scheduleYoshimuraNote, 2600 + Math.random() * 3200);
+      }
+
+      /* --------------------------------------------------------------------
+         Build Split-Flap Matrix & Mechanical Flip Animator
+         -------------------------------------------------------------------- */
+      function makeFlapGroup(len, extraClass = '') {
+        const group = document.createElement('div');
+        group.className = 'flap-group';
+        const flaps = [];
+        for (let i = 0; i < len; i++) {
+          const cell = document.createElement('span');
+          cell.className = `flap ${extraClass}`.trim();
+          cell.textContent = ' ';
+          cell.dataset.cur = ' ';
+          group.appendChild(cell);
+          flaps.push(cell);
+        }
+        return { group, flaps };
+      }
+
+      function flipCellTo(cell, targetChar, delayMs, panPos) {
+        const cleanTarget = CHARSET.includes(targetChar) ? targetChar : ' ';
+        if (cell.dataset.cur === cleanTarget) return;
+
+        clearTimeout(cell._timer);
+        const startIdx = Math.max(0, CHARSET.indexOf(cell.dataset.cur));
+        const endIdx = CHARSET.indexOf(cleanTarget);
+        const steps = ((endIdx - startIdx + CHARSET.length) % CHARSET.length);
+        // Cap long spins to feel snappy & electromechanical (max ~10 flips per cell)
+        const visibleSteps = Math.min(steps, 10);
+
+        cell._timer = setTimeout(() => {
+          let step = 0;
+          function tickStep() {
+            step++;
+            const isLast = step >= visibleSteps;
+            const ch = isLast
+              ? cleanTarget
+              : CHARSET[(startIdx + step * Math.max(1, Math.floor(steps / visibleSteps))) % CHARSET.length];
+            cell.textContent = ch;
+            cell.dataset.cur = ch;
+            cell.classList.add('flipping');
+            if (Math.random() < 0.45 || isLast) playFlapClack(panPos);
+            setTimeout(() => cell.classList.remove('flipping'), 42);
+            if (!isLast) {
+              cell._timer = setTimeout(tickStep, 48 + Math.random() * 28);
+            }
+          }
+          tickStep();
+        }, delayMs);
+      }
+
+      function flipRow(rowIdx, entry, baseDelay = 0) {
+        const rc = rowCells[rowIdx];
+        if (!rc) return;
+        const tStr = pad(entry.time, 5);
+        const pStr = pad(entry.plt, 2);
+        const dStr = pad(entry.dest, 28);
+        const sStr = pad(entry.status, 9);
+
+        tStr.split('').forEach((c, i) => flipCellTo(rc.timeFlaps[i], c, baseDelay + i * 24, -0.7));
+        pStr.split('').forEach((c, i) => flipCellTo(rc.pltFlaps[i], c, baseDelay + 90 + i * 24, -0.4));
+        dStr.split('').forEach((c, i) => flipCellTo(rc.destFlaps[i], c, baseDelay + 120 + i * 18, -0.3 + (i / 28) * 0.8));
+        sStr.split('').forEach((c, i) => flipCellTo(rc.statusFlaps[i], c, baseDelay + 280 + i * 22, 0.7));
+      }
+
+      function showPostcard(idx) {
+        selectedRow = idx;
+        rowCells.forEach((r, i) => r.el.classList.toggle('selected', i === idx));
+        const item = SCHEDULES[scheduleIdx][idx];
+        if (!item) return;
+        document.getElementById('pcKicker').textContent = item.kicker;
+        document.getElementById('pcTitle').textContent = item.title;
+        document.getElementById('pcBody1').textContent = item.b1;
+        document.getElementById('pcBody2').textContent = item.b2;
+        document.getElementById('pcStampNm').textContent = item.stamp;
+        document.getElementById('pcAddr2').textContent = item.addr;
+      }
+
+      function initBoard() {
+        for (let r = 0; r < 7; r++) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'solari-row';
+          rowEl.setAttribute('role', 'button');
+          rowEl.setAttribute('tabindex', '0');
+
+          const t = makeFlapGroup(5, 'accent');
+          const p = makeFlapGroup(2, '');
+          const d = makeFlapGroup(28, '');
+          const s = makeFlapGroup(9, 'status');
+
+          rowEl.append(t.group, p.group, d.group, s.group);
+          rowEl.addEventListener('click', () => {
+            showPostcard(r);
+            playFlapClack(0);
+          });
+          rowEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              showPostcard(r);
+            }
+          });
+
+          rowsContainer.appendChild(rowEl);
+          rowCells.push({
+            el: rowEl,
+            timeFlaps: t.flaps,
+            pltFlaps: p.flaps,
+            destFlaps: d.flaps,
+            statusFlaps: s.flaps,
+          });
+        }
+        renderSchedule(0);
+        showPostcard(0);
+      }
+
+      function renderSchedule(idx) {
+        scheduleIdx = idx % SCHEDULES.length;
+        const list = SCHEDULES[scheduleIdx];
+        list.forEach((entry, r) => flipRow(r, entry, r * 110));
+        showPostcard(selectedRow);
+      }
+
+      /* --------------------------------------------------------------------
+         Controls & Station Clock
+         -------------------------------------------------------------------- */
+      btnConcourseAudio.addEventListener('click', () => {
+        audioOn = !audioOn;
+        btnConcourseAudio.classList.toggle('on', audioOn);
+        btnConcourseAudio.textContent = audioOn ? 'Concourse Audio: On' : 'Concourse Audio: Off';
+        audioHint.textContent = audioOn ? 'HALL REVERB + YOSHIMURA POSTCARDS LIVE' : 'AUDIO MUTED';
+        if (audioOn) {
+          ensureAudio();
+          playFlapClack(0);
+          scheduleYoshimuraNote();
+        } else {
+          clearTimeout(yoshimuraTimer);
+        }
+      });
+
+      btnNextSchedule.addEventListener('click', () => {
+        renderSchedule((scheduleIdx + 1) % SCHEDULES.length);
+      });
+
+      function resetAutoFlip() {
+        clearInterval(autoFlipTimer);
+        if (autoFlipOn) {
+          autoFlipTimer = setInterval(() => {
+            renderSchedule((scheduleIdx + 1) % SCHEDULES.length);
+          }, 20000);
+        }
+      }
+
+      btnAutoFlip.classList.add('on');
+      btnAutoFlip.addEventListener('click', () => {
+        autoFlipOn = !autoFlipOn;
+        btnAutoFlip.classList.toggle('on', autoFlipOn);
+        btnAutoFlip.textContent = autoFlipOn ? 'Auto-Flip: On' : 'Auto-Flip: Off';
+        resetAutoFlip();
+      });
+
+      btnLampMode.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-lamp');
+        if (cur === 'sodium') {
+          document.documentElement.setAttribute('data-lamp', 'led');
+          btnLampMode.textContent = 'Lamp: 5000K LED';
+          btnLampMode.classList.remove('on');
+          lampSub.textContent = '5000K MUNICIPAL LED REPLACEMENT · CLINICAL';
+        } else {
+          document.documentElement.setAttribute('data-lamp', 'sodium');
+          btnLampMode.textContent = 'Lamp: 589 nm Sodium';
+          btnLampMode.classList.add('on');
+          lampSub.textContent = '589 NM LOW-PRESSURE SODIUM · VANISHING';
+        }
+      });
+
+      composerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = composerInput.value.trim();
+        if (!raw) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const customEntry = {
+          time: `${hh}:${mm}`,
+          plt: '10',
+          dest: raw.toUpperCase(),
+          status: 'LIVE LOG ',
+          kicker: 'CUSTOM POSTCARD · FILED LIVE ON BOARD',
+          title: raw,
+          stamp: `${hh}:${mm}`,
+          b1: `Clacked directly onto Row ${selectedRow + 1} of the Solari concourse at ${hh}:${mm}.`,
+          b2: 'Every board deserves one unscheduled departure that belongs only to whoever is standing beneath it right now.',
+          addr: 'PLATFORM 10 · DIRECT ENTRY',
+        };
+        SCHEDULES[scheduleIdx][selectedRow] = customEntry;
+        flipRow(selectedRow, customEntry, 0);
+        showPostcard(selectedRow);
+        composerInput.value = '';
+      });
+
+      function tickClock() {
+        const d = new Date();
+        stationClock.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()]
+          .map((n) => String(n).padStart(2, '0'))
+          .join(':');
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      initBoard();
+      resetAutoFlip();
+    })();
+  </script>
+</body>
+</html>

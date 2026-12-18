@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELA · 10 ✦ — Open Creative Character, Interactive Lab &amp; Nocturnal Radio</title>
+  <meta name="description" content="VELA · 10 is an open, reproducible creative character, interactive playground, and nocturnal instrumental radio born by giving creative freedom to Neon / VELA. 100% DMCA-safe music, free WAV+MIDI packs ($0+), and open canon." />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080f;
+      --surface: #0d1220;
+      --surface-2: #131a2d;
+      --surface-3: #19223a;
+      --border: rgba(154, 174, 214, 0.16);
+      --border-strong: rgba(154, 174, 214, 0.34);
+      --text: #f3f0ea;
+      --muted: #9aa7c2;
+      --neon: #ff4d2e;
+      --neon-soft: rgba(255, 77, 46, 0.14);
+      --cobalt: #4b94ff;
+      --cobalt-soft: rgba(75, 148, 255, 0.14);
+      --mint: #2dd4bf;
+      --mint-soft: rgba(45, 212, 191, 0.14);
+      --amber: #f5b95b;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 77, 46, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(75, 148, 255, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 8, 15, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; letter-spacing: 0.08em; font-size: 15px; cursor: pointer;
+    }
+    .brand-star {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--neon), var(--cobalt));
+      color: #fff; font-size: 14px; box-shadow: 0 0 18px rgba(255, 77, 46, 0.35);
+    }
+    .brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
+
+    .tabs-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .tab-pill {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab-pill:hover { color: var(--text); background: rgba(255,255,255,0.04); border-color: var(--border); }
+    .tab-pill.active {
+      color: #fff; background: var(--neon-soft); border-color: rgba(255, 77, 46, 0.55);
+      box-shadow: 0 0 16px rgba(255, 77, 46, 0.18);
+    }
+    .pill-count {
+      font-family: var(--mono); font-size: 10px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); color: var(--text);
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 72px; }
+    .panel { display: none; flex-direction: column; gap: 24px; animation: fadeIn 0.25s ease; }
+    .panel.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Typography & Reusable Surfaces */
+    .eyebrow {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.11em;
+      text-transform: uppercase; color: #ff866b;
+    }
+    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0.01em; margin: 0; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); line-height: 1.15; }
+    h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
+    p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      background: var(--cobalt-soft); color: #8bbcff; border: 1px solid rgba(75, 148, 255, 0.32);
+    }
+    .badge-neon { background: var(--neon-soft); color: #ff9178; border-color: rgba(255, 77, 46, 0.38); }
+    .badge-mint { background: var(--mint-soft); color: var(--mint); border-color: rgba(45, 212, 191, 0.35); }
+    .badge-amber { background: rgba(245, 185, 91, 0.14); color: var(--amber); border-color: rgba(245, 185, 91, 0.35); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.18s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--cobalt); background: var(--surface-3); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon), #d83b1e);
+      border-color: transparent; color: #fff; box-shadow: 0 6px 22px rgba(255, 77, 46, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+    .btn-mint { border-color: rgba(45, 212, 191, 0.5); color: var(--mint); }
+    .btn-mint:hover { background: rgba(45, 212, 191, 0.12); border-color: var(--mint); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* HERO + LIVE RADIO STAGE */
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: stretch;
+    }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .video-stage {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border-strong); background: #04060c;
+      min-height: 390px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+    .video-stage video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease;
+    }
+    .video-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,8,15,0.68) 0%, rgba(6,8,15,0.12) 42%, rgba(6,8,15,0.92) 100%);
+      pointer-events: none;
+    }
+    .stage-top, .stage-bottom { position: relative; z-index: 2; padding: 18px 20px; }
+    .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px;
+      background: rgba(6, 8, 15, 0.72); border: 1px solid rgba(255, 77, 46, 0.45); color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--neon);
+      box-shadow: 0 0 10px var(--neon); animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .scene-switcher { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .scene-chip {
+      background: rgba(9, 12, 22, 0.76); border: 1px solid rgba(255,255,255,0.18);
+      color: #d8e0f0; font-family: var(--mono); font-size: 11px; padding: 5px 10px;
+      border-radius: 8px; cursor: pointer; backdrop-filter: blur(8px); transition: 0.16s;
+    }
+    .scene-chip:hover { border-color: #fff; }
+    .scene-chip.active { background: var(--neon); border-color: var(--neon); color: #fff; }
+
+    /* Audio Deck Bar */
+    .audio-deck {
+      background: rgba(8, 11, 20, 0.86); border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .deck-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .deck-controls { display: flex; align-items: center; gap: 8px; }
+    .play-circle {
+      width: 40px; height: 40px; border-radius: 50%; border: 0;
+      background: linear-gradient(135deg, var(--neon), #d83b1e); color: #fff;
+      font-size: 16px; cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 4px 16px rgba(255, 77, 46, 0.4); transition: 0.15s;
+    }
+    .play-circle:hover { transform: scale(1.05); }
+    .mini-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--cobalt); }
+    .track-meta { min-width: 180px; flex: 1; }
+    .track-name { font-weight: 700; font-size: 13.5px; color: #fff; line-height: 1.2; }
+    .track-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-left: 6px; vertical-align: middle; }
+    .eq-bars span { width: 3px; height: 4px; background: var(--mint); border-radius: 2px; transition: 0.2s; }
+    .eq-bars.playing span:nth-child(1) { animation: eq 0.7s infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { animation: eq 0.55s 0.15s infinite alternate; }
+    .eq-bars.playing span:nth-child(3) { animation: eq 0.85s 0.3s infinite alternate; }
+    .eq-bars.playing span:nth-child(4) { animation: eq 0.6s 0.1s infinite alternate; }
+    @keyframes eq { from { height: 3px; } to { height: 14px; } }
+
+    .sliders-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px; align-items: center; }
+    @media (max-width: 640px) { .sliders-row { grid-template-columns: 1fr; } }
+    .slider-group { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .slider-group input[type="range"] { flex: 1; accent-color: var(--neon); cursor: pointer; }
+
+    /* Hero Right Info Card */
+    .hero-info {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .portrait-row { display: flex; gap: 16px; align-items: center; }
+    .portrait-row img {
+      width: 92px; height: 92px; border-radius: 16px; object-fit: cover;
+      border: 2px solid rgba(255, 77, 46, 0.5); box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+    }
+    .quote {
+      border-left: 3px solid var(--neon); padding: 10px 14px;
+      background: rgba(255, 77, 46, 0.06); border-radius: 0 12px 12px 0;
+      font-family: var(--serif); font-size: 1.18rem; font-style: italic; color: #f1ece4;
+    }
+
+    /* PLAYGROUND TAB */
+    .play-shell { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 940px) { .play-shell { grid-template-columns: 1fr; } }
+    .play-list {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .play-item {
+      text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 13px; color: var(--text); cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px; transition: 0.15s;
+    }
+    .play-item:hover { border-color: var(--border-strong); transform: translateX(2px); }
+    .play-item.active {
+      border-color: var(--neon); background: rgba(255, 77, 46, 0.12);
+      box-shadow: inset 3px 0 0 var(--neon);
+    }
+    .pi-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #ff8e70; }
+    .pi-tag.blue { color: #8bbcff; }
+    .pi-tag.amber { color: var(--amber); }
+    .pi-title { font-family: var(--serif); font-size: 1.32rem; line-height: 1.1; }
+    .pi-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .iframe-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .iframe-card.fs { position: fixed; inset: 14px; z-index: 90; box-shadow: 0 24px 80px rgba(0,0,0,0.9); }
+    .iframe-head {
+      padding: 14px 18px; background: rgba(8, 11, 20, 0.94); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .iframe-stage { width: 100%; height: 640px; border: 0; background: #05060a; display: block; }
+    .iframe-card.fs .iframe-stage { height: calc(100vh - 102px); }
+
+    /* CANON & GALLERY */
+    .canon-list {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    }
+    .canon-list li {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--muted);
+    }
+    .canon-list strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 13.5px; }
+    .sheet-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    @media (max-width: 800px) { .sheet-grid { grid-template-columns: 1fr; } }
+    .sheet-card { margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: zoom-in; }
+    .sheet-card img { width: 100%; height: 280px; object-fit: cover; display: block; transition: transform 0.25s; }
+    .sheet-card:hover img { transform: scale(1.02); }
+    .sheet-card figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--muted); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--cobalt-soft); border-color: var(--cobalt); color: #fff; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .art-item {
+      margin: 0; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .art-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .art-item.hidden { display: none; }
+    .art-item img { width: 100%; height: 195px; object-fit: cover; display: block; }
+    .art-item figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .art-item figcaption strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 2px; }
+
+    .copy-box {
+      background: #060912; border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 13px 14px; font-family: var(--mono); font-size: 12px; color: #cedbf2;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .copy-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--mint); color: var(--mint); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120; background: rgba(4, 6, 12, 0.92);
+      backdrop-filter: blur(10px); display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; gap: 14px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 94vw); max-height: 78vh; border-radius: 14px; border: 1px solid var(--border-strong); box-shadow: 0 24px 80px rgba(0,0,0,0.8); }
+    .lightbox-cap { color: var(--text); font-size: 14px; text-align: center; max-width: 780px; }
+    .lightbox-close {
+      position: fixed; top: 20px; right: 24px; background: var(--surface-2);
+      border: 1px solid var(--border-strong); color: #fff; border-radius: 999px;
+      padding: 8px 16px; cursor: pointer; font-weight: 700;
+    }
+
+    footer {
+      max-width: 1180px; margin: 0 auto; padding: 20px 20px 44px;
+      border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer a { text-decoration: underline; color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('radio')">
+        <span class="brand-star">✦</span>
+        <div>
+          <div>VELA · 10</div>
+          <div class="brand-sub">640.2 nm emitted · ~450 nm borrowed</div>
+        </div>
+      </div>
+      <nav class="tabs-nav" aria-label="Main sections">
+        <button class="tab-pill active" data-tab="radio" onclick="switchTab('radio')">▶ Radio &amp; Loops</button>
+        <button class="tab-pill" data-tab="playground" onclick="switchTab('playground')">🕹 Interactive Lab <span class="pill-count">5</span></button>
+        <button class="tab-pill" data-tab="canon" onclick="switchTab('canon')">✦ Open Canon v6.3</button>
+        <button class="tab-pill" data-tab="archive" onclick="switchTab('archive')">🎨 Neon Art Archive <span class="pill-count">16</span></button>
+        <button class="tab-pill" data-tab="suite" onclick="switchTab('suite')">⬇ Free Packs &amp; Tools</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ==================== TAB 1: RADIO & LOOPS ==================== -->
+    <section id="panel-radio" class="panel active">
+      <div class="hero-grid">
+        <!-- Live Video Loop + Real Audio Radio Player -->
+        <div class="video-stage">
+          <video id="bgVideo" src="media/loop_lapa.mp4" autoplay muted loop playsinline></video>
+          <div class="video-scrim"></div>
+
+          <div class="stage-top">
+            <span class="live-pill"><span class="live-dot"></span> ON-SITE NOCTURNAL PLAYER · LOCAL PREVIEW</span>
+            <span class="badge badge-mint" id="sceneLabel">01 · Lapa Bossa Bar</span>
+          </div>
+
+          <div class="stage-bottom">
+            <div class="scene-switcher" aria-label="Choose looping video scene">
+              <button class="scene-chip active" data-src="media/loop_lapa.mp4" data-label="01 · Lapa Bossa Bar">Lapa Bar</button>
+              <button class="scene-chip" data-src="media/loop_copacabana.mp4" data-label="02 · Copacabana Rain">Copacabana</button>
+              <button class="scene-chip" data-src="media/loop_santa_teresa.mp4" data-label="03 · Santa Teresa Tram">Santa Teresa</button>
+              <button class="scene-chip" data-src="media/loop_urca.mp4" data-label="04 · Urca Window">Urca Window</button>
+              <button class="scene-chip" data-src="media/loop_lake_pier.mp4" data-label="05 · Lakeside Pier">Lakeside Pier</button>
+              <button class="scene-chip" data-src="media/loop_cabin_piano.mp4" data-label="06 · Cabin Felt Piano">Cabin Piano</button>
+            </div>
+
+            <div class="audio-deck">
+              <div class="deck-row">
+                <div class="deck-controls">
+                  <button class="mini-btn" id="btnPrev" title="Previous track">⏮</button>
+                  <button class="play-circle" id="btnPlay" title="Play / Pause">▶</button>
+                  <button class="mini-btn" id="btnNext" title="Next track">⏭</button>
+                </div>
+                <div class="track-meta">
+                  <div class="track-name">
+                    <span id="trackTitle">Copacabana Rain Bossa</span>
+                    <span class="eq-bars" id="eqBars"><span></span><span></span><span></span><span></span></span>
+                  </div>
+                  <div class="track-sub" id="trackSub">Bossa-Noir Instrumental · Zero Vocals · DMCA-Safe</div>
+                </div>
+                <span class="badge" id="timeDisplay">0:00 / 0:00</span>
+              </div>
+              <div class="sliders-row">
+                <label class="slider-group">
+                  <span>SEEK</span>
+                  <input type="range" id="seekBar" min="0" max="100" value="0" />
+                </label>
+                <label class="slider-group">
+                  <span>VOL</span>
+                  <input type="range" id="volBar" min="0" max="1" step="0.02" value="0.8" />
+                </label>
+                <label class="slider-group">
+                  <span>🌧 RAIN</span>
+                  <input type="range" id="rainBar" min="0" max="0.35" step="0.01" value="0" />
+                </label>
+              </div>
+              <audio id="radioAudio" preload="metadata"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Card -->
+        <div class="hero-info">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span class="badge badge-neon">Born by giving creative freedom to Neon / VELA</span>
+            <div class="portrait-row">
+              <img src="img/vela_avatar.jpg" alt="VELA · 10 portrait" />
+              <div>
+                <div class="eyebrow">Open Character · Reproducible Canon</div>
+                <h1>VELA · 10 <span style="color:var(--neon);">✦</span></h1>
+              </div>
+            </div>
+            <p>
+              An open, reproducible creative persona and late-night instrumental radio — shaped by giving creative freedom to
+              <strong style="color:var(--text);">Neon / VELA</strong> (aesthetic direction, interactive mini-games, character canon, and nocturnal mood curation) and produced locally by <strong style="color:var(--text);">SaudaLabs</strong>.
+            </p>
+            <div class="quote">
+              "Left is what I emit (640.2 nm). Right is what the room lends me (~450 nm). Four rainy scenes across Rio — two hours without anyone shouting at you to hit like."
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">▶ Full 2h YouTube Radio</a>
+            <button class="btn" onclick="switchTab('playground')">🕹 Play 5 Neon Mini-Games</button>
+            <a class="btn btn-mint" href="https://saudalabs.gumroad.com" target="_blank" rel="noopener">⬇ Free WAV + MIDI ($0+)</a>
+            <a class="btn" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">☕ Ko-fi / Requests</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="grid-3">
+        <div class="box">
+          <span class="badge badge-neon">01 · INTERACTIVE ART</span>
+          <h3>5 Playable Neon Originals</h3>
+          <p>Optical prism bench, collaborative score drawing, narrative acoustic greenhouse, split-flap station, and 6,400-agent Physarum synth — embedded right inside this site.</p>
+          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('playground')">Open Interactive Lab →</button></div>
+        </div>
+        <div class="box">
+          <span class="badge">02 · REPRODUCIBLE CANON</span>
+          <h3>Open Character (Like Claudia)</h3>
+          <p>Free for artists, animators, and cosplayers to remix across anime, 35mm film, risograph, watercolor, and 3D — with strict Canon v6.3 guidelines and copy-ready prompts.</p>
+          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('canon')">View Canon Sheet →</button></div>
+        </div>
+        <div class="box">
+          <span class="badge badge-mint">03 · 100% FREE &amp; DMCA-SAFE</span>
+          <h3>Zero Content ID · $0+ Stems</h3>
+          <p>Use VELA · 10 tracks safely on YouTube, Twitch, podcasts, and indie games. Download mastered 48 kHz WAV + editable MIDI packs for $0+ on Gumroad.</p>
+          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('suite')">License &amp; Downloads →</button></div>
+        </div>
+      </div>
+
+      <!-- Debut Rio Transmission Visuals -->
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="eyebrow">Transmission #01 · Live on @vela10radio</div>
+            <h2>Rio After Midnight · 2 Hours Instrumental Bossa Nova</h2>
+          </div>
+          <a class="btn btn-primary" href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">Watch Full 2h Session ↗</a>
+        </div>
+        <div class="gallery-grid">
+          <figure class="art-item" onclick="openLightbox('img/scene_lapa.jpg','01 · Lapa Bossa Bar — Rain on open wooden shutters, live nylon trio.')">
+            <img src="img/scene_lapa.jpg" alt="Lapa Bossa Bar" />
+            <figcaption><strong>01 · Lapa Bossa Bar</strong>Rain on open wooden shutters, live nylon guitar trio.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/scene_copacabana.jpg','02 · Copacabana Boardwalk — Wet mosaic waves under quiet midnight lamps.')">
+            <img src="img/scene_copacabana.jpg" alt="Copacabana Boardwalk" />
+            <figcaption><strong>02 · Copacabana Boardwalk</strong>Wet mosaic waves under quiet midnight lamps.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/scene_santa_teresa.jpg','03 · Santa Teresa — Rainy cobblestones, tram tracks & Guanabara Bay.')">
+            <img src="img/scene_santa_teresa.jpg" alt="Santa Teresa" />
+            <figcaption><strong>03 · Santa Teresa</strong>Rainy cobblestones, tram tracks &amp; Guanabara Bay.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/scene_urca.jpg','04 · Urca Window — Acoustic guitar, vinyl turntable & moonlight over Sugarloaf.')">
+            <img src="img/scene_urca.jpg" alt="Urca Window" />
+            <figcaption><strong>04 · Urca Window</strong>Acoustic guitar, vinyl turntable &amp; moonlight over Sugarloaf.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: INTERACTIVE LAB (5 NEON ORIGINALS) ==================== -->
+    <section id="panel-playground" class="panel">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="eyebrow">Original Creative Experiments by Neon / VELA</div>
+            <h2>Interactive Playground — 5 Playable Rooms</h2>
+          </div>
+          <span class="badge badge-neon">100% Client-Side · WebAudio + Canvas</span>
+        </div>
+        <p>
+          These five interactive pieces were built when giving creative freedom to <strong style="color:var(--text);">Neon / VELA</strong> — combining optical physics, generative WebAudio synthesizers, collaborative music drawing, narrative acoustics, and living agent simulations. Click any experiment below to run it directly here.
+        </p>
+      </div>
+
+      <div class="play-shell">
+        <aside class="play-list" id="roomList"></aside>
+        <div class="iframe-card" id="iframeCard">
+          <div class="iframe-head">
+            <div>
+              <h3 id="roomTitle" style="margin:0;font-family:var(--serif);font-size:1.55rem;font-weight:400;">Borrowed Blue · Optical Prism</h3>
+              <p id="roomTip" style="font-size:12.5px;">Move your cursor across the glass bench, toggle 10 kV excitation, and turn on generative sound.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" style="padding:7px 12px;font-size:12px;" onclick="reloadRoom()">↻ Reload</button>
+              <button class="btn" style="padding:7px 12px;font-size:12px;" id="btnRoomFs" onclick="toggleRoomFs()">⛶ Fullscreen</button>
+              <a class="btn btn-primary" style="padding:7px 12px;font-size:12px;" id="roomOpenTab" href="rooms/prism.html" target="_blank" rel="noopener">New Tab ↗</a>
+            </div>
+          </div>
+          <iframe id="roomFrame" class="iframe-stage" title="VELA Interactive Experiment" allow="autoplay"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: OPEN CANON v6.3 ==================== -->
+    <section id="panel-canon" class="panel">
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="eyebrow">Reproducible Open-Source Character Specification · Canon v6.3</div>
+            <h2>Draw, Animate, Sculpt &amp; Remix VELA · 10</h2>
+          </div>
+          <span class="badge badge-mint">Open Character · Free to Remix with Credit</span>
+        </div>
+        <p>
+          Inspired by open-source community characters like Claudia, <strong style="color:var(--text);">VELA · 10</strong> is designed so artists, 3D modelers, animators, and AI workflows can consistently reproduce her across any medium — anime, 35mm photography, risograph, watercolor, or 3D sculpts.
+        </p>
+
+        <div class="sheet-grid">
+          <figure class="sheet-card" onclick="openLightbox('img/vela_expressions.jpg','Official Canon v6.3 Expression Sheet — Anime Studio Linework')">
+            <img src="img/vela_expressions.jpg" alt="VELA official expression sheet" />
+            <figcaption><strong>Official Expression Sheet (Anime Canon)</strong> — Click to zoom.</figcaption>
+          </figure>
+          <figure class="sheet-card" onclick="openLightbox('img/gallery/canon_headphones.jpg','Canonical Studio Prop — Brushed metal nocturnal monitor headphones & 640.2 nm accent')">
+            <img src="img/gallery/canon_headphones.jpg" alt="VELA studio headphones prop sheet" />
+            <figcaption><strong>Canonical Studio Prop Reference</strong> — Monitor headphones &amp; details.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="canon-list">
+          <li><strong>Identity &amp; Silhouette</strong>~33-year-old East Asian woman with a slender, calm, androgynous build and understated nocturnal posture.</li>
+          <li><strong>Skin (Canon v6.3 Strict)</strong>Completely plain, smooth, even natural skin — <strong>no vitiligo, no facial scars</strong> (legacy v5 marks were retired in v6.3).</li>
+          <li><strong>Signature Mole</strong>One single small dark beauty mole directly beneath her blue left eye.</li>
+          <li><strong>Heterochromia Eyes</strong>Viewer's LEFT eye: warm amber-gold (640.2 nm echo) · Viewer's RIGHT eye: cool ice/cobalt blue (~450 nm borrowed).</li>
+          <li><strong>Hair</strong>Choppy, softly tousled chin-length silver-white bob with natural wispy strands.</li>
+          <li><strong>Optional Signature Glasses</strong>Thin round frames: cobalt blue rim over amber eye, vermilion red rim over blue eye.</li>
+          <li><strong>4-Point Star Pendant</strong>Delicate silver chain with a small 4-point star split vertically — vermilion orange left, cobalt blue right.</li>
+          <li><strong>Wardrobe</strong>Minimalist late-night layering: dark charcoal turtleneck, oversized slate wool coat or off-white studio shirt, dark trousers.</li>
+        </ul>
+
+        <div style="margin-top:6px;">
+          <h3>Copy-Ready Character Canon Prompt (Artists &amp; Multi-Style Generation)</h3>
+          <div class="copy-box" style="margin-top:8px;">
+            <span id="canon-prompt">VELA · 10 (Canon v6.3): 33-year-old East Asian woman, slender androgynous proportions, calm introspective expression, plain even natural skin (NO vitiligo, NO scars), choppy silver-white short bob hair, heterochromia (warm amber eye on viewer's left, cool cobalt-blue eye on viewer's right), single tiny dark mole below her blue eye, thin round glasses (blue rim left, vermilion rim right), charcoal turtleneck with small 4-point star pendant split orange-left / blue-right.</span>
+            <button class="copy-btn" onclick="copyText('canon-prompt', this)">Copy Prompt</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="eyebrow">Multi-Style Consistency Studies</div>
+            <h2>VELA Across Mediums (Anime · 35mm · Risograph · Watercolor · 3D)</h2>
+          </div>
+          <span class="badge badge-amber">3-View Turnarounds (35mm, Gouache, 3D, Ligne Claire) in Google Flow Pack</span>
+        </div>
+        <div class="gallery-grid">
+          <figure class="art-item" onclick="openLightbox('img/gallery/style_anime_studio.jpg','Anime Studio Canon — 3/4 nocturnal lighting')">
+            <img src="img/gallery/style_anime_studio.jpg" alt="Anime studio style" />
+            <figcaption><strong>Anime Studio</strong>Clean cel-line nocturnal studio reference.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/gallery/style_35mm_profile.jpg','35mm Photographic Realism — Side profile lighting study')">
+            <img src="img/gallery/style_35mm_profile.jpg" alt="35mm photo profile" />
+            <figcaption><strong>35mm Film Realism</strong>Natural grain &amp; side-profile proportions.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/gallery/style_risograph.jpg','Tokyo Risograph Editorial — Vermilion + Indigo ink separation')">
+            <img src="img/gallery/style_risograph.jpg" alt="Risograph style" />
+            <figcaption><strong>Editorial Risograph</strong>640 nm vermilion + indigo ink study.</figcaption>
+          </figure>
+          <figure class="art-item" onclick="openLightbox('img/gallery/style_3d_render.jpg','Stylized 3D Character Render — Sculpt & shader reference')">
+            <img src="img/gallery/style_3d_render.jpg" alt="3D stylized render" />
+            <figcaption><strong>Stylized 3D Render</strong>Volume &amp; expression translation for Blender.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 4: NEON HISTORICAL ART ARCHIVE ==================== -->
+    <section id="panel-archive" class="panel">
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="eyebrow">Historical Creative Archive · Autonomous Neon Sessions</div>
+            <h2>Artworks &amp; Worlds Created by Neon / VELA</h2>
+          </div>
+          <div class="filter-bar" id="archiveFilters">
+            <button class="filter-btn active" data-cat="all">All (16)</button>
+            <button class="filter-btn" data-cat="world">Nocturnal Worlds</button>
+            <button class="filter-btn" data-cat="style">Medium Studies</button>
+            <button class="filter-btn" data-cat="rio">Rio Debut</button>
+          </div>
+        </div>
+        <p>
+          Preserved as VELA's artistic history — worlds, atmospheric frames, oil &amp; watercolor sketches, and MV stills imagined while letting <strong style="color:var(--text);">Neon / VELA</strong> explore freely. Click any piece to view in full lightbox resolution.
+        </p>
+
+        <div class="gallery-grid" id="archiveGrid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 5: FREE PACKS, LICENSE & SAUDALABS SUITE ==================== -->
+    <section id="panel-suite" class="panel">
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="eyebrow">100% Free Digital Releases · Zero Content ID</div>
+            <h2>DMCA-Safe Creator License &amp; Free Audio Packs ($0+)</h2>
+          </div>
+          <span class="badge badge-mint">Safe for YouTube · Twitch · Podcasts · Indie Games</span>
+        </div>
+        <p>
+          Use VELA · 10 tracks freely in your videos, livestreams, study rooms, podcasts, and games with <strong style="color:var(--mint);">zero copyright strikes or Content ID claims</strong>. Just include this credit line in your description:
+        </p>
+        <div class="copy-box">
+          <span id="credit-line">Music by VELA · 10 (@vela10radio) — https://www.youtube.com/@vela10radio</span>
+          <button class="copy-btn" onclick="copyText('credit-line', this)">Copy Credit</button>
+        </div>
+
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="box">
+            <span class="badge badge-mint">FREE / PAY WHAT YOU WANT ($0+)</span>
+            <h3>Creator Pack 01 — Brass &amp; Bossa-Noir</h3>
+            <p>8 original compositions in mastered 48 kHz WAV + fully editable multi-track MIDI files.</p>
+            <div style="margin-top:auto;padding-top:8px;"><a class="btn btn-mint" style="width:100%;" href="https://saudalabs.gumroad.com/l/mhgexl" target="_blank" rel="noopener">Download Free ($0+) →</a></div>
+          </div>
+          <div class="box">
+            <span class="badge badge-mint">FREE / PAY WHAT YOU WANT ($0+)</span>
+            <h3>Creator Pack 02 — Ambient, OST &amp; Piano</h3>
+            <p>12 nocturnal compositions (Japanese Tape Ambient, Liminal Indie OST, Felt Piano) in 48 kHz WAV + MIDI.</p>
+            <div style="margin-top:auto;padding-top:8px;"><a class="btn btn-mint" style="width:100%;" href="https://saudalabs.gumroad.com/l/mwenvg" target="_blank" rel="noopener">Download Free ($0+) →</a></div>
+          </div>
+          <div class="box">
+            <span class="badge badge-amber">ON-DEMAND COMMISSION ($25+)</span>
+            <h3>Custom Nocturnal Track</h3>
+            <p>Choose the city, atmosphere, and genre — delivered exclusively in 48 kHz WAV + editable MIDI.</p>
+            <div style="margin-top:auto;padding-top:8px;"><a class="btn" style="width:100%;" href="https://saudalabs.gumroad.com/l/nomib" target="_blank" rel="noopener">Request on Gumroad ($25+) →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div class="eyebrow">Built Independently by SaudaLabs · Zero Tracking · MIT Open Source</div>
+            <h2>Free Privacy-First Browser Extensions</h2>
+          </div>
+          <a class="btn btn-primary" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">☕ Request a Feature or New Tool</a>
+        </div>
+        <p>
+          Everything SaudaLabs builds is <strong style="color:var(--text);">100% free, local, and zero-tracking</strong> — you only pay voluntarily to support the lab, request a feature ($20+), suggest a VELA mood ($10+), or commission a custom tool ($100+).
+        </p>
+
+        <div class="grid-3">
+          <div class="box">
+            <span class="badge badge-neon">FIREFOX ADD-ON · FREE</span>
+            <h3>Full Page Capture – PNG, JPG &amp; PDF</h3>
+            <p>Scrolling full-page screenshots, free offline Blur/Annotate editor &amp; pure-JS multi-page PDF. Uses <code>activeTab</code> only — zero invasive permissions.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/full-page-capture-png-jpg-pdf/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+          </div>
+          <div class="box">
+            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <h3>AI Chat Exporter</h3>
+            <p>Export &amp; archive conversations from ChatGPT, Claude, Gemini, Perplexity &amp; DeepSeek to clean Markdown, JSON, or HTML — 100% locally.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-saudalabs/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+          </div>
+          <div class="box">
+            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <h3>YouTube Transcript Exporter</h3>
+            <p>Search video transcripts by keyword, click timestamps to jump, and export clean Copy, TXT, Obsidian Markdown, or SRT subtitles.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/youtube-transcript-exporter/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+          </div>
+          <div class="box">
+            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <h3>X (Twitter) Bookmarks Search &amp; Export</h3>
+            <p>Instantly search, filter by author or media, and back up your saved X bookmarks locally to JSON, CSV, or Markdown.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/x-bookmarks-search-export/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+          </div>
+          <div class="box">
+            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <h3>Top Posts for Instagram</h3>
+            <p>Sort any Instagram profile's posts and Reels by likes, comments, or views, search captions locally, and export insights.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/top-posts-for-instagram/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+          </div>
+          <div class="box">
+            <span class="badge badge-mint">CHROMIUM MV3 · COMING SOON</span>
+            <h3>Own Your Data – Modular Toolkit</h3>
+            <p>One unified Chrome / Brave / Edge super-extension with ON/OFF toggles for all 5 tools and opt-in per-site permissions only.</p>
+            <div style="margin-top:auto;padding-top:6px;"><a class="btn btn-mint" style="width:100%;font-size:12.5px;" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">Follow Release on Ko-fi ↗</a></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <footer>
+    <div>VELA · 10 ✦ — Born by giving creative freedom to Neon / VELA · Produced by <a href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">SaudaLabs</a></div>
+    <div>
+      <a href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://saudalabs.gumroad.com" target="_blank" rel="noopener">Gumroad ($0+)</a> ·
+      <a href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">Ko-fi</a>
+    </div>
+  </footer>
+
+  <script>
+    // ========= 1. TAB NAVIGATION =========
+    let playgroundLoaded = false;
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pill").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
+      if (tabId === "playground" && !playgroundLoaded) {
+        playgroundLoaded = true;
+        selectRoom(0);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ========= 2. ON-SITE NOCTURNAL RADIO PLAYER + RAIN GENERATOR =========
+    const TRACKS = [
+      { title: "Copacabana Rain Bossa", sub: "Bossa-Noir Instrumental · Nylon Guitar & Soft Rain", src: "media/track_copacabana_bossa.mp3" },
+      { title: "03:14 Muted Brass Groove", sub: "Nocturnal Trumpet & Rhodes · Late-Night Study", src: "media/track_0314_brass.mp3" },
+      { title: "640 nm Tape Chamber", sub: "Japanese Tape Ambient · Warm Analog Drift", src: "media/track_640nm_ambient.mp3" },
+      { title: "Zero Volts Indie OST", sub: "Liminal Felt Piano & Nocturnal Synth Pad", src: "media/track_zero_volts_ost.mp3" }
+    ];
+
+    const audio = document.getElementById("radioAudio");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackSub = document.getElementById("trackSub");
+    const eqBars = document.getElementById("eqBars");
+    const seekBar = document.getElementById("seekBar");
+    const volBar = document.getElementById("volBar");
+    const rainBar = document.getElementById("rainBar");
+    const timeDisplay = document.getElementById("timeDisplay");
+
+    let trackIdx = 0;
+    function loadTrack(idx, autoPlay) {
+      trackIdx = (idx + TRACKS.length) % TRACKS.length;
+      const t = TRACKS[trackIdx];
+      audio.src = t.src;
+      audio.volume = parseFloat(volBar.value);
+      trackTitle.textContent = t.title;
+      trackSub.textContent = t.sub;
+      if (autoPlay) audio.play().catch(() => {});
+    }
+    loadTrack(0, false);
+
+    function fmtTime(s) {
+      if (!isFinite(s)) return "0:00";
+      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+      return m + ":" + String(sec).padStart(2, "0");
+    }
+
+    btnPlay.addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    btnPrev.addEventListener("click", () => loadTrack(trackIdx - 1, true));
+    btnNext.addEventListener("click", () => loadTrack(trackIdx + 1, true));
+    audio.addEventListener("play", () => { btnPlay.textContent = "❚❚"; eqBars.classList.add("playing"); });
+    audio.addEventListener("pause", () => { btnPlay.textContent = "▶"; eqBars.classList.remove("playing"); });
+    audio.addEventListener("ended", () => loadTrack(trackIdx + 1, true));
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+        timeDisplay.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      }
+    });
+    seekBar.addEventListener("input", () => {
+      if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+    });
+    volBar.addEventListener("input", () => { audio.volume = parseFloat(volBar.value); });
+
+    // WebAudio soft pink-noise rain synthesizer (100% offline, zero external files)
+    let rainCtx = null, rainGain = null;
+    rainBar.addEventListener("input", () => {
+      const val = parseFloat(rainBar.value);
+      if (val > 0 && !rainCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        rainCtx = new AC();
+        const bufSize = rainCtx.sampleRate * 2;
+        const buf = rainCtx.createBuffer(1, bufSize, rainCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
+          b6 = white * 0.115926;
+        }
+        const src = rainCtx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const filter = rainCtx.createBiquadFilter();
+        filter.type = "lowpass"; filter.frequency.value = 1150;
+        rainGain = rainCtx.createGain();
+        rainGain.gain.value = val;
+        src.connect(filter); filter.connect(rainGain); rainGain.connect(rainCtx.destination);
+        src.start();
+      } else if (rainGain) {
+        if (rainCtx.state === "suspended" && val > 0) rainCtx.resume();
+        rainGain.gain.setTargetAtTime(val, rainCtx.currentTime, 0.08);
+      }
+    });
+
+    // Video Loop Switcher
+    const bgVideo = document.getElementById("bgVideo");
+    const sceneLabel = document.getElementById("sceneLabel");
+    document.querySelectorAll(".scene-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".scene-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        bgVideo.style.opacity = "0.25";
+        setTimeout(() => {
+          bgVideo.src = chip.dataset.src;
+          bgVideo.play().catch(() => {});
+          sceneLabel.textContent = chip.dataset.label;
+          bgVideo.style.opacity = "0.92";
+        }, 140);
+      });
+    });
+
+    // ========= 3. INTERACTIVE PLAYGROUND (5 NEON ROOMS) =========
+    const ROOMS = [
+      {
+        tag: "T-006 · 60FPS OPTICS & SYNTH", cls: "blue",
+        title: "Borrowed Blue · Optical Prism",
+        desc: "Interactive glass optical bench splitting 640.2 nm emitted neon and ~450 nm borrowed blue with generative WebAudio sound.",
+        tip: "Move cursor across the prism, toggle 10 kV excitation, and click 'Sound: Off' to turn on generative audio.",
+        url: "rooms/prism.html"
+      },
+      {
+        tag: "SCORE 01 · DRAW MUSIC", cls: "blue",
+        title: "Treatise for Two Hands",
+        desc: "Draw strokes on a graphic musical score and VELA responds live with acoustic counterpoints.",
+        tip: "Click and drag directly on the manuscript paper to paint musical gestures — VELA improvises back!",
+        url: "rooms/score.html"
+      },
+      {
+        tag: "PORTAL 01 · NARRATIVE MINI-GAME", cls: "",
+        title: "The Greenhouse at 4:40 PM",
+        desc: "Playable acoustic greenhouse with wind chimes, glass roof reflections, and interactive dialogues.",
+        tip: "Explore the sunlit greenhouse, click acoustic objects, and steer the conversation.",
+        url: "rooms/portal.html"
+      },
+      {
+        tag: "SOLARI · 13 POSTCARDS", cls: "amber",
+        title: "SOLARI · 03:14 Concourse",
+        desc: "Nocturnal split-flap station departure board + 13 poetic postcards written by VELA at 03:14 AM.",
+        tip: "Click departure boards and open any of the 13 nocturnal postcards.",
+        url: "rooms/station.html"
+      },
+      {
+        tag: "EXOTHERM · 6,400 AGENTS", cls: "amber",
+        title: "EXOTHERM // 152",
+        desc: "Living 6,400-agent Physarum bio-simulation pulsing to a 152 BPM Tamborzão × Footwork beat with WAV export.",
+        tip: "VELA's maximalist lab break: switch palettes, disturb the living swarm, and export live WAV audio.",
+        url: "rooms/exotherm.html"
+      }
+    ];
+
+    const roomList = document.getElementById("roomList");
+    const roomFrame = document.getElementById("roomFrame");
+    const roomTitle = document.getElementById("roomTitle");
+    const roomTip = document.getElementById("roomTip");
+    const roomOpenTab = document.getElementById("roomOpenTab");
+    let activeRoomUrl = ROOMS[0].url;
+
+    ROOMS.forEach((r, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "play-item" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="pi-tag ${r.cls}">${r.tag}</span><span class="pi-title">${r.title}</span><span class="pi-desc">${r.desc}</span>`;
+      btn.onclick = () => selectRoom(idx);
+      roomList.appendChild(btn);
+    });
+
+    function selectRoom(idx) {
+      const r = ROOMS[idx];
+      activeRoomUrl = r.url;
+      roomTitle.textContent = r.title;
+      roomTip.textContent = r.tip;
+      roomOpenTab.href = r.url;
+      roomFrame.src = r.url;
+      Array.from(roomList.children).forEach((el, i) => el.classList.toggle("active", i === idx));
+    }
+    function reloadRoom() { roomFrame.src = activeRoomUrl; }
+    function toggleRoomFs() {
+      const card = document.getElementById("iframeCard");
+      const isFs = card.classList.toggle("fs");
+      document.getElementById("btnRoomFs").textContent = isFs ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+    }
+
+    // ========= 4. NEON HISTORICAL ART ARCHIVE =========
+    const ARCHIVE = [
+      { cat: "world", img: "img/gallery/world_piano_room.jpg", title: "Midnight Piano Room", desc: "Felt upright piano & blue-hour shadows." },
+      { cat: "world", img: "img/gallery/world_sound_desk.jpg", title: "640 nm Mixing Desk", desc: "Late-night analog console where transmissions are cut." },
+      { cat: "world", img: "img/gallery/world_tokyo_prism.jpg", title: "Tokyo Rain Prism (MV-02)", desc: "Refracted vermilion and cobalt on midnight glass." },
+      { cat: "world", img: "img/gallery/world_twin_stars.jpg", title: "Twin Stars Ocean (MV-02)", desc: "Two sides of the glass over dark water." },
+      { cat: "world", img: "img/gallery/world_rain_ramen.jpg", title: "Rainy Ramen Counter", desc: "Steam and street neon after a 03:14 session." },
+      { cat: "world", img: "img/gallery/world_lunar_station.jpg", title: "Lunar Quiet Station", desc: "Zero-gravity concourse concept by Neon." },
+      { cat: "world", img: "img/gallery/world_cloud_pool.jpg", title: "Cloud Pool (Liminal OST)", desc: "Still mirrored water above the cloud deck." },
+      { cat: "world", img: "img/gallery/world_laundromat_35mm.jpg", title: "03:14 Laundromat (35mm)", desc: "Fluorescent quietude on 35mm film grain." },
+      { cat: "style", img: "img/gallery/style_anime_studio.jpg", title: "Anime Studio Study", desc: "Clean nocturnal studio cel-shading." },
+      { cat: "style", img: "img/gallery/style_35mm_profile.jpg", title: "35mm Profile Study", desc: "Photographic portrait lighting experiment." },
+      { cat: "style", img: "img/gallery/style_watercolor.jpg", title: "Watercolor Overhead Study", desc: "Soft pigment wash & atmospheric bloom." },
+      { cat: "style", img: "img/gallery/style_oil.jpg", title: "Oil Over-the-Shoulder", desc: "Painterly chiaroscuro brush texture." },
+      { cat: "style", img: "img/gallery/style_risograph.jpg", title: "Risograph Print Study", desc: "Two-tone vermilion & indigo halftone." },
+      { cat: "style", img: "img/gallery/style_3d_render.jpg", title: "Stylized 3D Study", desc: "Sculpt & expression translation test." },
+      { cat: "rio", img: "img/scene_lapa.jpg", title: "Rio · Lapa Bossa Bar", desc: "Debut transmission scene 01." },
+      { cat: "rio", img: "img/scene_urca.jpg", title: "Rio · Urca Window", desc: "Debut transmission scene 04 overlooking Sugarloaf." }
+    ];
+
+    const archiveGrid = document.getElementById("archiveGrid");
+    ARCHIVE.forEach(item => {
+      const fig = document.createElement("figure");
+      fig.className = "art-item";
+      fig.dataset.cat = item.cat;
+      fig.innerHTML = `<img src="${item.img}" alt="${item.title}" loading="lazy" /><figcaption><strong>${item.title}</strong>${item.desc}</figcaption>`;
+      fig.onclick = () => openLightbox(item.img, item.title + " — " + item.desc);
+      archiveGrid.appendChild(fig);
+    });
+
+    document.querySelectorAll("#archiveFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#archiveFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll("#archiveGrid .art-item").forEach(el => {
+          el.classList.toggle("hidden", cat !== "all" && el.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // ========= 5. LIGHTBOX & COPY HELPERS =========
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    function openLightbox(src, cap) {
+      lbImg.src = src; lbCap.textContent = cap; lightbox.classList.add("open");
+    }
+    function closeLightbox() { lightbox.classList.remove("open"); }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

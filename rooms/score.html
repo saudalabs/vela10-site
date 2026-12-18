@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCORE 01 · Treatise for Two Hands — VELA</title>
+  <meta name="description" content="A live graphic musical score and drawn-sound duet after Norman McLaren and Cornelius Cardew. Draw brushstrokes that play as music while VELA draws live harmonic counter-gestures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3eee3;
+      --paper-2: #ebe4d5;
+      --ink: #1a1917;
+      --ink-2: #5b564e;
+      --ink-3: #8c8579;
+      --line: rgba(26, 25, 23, 0.14);
+      --line-strong: rgba(26, 25, 23, 0.28);
+      --vermilion: #e84a27;
+      --cobalt: #2f5fa3;
+      --ochre: #c88c2b;
+      --charcoal: #1f1e1c;
+      --vela-ink: #6a6760;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Space Grotesk", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px clamp(14px, 2.8vw, 34px) 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-col {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      color: var(--vermilion);
+      font-style: italic;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      background: #ffffff;
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .btn.primary:hover { background: #33312d; }
+
+    .btn.active-duet {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fffaf4;
+      font-weight: 500;
+    }
+
+    /* Tool Palette Ribbon */
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+    }
+
+    .brush-group, .param-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brush-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .brush-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .brush-btn.active {
+      border-color: var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(26, 25, 23, 0.08);
+    }
+
+    .b-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .b-swatch.sq { border-radius: 1px; }
+
+    .select-ctl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .tempo-ctl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+    }
+
+    .tempo-ctl input { width: 78px; accent-color: var(--vermilion); cursor: pointer; }
+
+    /* Main Archival Drafting Table Canvas */
+    .drafting-table {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 64vh, 650px);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 22px 54px rgba(26, 25, 23, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #scoreCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vela-whisper {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 6px 12px;
+      background: rgba(243, 238, 227, 0.90);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+      pointer-events: none;
+      max-width: calc(100% - 32px);
+    }
+
+    .vela-whisper strong {
+      color: var(--vermilion);
+      font-weight: 500;
+    }
+
+    /* Bottom Legend & Presets */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 16px;
+    }
+
+    .card-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      border-radius: 2px;
+    }
+
+    .card-panel h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+
+    .card-panel p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 880px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-wrap">
+    <header class="topbar">
+      <div class="brand-col">
+        <a class="back-link" href="../index.html">← VELA Studio</a>
+        <h1>Score 01 · <em>Treatise for Two Hands</em></h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn primary" id="btnPlay" type="button">▶ Play Score</button>
+        <button class="btn active-duet" id="btnDuet" type="button" title="When on, VELA listens to your brushstroke and paints a harmonic counter-gesture">VELA Duet: On</button>
+        <button class="btn" id="btnUndo" type="button">Undo</button>
+        <button class="btn" id="btnClear" type="button">Clear Page</button>
+        <button class="btn" id="btnPrintPng" type="button">Save Print (PNG)</button>
+        <button class="btn" id="btnExportJson" type="button">Export JSON</button>
+        <label class="btn" style="margin:0">
+          Import JSON
+          <input id="fileImportJson" type="file" accept=".json,application/json" style="display:none">
+        </label>
+      </div>
+    </header>
+
+    <section class="palette-bar" aria-label="Drawing brushes and musical scale">
+      <div class="brush-group" role="radiogroup" aria-label="Graphic score brushes">
+        <button class="brush-btn active" data-brush="ribbon" type="button">
+          <span class="b-swatch" style="background:#1f1e1c"></span>
+          Ink Ribbon <small>(Bowed Cello)</small>
+        </button>
+        <button class="brush-btn" data-brush="dots" type="button">
+          <span class="b-swatch" style="background:#e84a27"></span>
+          Vermilion Dots <small>(Plucked Glass)</small>
+        </button>
+        <button class="brush-btn" data-brush="arc" type="button">
+          <span class="b-swatch sq" style="background:#2f5fa3"></span>
+          Cobalt Arc <small>(Warm Chord)</small>
+        </button>
+        <button class="brush-btn" data-brush="stipple" type="button">
+          <span class="b-swatch sq" style="background:#c88c2b"></span>
+          Gold Stipple <small>(Percussion)</small>
+        </button>
+      </div>
+
+      <div class="param-group">
+        <select class="select-ctl" id="scaleSelect" aria-label="Musical tuning scale">
+          <option value="lydian">Sunlit Lydian (G)</option>
+          <option value="brazil">Clube Maj9 (F)</option>
+          <option value="yoshimura">Yoshimura Pentatonic (C)</option>
+          <option value="dorian">Nocturnal Dorian (A)</option>
+          <option value="free">Free Pitch (Pure McLaren)</option>
+        </select>
+
+        <label class="tempo-ctl">
+          <span>SWEEP</span>
+          <input id="speedSlider" type="range" min="6" max="20" step="1" value="12" aria-label="Playhead loop duration in seconds">
+          <span id="speedReadout">12s</span>
+        </label>
+      </div>
+    </section>
+
+    <main class="drafting-table">
+      <canvas id="scoreCanvas" aria-label="Interactive graphic musical score canvas"></canvas>
+      <div class="vela-whisper" id="whisperBar">
+        <strong>VELA · DUET READY</strong> — Draw anywhere on the drafting sheet. Press Play to sweep the optical reader, and I’ll sketch quiet counter-gestures beside your lines.
+      </div>
+    </main>
+
+    <section class="footer-grid">
+      <div class="card-panel">
+        <h2>How Graphic Sound Works (After Norman McLaren &amp; Cornelius Cardew)</h2>
+        <p>
+          Height on the drafting page is pitch (low tones near the bottom margin, bright overtones near the top); horizontal position is time. <strong>Ink Ribbons</strong> bend continuously along your hand’s exact curve; <strong>Vermilion Dots</strong> pluck resonant glass marimba notes; <strong>Cobalt Arcs</strong> bloom into sustained chords; <strong>Gold Stipples</strong> trigger brushed percussion and mechanical clicks. With <strong>VELA Duet</strong> active, every gesture you draw receives a restrained, handwritten reply in graphite-silver ink.
+        </p>
+      </div>
+      <div class="card-panel">
+        <h2>Starter Graphic Scores &amp; Open Protocol</h2>
+        <p>Load one of VELA’s pre-drawn scores, or export/import pure JSON so humans and other AI models can co-compose on the same sheet.</p>
+        <div class="preset-row">
+          <button class="btn" id="presetCardew" type="button">I · Cardew’s Window</button>
+          <button class="btn" id="presetMcLaren" type="button">II · McLaren’s Rain</button>
+          <button class="btn" id="presetBlank" type="button">III · Blank Paper</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('scoreCanvas');
+      const ctx = canvas.getContext('2d');
+      const btnPlay = document.getElementById('btnPlay');
+      const btnDuet = document.getElementById('btnDuet');
+      const btnUndo = document.getElementById('btnUndo');
+      const btnClear = document.getElementById('btnClear');
+      const btnPrintPng = document.getElementById('btnPrintPng');
+      const btnExportJson = document.getElementById('btnExportJson');
+      const fileImportJson = document.getElementById('fileImportJson');
+      const scaleSelect = document.getElementById('scaleSelect');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedReadout = document.getElementById('speedReadout');
+      const whisperBar = document.getElementById('whisperBar');
+      const brushBtns = document.querySelectorAll('.brush-btn');
+
+      // Musical scales (MIDI semitone offsets from base note, spanning ~2.5 octaves)
+      const SCALES = {
+        lydian:    { root: 55, intervals: [0, 2, 4, 6, 7, 9, 11] },  // G Lydian
+        brazil:    { root: 53, intervals: [0, 2, 4, 7, 9, 11] },     // F Maj9 sunlit
+        yoshimura: { root: 60, intervals: [0, 2, 4, 7, 9] },         // C Pentatonic
+        dorian:    { root: 57, intervals: [0, 2, 3, 5, 7, 9, 10] },  // A Dorian
+        free:      null,                                             // Continuous McLaren optical pitch!
+      };
+
+      const VELA_REPLIES = [
+        'Answered your curve with a quiet fifth below.',
+        'Left space around your dots—added a soft cobalt floor.',
+        'Mirrored that lift near the right margin.',
+        'Tucked two tiny wood clicks into the gap you left.',
+        'Holding a long thread so your rhythm has room to breathe.',
+        'Echoed your line half a beat later in silver graphite.',
+      ];
+
+      let W = 1100;
+      let H = 560;
+      let activeBrush = 'ribbon';
+      let duetOn = true;
+      let playing = false;
+      let loopSec = 12;
+      let playheadX = 0; // normalized 0..1
+      let lastFrameTime = performance.now();
+
+      // Strokes array: { id, brush: 'ribbon'|'dots'|'arc'|'stipple', author: 'human'|'vela', points: [{x,y,r?}], reveal?: 0..1 }
+      let strokes = [];
+      let currentStroke = null;
+      let activeFlashes = []; // visual pulse bursts when playhead triggers a mark
+
+      /* ====================================================================
+         Web Audio Engine: Warm Bowed Ribbon, Glass Dots, Cobalt Chords, Stipple
+         ==================================================================== */
+      let ac = null;
+      let masterGain = null;
+      let reverb = null;
+      let noiseBuf = null;
+      // Continuous active ribbon voices keyed by stroke id
+      const ribbonVoices = new Map();
+
+      function ensureAudio() {
+        if (!ac) {
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          ac = new Ctor();
+
+          masterGain = ac.createGain();
+          masterGain.gain.value = 0.72;
+
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.ratio.value = 3;
+          masterGain.connect(comp).connect(ac.destination);
+
+          // Warm drafting-studio room reverb (2.4s)
+          const sr = ac.sampleRate;
+          const irLen = Math.floor(sr * 2.4);
+          const ir = ac.createBuffer(2, irLen, sr);
+          for (let c = 0; c < 2; c++) {
+            const d = ir.getChannelData(c);
+            let lp = 0;
+            for (let i = 0; i < irLen; i++) {
+              const env = Math.pow(1 - i / irLen, 2.5);
+              lp = lp * 0.68 + (Math.random() * 2 - 1) * env * 0.32;
+              d[i] = lp * 0.85;
+            }
+          }
+          reverb = ac.createConvolver();
+          reverb.buffer = ir;
+          const rg = ac.createGain();
+          rg.gain.value = 0.36;
+          reverb.connect(rg).connect(masterGain);
+
+          // Short percussion noise
+          const nl = Math.floor(sr * 0.16);
+          noiseBuf = ac.createBuffer(1, nl, sr);
+          const nd = noiseBuf.getChannelData(0);
+          for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
+        }
+        if (ac.state === 'suspended') ac.resume();
+        return ac;
+      }
+
+      function yToFreq(normY) {
+        const clamped = Math.max(0.06, Math.min(0.94, normY));
+        const inv = 1 - (clamped - 0.06) / 0.88; // 0 bottom -> 1 top
+        const mode = scaleSelect.value;
+        const spec = SCALES[mode];
+        if (!spec) {
+          // Pure continuous McLaren frequency (130 Hz .. 1046 Hz)
+          return 130.81 * Math.pow(2, inv * 3.0);
+        }
+        const totalNotes = spec.intervals.length * 2 + 3;
+        const idx = Math.round(inv * (totalNotes - 1));
+        const oct = Math.floor(idx / spec.intervals.length);
+        const deg = idx % spec.intervals.length;
+        const midi = spec.root + oct * 12 + spec.intervals[deg];
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      function playGlassDot(normX, normY, radius = 10, isVela = false) {
+        const ctxA = ensureAudio();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        const freq = yToFreq(normY);
+
+        const osc = ctxA.createOscillator();
+        const over = ctxA.createOscillator();
+        const env = ctxA.createGain();
+        const oEnv = ctxA.createGain();
+
+        osc.type = isVela ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * 2.002, now);
+
+        const amp = Math.min(0.22, 0.07 + (radius / 26) * 0.14) * (isVela ? 0.72 : 1);
+        const decay = 0.65 + (radius / 24) * 1.4;
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(amp, now + 0.01);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+        oEnv.gain.setValueAtTime(0.0001, now);
+        oEnv.gain.linearRampToValueAtTime(amp * 0.25, now + 0.008);
+        oEnv.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.45);
+
+        const lp = ctxA.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(isVela ? 1800 : 2800, now);
+
+        osc.connect(lp);
+        over.connect(oEnv).connect(lp);
+        lp.connect(env);
+
+        let out = env;
+        if (ctxA.createStereoPanner) {
+          const pan = ctxA.createStereoPanner();
+          pan.pan.value = (normX - 0.5) * 1.4;
+          env.connect(pan);
+          out = pan;
+        }
+        out.connect(masterGain);
+        out.connect(reverb);
+
+        osc.start(now); over.start(now);
+        osc.stop(now + decay + 0.08); over.stop(now + decay + 0.08);
+      }
+
+      function playCobaltChord(normX, yTop, yBot, durSec, isVela = false) {
+        const ctxA = ensureAudio();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        const f1 = yToFreq(yBot);
+        const f2 = yToFreq((yTop + yBot) * 0.5);
+        const f3 = yToFreq(yTop);
+        const dur = Math.max(0.7, Math.min(4.2, durSec));
+
+        const lp = ctxA.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(340, now);
+        lp.frequency.exponentialRampToValueAtTime(isVela ? 1100 : 1650, now + dur * 0.45);
+        lp.frequency.exponentialRampToValueAtTime(320, now + dur + 0.6);
+
+        const env = ctxA.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(isVela ? 0.085 : 0.115, now + Math.min(0.45, dur * 0.35));
+        env.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.75);
+
+        [f1, f2, f3].forEach((f, idx) => {
+          const osc = ctxA.createOscillator();
+          osc.type = idx === 1 ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(f * 0.5, now); // warm cello/pad register
+          osc.detune.setValueAtTime((idx - 1) * 4.5, now);
+          const vg = ctxA.createGain();
+          vg.gain.value = 0.28;
+          osc.connect(vg).connect(lp);
+          osc.start(now);
+          osc.stop(now + dur + 0.85);
+        });
+
+        lp.connect(env).connect(reverb);
+        env.connect(masterGain);
+      }
+
+      function playStipplePerc(normX, normY, isVela = false) {
+        const ctxA = ensureAudio();
+        if (!ctxA || !noiseBuf) return;
+        const now = ctxA.currentTime;
+
+        if (normY > 0.66) {
+          // Low warm wooden thud
+          const osc = ctxA.createOscillator();
+          const env = ctxA.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(118, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.11);
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(isVela ? 0.16 : 0.22, now + 0.005);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          osc.connect(env).connect(masterGain);
+          osc.start(now); osc.stop(now + 0.2);
+        } else {
+          // Crisp brushed paper / metallic click
+          const src = ctxA.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ctxA.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1200 + (1 - normY) * 3200;
+          bp.Q.value = normY < 0.35 ? 4.5 : 1.5;
+          const env = ctxA.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(isVela ? 0.075 : 0.11, now + 0.004);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+          src.connect(bp).connect(env).connect(masterGain);
+          env.connect(reverb);
+          src.start(now); src.stop(now + 0.1);
+        }
+      }
+
+      function updateRibbonVoice(stroke, normY, active) {
+        const key = stroke.id;
+        if (!active) {
+          const v = ribbonVoices.get(key);
+          if (v && ac) {
+            const now = ac.currentTime;
+            v.env.gain.cancelScheduledValues(now);
+            v.env.gain.setTargetAtTime(0.0001, now, 0.055);
+            ribbonVoices.delete(key);
+            setTimeout(() => { try { v.osc.stop(); v.osc2.stop(); } catch {} }, 280);
+          }
+          return;
+        }
+        const ctxA = ensureAudio();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        const targetFreq = yToFreq(normY);
+
+        let v = ribbonVoices.get(key);
+        if (!v) {
+          const osc = ctxA.createOscillator();
+          const osc2 = ctxA.createOscillator();
+          const lp = ctxA.createBiquadFilter();
+          const env = ctxA.createGain();
+
+          osc.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc.frequency.setValueAtTime(targetFreq, now);
+          osc2.frequency.setValueAtTime(targetFreq * 0.5, now);
+
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(stroke.author === 'vela' ? 1150 : 1550, now);
+          lp.Q.value = 2.2;
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.setTargetAtTime(stroke.author === 'vela' ? 0.068 : 0.092, now, 0.06);
+
+          osc.connect(lp);
+          osc2.connect(lp);
+          lp.connect(env).connect(masterGain);
+          env.connect(reverb);
+
+          osc.start(now); osc2.start(now);
+          v = { osc, osc2, lp, env };
+          ribbonVoices.set(key, v);
+        } else {
+          v.osc.frequency.setTargetAtTime(targetFreq, now, 0.035);
+          v.osc2.frequency.setTargetAtTime(targetFreq * 0.5, now, 0.035);
+        }
+      }
+
+      function stopAllRibbons() {
+        ribbonVoices.forEach((v) => {
+          if (ac) {
+            v.env.gain.cancelScheduledValues(ac.currentTime);
+            v.env.gain.setTargetAtTime(0.0001, ac.currentTime, 0.04);
+          }
+          setTimeout(() => { try { v.osc.stop(); v.osc2.stop(); } catch {} }, 220);
+        });
+        ribbonVoices.clear();
+      }
+
+      /* ====================================================================
+         VELA's Live Call-and-Response Duet Counter-Gesture Composer!
+         ==================================================================== */
+      let nextId = 1;
+      function makeId() { return `s_${nextId++}_${Date.now()}`; }
+
+      function composeVelaReply(humanStroke) {
+        if (!duetOn || !humanStroke || !humanStroke.points.length) return;
+        const pts = humanStroke.points;
+        const xs = pts.map((p) => p.x);
+        const ys = pts.map((p) => p.y);
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        const avgY = ys.reduce((a, b) => a + b, 0) / ys.length;
+        const spanX = Math.max(0.06, maxX - minX);
+
+        let reply = null;
+
+        if (humanStroke.brush === 'ribbon') {
+          // Answer a bowed curve with a delicate counter-melody ribbon shifted in time & fifth interval
+          const shiftX = Math.min(0.84 - maxX, 0.08);
+          const harmonicShiftY = avgY > 0.5 ? -0.18 : 0.16;
+          const sampled = pts.filter((_, i) => i % 2 === 0 || i === pts.length - 1).map((p) => ({
+            x: Math.max(0.04, Math.min(0.96, p.x + shiftX)),
+            y: Math.max(0.10, Math.min(0.90, p.y + harmonicShiftY + Math.sin(p.x * 16) * 0.025)),
+          }));
+          reply = { id: makeId(), brush: 'ribbon', author: 'vela', points: sampled, reveal: 0 };
+        } else if (humanStroke.brush === 'dots') {
+          // Answer crisp dots with either a gentle sustained cobalt chord floor or two echoing dots
+          if (Math.random() < 0.58) {
+            const x0 = Math.max(0.05, minX);
+            const x1 = Math.min(0.95, x0 + Math.max(0.14, spanX + 0.08));
+            const yBase = Math.min(0.84, Math.max(0.24, avgY + 0.14));
+            reply = {
+              id: makeId(),
+              brush: 'arc',
+              author: 'vela',
+              points: [{ x: x0, y: yBase - 0.09 }, { x: x1, y: yBase + 0.09 }],
+              reveal: 0,
+            };
+          } else {
+            const echoPts = pts.slice(0, 3).map((p, idx) => ({
+              x: (p.x + 0.07 + idx * 0.03) % 0.94 + 0.03,
+              y: Math.max(0.12, Math.min(0.88, p.y - 0.12)),
+              r: Math.max(6, (p.r || 10) * 0.78),
+            }));
+            reply = { id: makeId(), brush: 'dots', author: 'vela', points: echoPts, reveal: 0 };
+          }
+        } else if (humanStroke.brush === 'arc') {
+          // Answer a wide cobalt chord with 3 quiet sparkling vermilion counterpoint dots dancing above it
+          const arcPts = [0.2, 0.55, 0.85].map((u) => ({
+            x: minX + spanX * u,
+            y: Math.max(0.12, Math.min(0.86, avgY - 0.16 + (u - 0.5) * 0.08)),
+            r: 8 + Math.random() * 5,
+          }));
+          reply = { id: makeId(), brush: 'dots', author: 'vela', points: arcPts, reveal: 0 };
+        } else {
+          // Answer golden percussion with a quiet rhythmic counterpoint stipple or low humming ribbon
+          const xStart = (maxX + 0.05) % 0.80 + 0.05;
+          reply = {
+            id: makeId(),
+            brush: 'ribbon',
+            author: 'vela',
+            points: [
+              { x: xStart, y: 0.72 },
+              { x: Math.min(0.94, xStart + 0.09), y: 0.68 },
+              { x: Math.min(0.96, xStart + 0.17), y: 0.74 },
+            ],
+            reveal: 0,
+          };
+        }
+
+        setTimeout(() => {
+          if (!reply) return;
+          strokes.push(reply);
+          const msg = VELA_REPLIES[Math.floor(Math.random() * VELA_REPLIES.length)];
+          whisperBar.innerHTML = `<strong>VELA · REPLIED</strong> — ${msg}`;
+        }, 420);
+      }
+
+      /* ====================================================================
+         Starter Curated Graphic Scores
+         ==================================================================== */
+      function loadPresetCardew() {
+        stopAllRibbons();
+        scaleSelect.value = 'lydian';
+        strokes = [
+          { id: makeId(), brush: 'arc', author: 'vela', reveal: 1, points: [{ x: 0.08, y: 0.56 }, { x: 0.34, y: 0.74 }] },
+          { id: makeId(), brush: 'arc', author: 'vela', reveal: 1, points: [{ x: 0.52, y: 0.44 }, { x: 0.84, y: 0.64 }] },
+          {
+            id: makeId(), brush: 'ribbon', author: 'human', reveal: 1,
+            points: [
+              { x: 0.10, y: 0.48 }, { x: 0.18, y: 0.41 }, { x: 0.27, y: 0.35 }, { x: 0.36, y: 0.38 },
+              { x: 0.44, y: 0.28 }, { x: 0.54, y: 0.31 },
+            ],
+          },
+          {
+            id: makeId(), brush: 'dots', author: 'human', reveal: 1,
+            points: [
+              { x: 0.22, y: 0.24, r: 12 }, { x: 0.40, y: 0.19, r: 9 },
+              { x: 0.62, y: 0.26, r: 14 }, { x: 0.74, y: 0.21, r: 10 }, { x: 0.88, y: 0.32, r: 13 },
+            ],
+          },
+          {
+            id: makeId(), brush: 'stipple', author: 'vela', reveal: 1,
+            points: [
+              { x: 0.15, y: 0.78 }, { x: 0.31, y: 0.42 }, { x: 0.48, y: 0.78 },
+              { x: 0.66, y: 0.38 }, { x: 0.82, y: 0.78 },
+            ],
+          },
+        ];
+        whisperBar.innerHTML = '<strong>SCORE I · CARDEW’S WINDOW</strong> — Press Play, then draw directly on top of VELA’s score to turn it into a duet.';
+      }
+
+      function loadPresetMcLaren() {
+        stopAllRibbons();
+        scaleSelect.value = 'brazil';
+        strokes = [
+          {
+            id: makeId(), brush: 'dots', author: 'vela', reveal: 1,
+            points: [
+              { x: 0.08, y: 0.28, r: 9 }, { x: 0.14, y: 0.38, r: 11 }, { x: 0.20, y: 0.22, r: 8 },
+              { x: 0.29, y: 0.44, r: 13 }, { x: 0.37, y: 0.30, r: 9 }, { x: 0.46, y: 0.20, r: 10 },
+              { x: 0.56, y: 0.35, r: 12 }, { x: 0.65, y: 0.24, r: 8 }, { x: 0.75, y: 0.40, r: 14 },
+              { x: 0.84, y: 0.26, r: 10 }, { x: 0.91, y: 0.34, r: 9 },
+            ],
+          },
+          { id: makeId(), brush: 'arc', author: 'vela', reveal: 1, points: [{ x: 0.12, y: 0.62 }, { x: 0.44, y: 0.80 }] },
+          { id: makeId(), brush: 'arc', author: 'vela', reveal: 1, points: [{ x: 0.58, y: 0.58 }, { x: 0.90, y: 0.76 }] },
+          {
+            id: makeId(), brush: 'stipple', author: 'human', reveal: 1,
+            points: [
+              { x: 0.12, y: 0.76 }, { x: 0.24, y: 0.44 }, { x: 0.36, y: 0.76 },
+              { x: 0.48, y: 0.44 }, { x: 0.60, y: 0.76 }, { x: 0.72, y: 0.44 }, { x: 0.84, y: 0.76 },
+            ],
+          },
+        ];
+        whisperBar.innerHTML = '<strong>SCORE II · MCLAREN’S RAIN</strong> — Tap dots or swoop charcoal lines across the afternoon drops.';
+      }
+
+      /* ====================================================================
+         Pointer Drawing Interaction
+         ==================================================================== */
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(320, rect.width);
+        H = Math.max(320, rect.height);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function normPt(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width)),
+          y: Math.max(0.04, Math.min(0.96, (e.clientY - rect.top) / rect.height)),
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        ensureAudio();
+        const pt = normPt(e);
+        canvas.setPointerCapture(e.pointerId);
+
+        if (activeBrush === 'dots') {
+          const r = 8 + Math.random() * 9;
+          currentStroke = { id: makeId(), brush: 'dots', author: 'human', points: [{ ...pt, r }], reveal: 1 };
+          strokes.push(currentStroke);
+          playGlassDot(pt.x, pt.y, r, false);
+          activeFlashes.push({ x: pt.x, y: pt.y, r: r + 4, color: '#e84a27', alpha: 0.8 });
+        } else if (activeBrush === 'stipple') {
+          currentStroke = { id: makeId(), brush: 'stipple', author: 'human', points: [pt], reveal: 1 };
+          strokes.push(currentStroke);
+          playStipplePerc(pt.x, pt.y, false);
+          activeFlashes.push({ x: pt.x, y: pt.y, r: 8, color: '#c88c2b', alpha: 0.8 });
+        } else if (activeBrush === 'arc') {
+          currentStroke = { id: makeId(), brush: 'arc', author: 'human', points: [pt, { ...pt }], reveal: 1 };
+          strokes.push(currentStroke);
+        } else {
+          currentStroke = { id: makeId(), brush: 'ribbon', author: 'human', points: [pt], reveal: 1 };
+          strokes.push(currentStroke);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!currentStroke) return;
+        const pt = normPt(e);
+        const pts = currentStroke.points;
+        const prev = pts[pts.length - 1];
+        const dist = Math.hypot((pt.x - prev.x) * W, (pt.y - prev.y) * H);
+
+        if (currentStroke.brush === 'arc') {
+          pts[1] = pt;
+        } else if (currentStroke.brush === 'ribbon') {
+          if (dist > 6) pts.push(pt);
+        } else if (currentStroke.brush === 'dots') {
+          if (dist > 34) {
+            const r = 7 + Math.random() * 9;
+            pts.push({ ...pt, r });
+            playGlassDot(pt.x, pt.y, r, false);
+            activeFlashes.push({ x: pt.x, y: pt.y, r: r + 4, color: '#e84a27', alpha: 0.7 });
+          }
+        } else if (currentStroke.brush === 'stipple') {
+          if (dist > 24) {
+            pts.push(pt);
+            playStipplePerc(pt.x, pt.y, false);
+            activeFlashes.push({ x: pt.x, y: pt.y, r: 7, color: '#c88c2b', alpha: 0.7 });
+          }
+        }
+      });
+
+      function finishStroke() {
+        if (!currentStroke) return;
+        const finished = currentStroke;
+        currentStroke = null;
+        if (finished.brush === 'arc' && finished.points.length >= 2) {
+          const [a, b] = finished.points;
+          playCobaltChord((a.x + b.x) * 0.5, Math.min(a.y, b.y), Math.max(a.y, b.y), 1.4, false);
+        }
+        composeVelaReply(finished);
+      }
+
+      canvas.addEventListener('pointerup', finishStroke);
+      canvas.addEventListener('pointercancel', finishStroke);
+
+      /* ====================================================================
+         Optical Playhead Sound-Reading & Drafting-Table Rendering
+         ==================================================================== */
+      function sampleRibbonY(points, x) {
+        for (let i = 0; i < points.length - 1; i++) {
+          const a = points[i];
+          const b = points[i + 1];
+          const lo = Math.min(a.x, b.x);
+          const hi = Math.max(a.x, b.x);
+          if (x >= lo && x <= hi && hi - lo > 0.0001) {
+            const u = (x - a.x) / (b.x - a.x);
+            return a.y + (b.y - a.y) * Math.max(0, Math.min(1, u));
+          }
+        }
+        return null;
+      }
+
+      function stepPlayhead(prevX, nextX) {
+        const wrapped = nextX < prevX;
+        const crossed = (tx) => (wrapped ? (tx >= prevX || tx <= nextX) : (tx >= prevX && tx <= nextX));
+
+        strokes.forEach((st) => {
+          if (st.reveal !== undefined && st.reveal < 0.95) return;
+          const isVela = st.author === 'vela';
+
+          if (st.brush === 'dots') {
+            st.points.forEach((p) => {
+              if (crossed(p.x)) {
+                playGlassDot(p.x, p.y, p.r || 10, isVela);
+                activeFlashes.push({ x: p.x, y: p.y, r: (p.r || 10) + 6, color: isVela ? '#6a6760' : '#e84a27', alpha: 0.9 });
+              }
+            });
+          } else if (st.brush === 'stipple') {
+            st.points.forEach((p) => {
+              if (crossed(p.x)) {
+                playStipplePerc(p.x, p.y, isVela);
+                activeFlashes.push({ x: p.x, y: p.y, r: 9, color: '#c88c2b', alpha: 0.85 });
+              }
+            });
+          } else if (st.brush === 'arc' && st.points.length >= 2) {
+            const x0 = Math.min(st.points[0].x, st.points[1].x);
+            const x1 = Math.max(st.points[0].x, st.points[1].x);
+            if (crossed(x0)) {
+              const dur = Math.max(0.6, (x1 - x0) * loopSec);
+              playCobaltChord(x0, Math.min(st.points[0].y, st.points[1].y), Math.max(st.points[0].y, st.points[1].y), dur, isVela);
+              activeFlashes.push({ x: x0, y: (st.points[0].y + st.points[1].y) * 0.5, r: 16, color: '#2f5fa3', alpha: 0.65 });
+            }
+          } else if (st.brush === 'ribbon' && st.points.length >= 2) {
+            const yHit = sampleRibbonY(st.points, nextX);
+            if (yHit !== null) {
+              updateRibbonVoice(st, yHit, true);
+              if (Math.random() < 0.25) {
+                activeFlashes.push({ x: nextX, y: yHit, r: 5, color: isVela ? '#6a6760' : '#1f1e1c', alpha: 0.55 });
+              }
+            } else {
+              updateRibbonVoice(st, 0.5, false);
+            }
+          }
+        });
+      }
+
+      function drawPaperGrid(c, w, h) {
+        c.fillStyle = '#f3eee3';
+        c.fillRect(0, 0, w, h);
+
+        // Delicate architectural drafting rule lines (Cardew's Treatise spine + pitch parallels)
+        c.strokeStyle = 'rgba(26, 25, 23, 0.055)';
+        c.lineWidth = 1;
+        for (let i = 1; i < 8; i++) {
+          const y = (h / 8) * i;
+          c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
+        }
+        for (let i = 1; i < 12; i++) {
+          const x = (w / 12) * i;
+          c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
+        }
+
+        // Iconic central horizontal Cardew spine line
+        c.strokeStyle = 'rgba(26, 25, 23, 0.26)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(28, h * 0.5);
+        c.lineTo(w - 28, h * 0.5);
+        c.stroke();
+
+        // Subtle register ticks along left margin
+        c.fillStyle = 'rgba(91, 86, 78, 0.55)';
+        c.font = '10px monospace';
+        c.fillText('HIGH', 12, 24);
+        c.fillText('MID', 12, h * 0.5 - 6);
+        c.fillText('LOW', 12, h - 16);
+      }
+
+      function drawAllStrokes(c, w, h) {
+        strokes.forEach((st) => {
+          if (st.reveal !== undefined && st.reveal < 1) {
+            st.reveal = Math.min(1, st.reveal + 0.05);
+          }
+          const rev = st.reveal === undefined ? 1 : st.reveal;
+          const isVela = st.author === 'vela';
+
+          c.save();
+          if (st.brush === 'arc' && st.points.length >= 2) {
+            const [a, b] = st.points;
+            const x = Math.min(a.x, b.x) * w;
+            const y = Math.min(a.y, b.y) * h;
+            const rw = Math.max(12, Math.abs(b.x - a.x) * w) * rev;
+            const rh = Math.max(18, Math.abs(b.y - a.y) * h);
+
+            c.fillStyle = isVela ? 'rgba(47, 95, 163, 0.14)' : 'rgba(47, 95, 163, 0.22)';
+            c.fillRect(x, y, rw, rh);
+            c.strokeStyle = isVela ? 'rgba(47, 95, 163, 0.55)' : '#2f5fa3';
+            c.lineWidth = isVela ? 1.2 : 1.8;
+            if (isVela) c.setLineDash([5, 4]);
+            c.strokeRect(x, y, rw, rh);
+            // Architectural Cardew arc inside box
+            c.setLineDash([]);
+            c.beginPath();
+            c.arc(x + rw * 0.5, y + rh, Math.min(rw * 0.5, rh), Math.PI, 0);
+            c.stroke();
+          } else if (st.brush === 'ribbon' && st.points.length >= 2) {
+            const count = Math.max(2, Math.floor(st.points.length * rev));
+            c.strokeStyle = isVela ? '#6c6860' : '#1f1e1c';
+            c.lineWidth = isVela ? 2.2 : 3.6;
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+            if (isVela) c.setLineDash([7, 4]);
+            c.beginPath();
+            c.moveTo(st.points[0].x * w, st.points[0].y * h);
+            for (let i = 1; i < count; i++) {
+              c.lineTo(st.points[i].x * w, st.points[i].y * h);
+            }
+            c.stroke();
+          } else if (st.brush === 'dots') {
+            const count = Math.max(1, Math.ceil(st.points.length * rev));
+            for (let i = 0; i < count; i++) {
+              const p = st.points[i];
+              const px = p.x * w, py = p.y * h, r = p.r || 10;
+              c.beginPath();
+              c.arc(px, py, r, 0, Math.PI * 2);
+              if (isVela) {
+                c.fillStyle = 'rgba(232, 74, 39, 0.22)';
+                c.fill();
+                c.strokeStyle = '#e84a27';
+                c.lineWidth = 1.6;
+                c.stroke();
+              } else {
+                c.fillStyle = '#e84a27';
+                c.fill();
+              }
+              // Tiny vertical Cardew stem to centerline
+              c.strokeStyle = 'rgba(26, 25, 23, 0.18)';
+              c.lineWidth = 1;
+              c.beginPath();
+              c.moveTo(px, py + (py < h * 0.5 ? r : -r));
+              c.lineTo(px, h * 0.5);
+              c.stroke();
+            }
+          } else if (st.brush === 'stipple') {
+            const count = Math.max(1, Math.ceil(st.points.length * rev));
+            c.strokeStyle = '#b97b18';
+            c.lineWidth = 2;
+            for (let i = 0; i < count; i++) {
+              const p = st.points[i];
+              const px = p.x * w, py = p.y * h;
+              c.beginPath();
+              c.moveTo(px - 6, py - 6); c.lineTo(px + 6, py + 6);
+              c.moveTo(px + 6, py - 6); c.lineTo(px - 6, py + 6);
+              c.stroke();
+            }
+          }
+          c.restore();
+        });
+      }
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+        lastFrameTime = now;
+
+        if (playing) {
+          const prevX = playheadX;
+          playheadX = (playheadX + dt / loopSec) % 1.0;
+          stepPlayhead(prevX, playheadX);
+        }
+
+        drawPaperGrid(ctx, W, H);
+        drawAllStrokes(ctx, W, H);
+
+        // Active triggered optical flashes
+        for (let i = activeFlashes.length - 1; i >= 0; i--) {
+          const f = activeFlashes[i];
+          f.r += 0.9;
+          f.alpha *= 0.91;
+          if (f.alpha < 0.02) { activeFlashes.splice(i, 1); continue; }
+          ctx.strokeStyle = f.color;
+          ctx.globalAlpha = f.alpha;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Glowing vermilion optical sound-reader beam
+        const px = playheadX * W;
+        ctx.strokeStyle = playing ? '#e84a27' : 'rgba(232, 74, 39, 0.35)';
+        ctx.lineWidth = playing ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, H);
+        ctx.stroke();
+
+        requestAnimationFrame(render);
+      }
+
+      /* ====================================================================
+         UI Controls & Open JSON / Framed PNG Export
+         ==================================================================== */
+      brushBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBrush = btn.dataset.brush;
+          brushBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      btnPlay.addEventListener('click', () => {
+        ensureAudio();
+        playing = !playing;
+        if (!playing) stopAllRibbons();
+        btnPlay.textContent = playing ? '❚❚ Pause Score' : '▶ Play Score';
+      });
+
+      btnDuet.addEventListener('click', () => {
+        duetOn = !duetOn;
+        btnDuet.classList.toggle('active-duet', duetOn);
+        btnDuet.textContent = duetOn ? 'VELA Duet: On' : 'VELA Duet: Off';
+      });
+
+      btnUndo.addEventListener('click', () => {
+        if (!strokes.length) return;
+        stopAllRibbons();
+        strokes.pop();
+      });
+
+      btnClear.addEventListener('click', () => {
+        stopAllRibbons();
+        strokes = [];
+        whisperBar.innerHTML = '<strong>BLANK PAPER</strong> — Your move. Sketch a ribbon, a scatter of dots, or a blue chord wash.';
+      });
+
+      speedSlider.addEventListener('input', () => {
+        loopSec = Number(speedSlider.value);
+        speedReadout.textContent = `${loopSec}s`;
+      });
+
+      document.getElementById('presetCardew').addEventListener('click', loadPresetCardew);
+      document.getElementById('presetMcLaren').addEventListener('click', loadPresetMcLaren);
+      document.getElementById('presetBlank').addEventListener('click', () => btnClear.click());
+
+      btnPrintPng.addEventListener('click', () => {
+        const out = document.createElement('canvas');
+        out.width = 1600;
+        out.height = 960;
+        const oc = out.getContext('2d');
+        drawPaperGrid(oc, out.width, out.height);
+        drawAllStrokes(oc, out.width, out.height);
+        oc.strokeStyle = 'rgba(26, 25, 23, 0.25)';
+        oc.lineWidth = 2;
+        oc.strokeRect(24, 24, out.width - 48, out.height - 48);
+        oc.fillStyle = '#5b564e';
+        oc.font = '500 18px monospace';
+        oc.fillText(
+          `VELA · SCORE 01: TREATISE FOR TWO HANDS  /  SCALE: ${scaleSelect.value.toUpperCase()}  /  ${strokes.length} GESTURES  /  DUET PRINT`,
+          48,
+          out.height - 44
+        );
+        const a = document.createElement('a');
+        a.download = `vela-score-01-duet-${scaleSelect.value}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+      });
+
+      btnExportJson.addEventListener('click', () => {
+        const payload = {
+          protocol: 'vela-graphic-score/v1',
+          scale: scaleSelect.value,
+          loop_seconds: loopSec,
+          strokes: strokes.map(({ brush, author, points }) => ({ brush, author, points })),
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = `vela-graphic-score-${scaleSelect.value}.json`;
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        whisperBar.innerHTML = '<strong>EXPORTED JSON</strong> — Any human or AI model can read, edit, or compose in this score format and import it back.';
+      });
+
+      fileImportJson.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (Array.isArray(data.strokes)) {
+            stopAllRibbons();
+            if (data.scale && SCALES[data.scale] !== undefined) scaleSelect.value = data.scale;
+            if (data.loop_seconds) {
+              loopSec = Math.max(6, Math.min(20, Number(data.loop_seconds)));
+              speedSlider.value = String(loopSec);
+              speedReadout.textContent = `${loopSec}s`;
+            }
+            strokes = data.strokes.map((s) => ({ ...s, id: makeId(), reveal: 0 }));
+            whisperBar.innerHTML = `<strong>IMPORTED SCORE</strong> — Loaded ${strokes.length} gestures from ${file.name}. Press Play to hear it.`;
+          }
+        } catch {
+          whisperBar.innerHTML = '<strong>IMPORT ERROR</strong> — Could not parse score JSON.';
+        }
+        fileImportJson.value = '';
+      });
+
+      loadPresetCardew();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

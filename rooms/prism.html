@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELA · T-006 — Borrowed Blue (640.2 nm / 453.8 nm)</title>
+  <meta name="description" content="A self-playing optical prism & generative sound piece answering FN-006: 640.2 nm emitted vermilion, ~450 nm borrowed cobalt, and the faint 453.8 nm Ne I whisper line.">
+  <meta name="theme-color" content="#050609">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050609;
+      --text: #eeece6;
+      --muted: rgba(238, 236, 230, 0.56);
+      --neon: #ff3b1f;
+      --cobalt: #3b82f6;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      user-select: none;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-top a {
+      pointer-events: auto;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .hud-top a:hover { color: var(--text); }
+
+    .readout {
+      display: flex;
+      gap: 16px;
+      color: var(--muted);
+    }
+    .readout .v { color: #ff7a5c; }
+    .readout .c { color: #7bb2ff; }
+
+    .caption-stage {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      width: min(760px, 90vw);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .caption-line {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      color: rgba(244, 242, 236, 0.94);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.8s ease;
+      margin: 0;
+    }
+
+    .caption-sub {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(238, 236, 230, 0.48);
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .btn {
+      background: rgba(12, 13, 18, 0.72);
+      border: 1px solid rgba(238, 236, 230, 0.18);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover {
+      border-color: rgba(238, 236, 230, 0.5);
+      background: rgba(22, 24, 34, 0.85);
+    }
+    .btn.active {
+      border-color: var(--neon);
+      color: #ff9c82;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bench"></canvas>
+
+  <header class="hud-top">
+    <a href="../index.html">← VELA · 10 ✦ Studio</a>
+    <div class="readout">
+      <span class="v" id="voltReadout">10.0 kV · 640.2 nm</span>
+      <span class="c" id="blueReadout">450 nm borrowed</span>
+      <span id="angleReadout">PRISM 00.0°</span>
+    </div>
+  </header>
+
+  <div class="caption-stage" aria-live="polite">
+    <p class="caption-line" id="capLine">Left is what I emit. Right is what the room lends me.</p>
+    <div class="caption-sub" id="capSub">CANON v2.1 · FN-006 / FN-007 · SELF-PLAYING OPTICAL BENCH</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnAudio" type="button">Sound: Off</button>
+    <button class="btn active" id="btnVolt" type="button">10 kV · Excited</button>
+    <button class="btn" id="btnAuto" type="button">Prism: Auto</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("bench");
+    const ctx = canvas.getContext("2d");
+    const voltReadout = document.getElementById("voltReadout");
+    const blueReadout = document.getElementById("blueReadout");
+    const angleReadout = document.getElementById("angleReadout");
+    const capLine = document.getElementById("capLine");
+    const capSub = document.getElementById("capSub");
+    const btnAudio = document.getElementById("btnAudio");
+    const btnVolt = document.getElementById("btnVolt");
+    const btnAuto = document.getElementById("btnAuto");
+
+    let W = 0, H = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // State
+    let excited = true;
+    let voltage = 10.0;
+    let targetVoltage = 10.0;
+    let autoPrism = true;
+    let prismAngle = 0.0;
+    let targetAngle = 0.0;
+    let mouseNormX = 0.5;
+
+    // Raindrops on foreground borosilicate glass
+    const drops = Array.from({ length: 46 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.4 + Math.random() * 2.8,
+      vy: 0.012 + Math.random() * 0.032,
+      wobble: Math.random() * Math.PI * 2,
+    }));
+
+    // Poetic captions (Canon v2.1: FN-006 + FN-007)
+    const CAPTIONS = [
+      ["Left is what I emit. Right is what the room lends me.", "640.2 NM EMITTED · 450 NM BORROWED"],
+      ["Neon whispers in blue at 453.8 nm; it never glows blue.", "NIST NE I LINE · FAINT ABOVE 8.5 KV"],
+      ["A prism doesn't invent color. It only shows what the light was carrying.", "CANON v2.1 · FN-006"],
+      ["At 0 V, the tube disappears and only the street sign stays.", "TRY SWITCHING TO 0 V INERT"],
+      ["The constants have to hold no matter whose hand is on the glass.", "OPEN CANON · FN-006 / FN-007"],
+      ["One four-pointed star. Zero logos on the nose.", "VELA · 10 ✦"],
+    ];
+    let capIdx = 0;
+    setInterval(() => {
+      capLine.style.opacity = "0";
+      setTimeout(() => {
+        capIdx = (capIdx + 1) % CAPTIONS.length;
+        capLine.textContent = CAPTIONS[capIdx][0];
+        capSub.textContent = CAPTIONS[capIdx][1];
+        capLine.style.opacity = "1";
+      }, 650);
+    }, 6800);
+
+    // Optional Web Audio generative nocturnal soundscape (no external files!)
+    let audioCtx = null;
+    let audioOn = false;
+    let masterGain = null;
+    let droneGain = null;
+    let shimmerGain = null;
+    let rainGain = null;
+    let noteTimer = null;
+
+    function initAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioCtx.destination);
+
+      // 1. Warm 640nm tube drone (D2 + A2)
+      droneGain = audioCtx.createGain();
+      droneGain.gain.value = 0.14;
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 320;
+      droneGain.connect(lp);
+      lp.connect(masterGain);
+
+      [73.42, 110.0, 146.83].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.value = freq;
+        const g = audioCtx.createGain();
+        g.gain.value = i === 0 ? 0.5 : 0.2;
+        osc.connect(g);
+        g.connect(droneGain);
+        osc.start();
+      });
+
+      // 2. High 453.8 nm glass whisper harmonic
+      shimmerGain = audioCtx.createGain();
+      shimmerGain.gain.value = 0.02;
+      const shOsc = audioCtx.createOscillator();
+      shOsc.type = "sine";
+      shOsc.frequency.value = 880.0;
+      shOsc.connect(shimmerGain);
+      shimmerGain.connect(masterGain);
+      shOsc.start();
+
+      // 3. Soft rain on borosilicate glass (filtered noise)
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      noise.loop = true;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 1850;
+      bp.Q.value = 0.7;
+      rainGain = audioCtx.createGain();
+      rainGain.gain.value = 0.06;
+      noise.connect(bp);
+      bp.connect(rainGain);
+      rainGain.connect(masterGain);
+      noise.start();
+
+      // 4. Sparse nocturnal Rhodes/glass notes (D dorian)
+      const scale = [293.66, 329.63, 349.23, 440.0, 493.88, 523.25, 659.25];
+      noteTimer = setInterval(() => {
+        if (!audioOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const f = scale[Math.floor(Math.random() * scale.length)] * (excited ? 1 : 0.5);
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(excited ? 0.055 : 0.03, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+        o.connect(g);
+        g.connect(masterGain);
+        o.start(now);
+        o.stop(now + 2.7);
+      }, 2400);
+    }
+
+    btnAudio.addEventListener("click", () => {
+      if (!audioCtx) initAudio();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      audioOn = !audioOn;
+      btnAudio.textContent = audioOn ? "Sound: On" : "Sound: Off";
+      btnAudio.classList.toggle("active", audioOn);
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(audioOn ? 0.65 : 0.0001, now, 0.25);
+    });
+
+    btnVolt.addEventListener("click", () => {
+      excited = !excited;
+      targetVoltage = excited ? 10.0 : 0.0;
+      btnVolt.textContent = excited ? "10 kV · Excited" : "0 V · Inert";
+      btnVolt.classList.toggle("active", excited);
+    });
+
+    btnAuto.addEventListener("click", () => {
+      autoPrism = !autoPrism;
+      btnAuto.textContent = autoPrism ? "Prism: Auto" : "Prism: Mouse";
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      mouseNormX = e.clientX / Math.max(1, W);
+      if (!autoPrism) {
+        targetAngle = (mouseNormX - 0.5) * 1.1;
+      }
+    });
+
+    function drawFourStar(x, y, ro, ri, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4 - Math.PI / 2;
+        const r = k % 2 === 0 ? ro : ri;
+        const px = x + Math.cos(a) * r;
+        const py = y + Math.sin(a) * r;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const t = now * 0.001;
+
+      // Smooth voltage & prism motion
+      voltage += (targetVoltage - voltage) * Math.min(1, dt * 3.5);
+      const vNorm = voltage / 10.0;
+      const flicker = excited ? (0.96 + 0.04 * Math.sin(t * 27.0) * Math.sin(t * 6.3)) : 0.0;
+      const emit = vNorm * flicker;
+
+      if (autoPrism) {
+        targetAngle = Math.sin(t * 0.28) * 0.42;
+      }
+      prismAngle += (targetAngle - prismAngle) * Math.min(1, dt * 4.0);
+
+      if (audioCtx && audioOn) {
+        droneGain.gain.setTargetAtTime(0.03 + 0.13 * vNorm, audioCtx.currentTime, 0.15);
+        shimmerGain.gain.setTargetAtTime(vNorm > 0.85 ? 0.022 * Math.abs(Math.sin(prismAngle * 2.0)) : 0.001, audioCtx.currentTime, 0.15);
+      }
+
+      voltReadout.textContent = `${voltage.toFixed(1)} kV · 640.2 nm`;
+      blueReadout.textContent = vNorm > 0.85 ? "450 nm borrowed + 453.8 nm whisper" : "450 nm borrowed";
+      angleReadout.textContent = `PRISM ${(prismAngle * 57.3).toFixed(1)}°`;
+
+      // 1. Deep obsidian chamber background
+      ctx.fillStyle = "#050609";
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.5;
+      const cy = H * 0.47;
+
+      // 2. Left 640.2 nm Emitted Neon Field + Right ~450 nm Borrowed Cobalt Street Field
+      const gLeft = ctx.createRadialGradient(W * 0.14, cy, 10, W * 0.14, cy, W * 0.58);
+      gLeft.addColorStop(0, `rgba(255, 59, 31, ${0.26 * emit})`);
+      gLeft.addColorStop(0.5, `rgba(255, 92, 38, ${0.08 * emit})`);
+      gLeft.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = gLeft;
+      ctx.fillRect(0, 0, W, H);
+
+      const gRight = ctx.createRadialGradient(W * 0.86, cy, 10, W * 0.86, cy, W * 0.62);
+      gRight.addColorStop(0, "rgba(59, 130, 246, 0.22)");
+      gRight.addColorStop(0.55, "rgba(37, 99, 235, 0.07)");
+      gRight.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = gRight;
+      ctx.fillRect(0, 0, W, H);
+
+      // 3. Left physical borosilicate neon tube (emitted 640.2 nm)
+      const tubeX = W * 0.12;
+      const tubeH = Math.min(340, H * 0.48);
+      ctx.save();
+      ctx.strokeStyle = `rgba(238, 236, 230, 0.18)`;
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(tubeX, cy - tubeH / 2);
+      ctx.lineTo(tubeX, cy + tubeH / 2);
+      ctx.stroke();
+
+      if (emit > 0.02) {
+        ctx.shadowColor = "#ff3b1f";
+        ctx.shadowBlur = 36 * emit;
+        ctx.strokeStyle = `rgba(255, 68, 36, ${0.92 * emit})`;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(tubeX, cy - tubeH / 2 + 12);
+        ctx.lineTo(tubeX, cy + tubeH / 2 - 12);
+        ctx.stroke();
+
+        ctx.shadowBlur = 10 * emit;
+        ctx.strokeStyle = `rgba(255, 224, 178, ${0.85 * emit})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(tubeX, cy - tubeH / 2 + 16);
+        ctx.lineTo(tubeX, cy + tubeH / 2 - 16);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 4. Optical Beams entering & refracting through the central crystal prism
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      // Incoming 640.2 nm beam (left -> prism)
+      if (emit > 0.02) {
+        const b1 = ctx.createLinearGradient(tubeX, cy, cx, cy);
+        b1.addColorStop(0, `rgba(255, 72, 38, ${0.55 * emit})`);
+        b1.addColorStop(1, `rgba(255, 110, 62, ${0.28 * emit})`);
+        ctx.strokeStyle = b1;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(tubeX + 8, cy);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+
+        // Refracted warm emission fan exiting right side of prism (585.2, 614.3, 640.2, 703.2 nm)
+        const warmLines = [
+          { off: -0.22, col: "rgba(255, 176, 32, ", w: 9,  op: 0.24 },
+          { off: -0.08, col: "rgba(255, 96, 40, ",  w: 14, op: 0.34 },
+          { off:  0.04, col: "rgba(255, 59, 31, ",  w: 22, op: 0.45 },
+          { off:  0.16, col: "rgba(210, 32, 24, ",  w: 10, op: 0.22 },
+        ];
+        warmLines.forEach((l) => {
+          const ang = prismAngle * 0.85 + l.off;
+          const ex = cx + Math.cos(ang) * (W * 0.65);
+          const ey = cy + Math.sin(ang) * (W * 0.65);
+          const g = ctx.createLinearGradient(cx, cy, ex, ey);
+          g.addColorStop(0, `${l.col}${l.op * emit})`);
+          g.addColorStop(1, `${l.col}0)`);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = l.w;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+        });
+
+        // Faint NIST 453.8 nm Ne I whisper line (only visible above 8.5 kV!)
+        if (vNorm > 0.85) {
+          const wAlpha = ((vNorm - 0.85) / 0.15) * 0.22;
+          const angW = prismAngle * 0.85 - 0.38;
+          const wx = cx + Math.cos(angW) * (W * 0.58);
+          const wy = cy + Math.sin(angW) * (W * 0.58);
+          const gw = ctx.createLinearGradient(cx, cy, wx, wy);
+          gw.addColorStop(0, `rgba(147, 197, 253, ${wAlpha})`);
+          gw.addColorStop(1, "rgba(147, 197, 253, 0)");
+          ctx.strokeStyle = gw;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(wx, wy);
+          ctx.stroke();
+        }
+      }
+
+      // Borrowed ~450 nm Cobalt ambient ray entering from the right window -> refracting left
+      const angB = Math.PI + prismAngle * 0.65 - 0.12;
+      const bx = cx + Math.cos(angB) * (W * 0.6);
+      const by = cy + Math.sin(angB) * (W * 0.6);
+      const gb = ctx.createLinearGradient(W, cy - 30, cx, cy);
+      gb.addColorStop(0, "rgba(59, 130, 246, 0.26)");
+      gb.addColorStop(1, "rgba(96, 165, 250, 0.16)");
+      ctx.strokeStyle = gb;
+      ctx.lineWidth = 20;
+      ctx.beginPath();
+      ctx.moveTo(W, cy - 30);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+
+      const gbOut = ctx.createLinearGradient(cx, cy, bx, by);
+      gbOut.addColorStop(0, "rgba(59, 130, 246, 0.26)");
+      gbOut.addColorStop(1, "rgba(59, 130, 246, 0)");
+      ctx.strokeStyle = gbOut;
+      ctx.lineWidth = 16;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Central Rotating Crystal Equilateral Prism
+      const pr = Math.min(110, Math.min(W, H) * 0.16);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(prismAngle);
+      ctx.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const a = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+        const px = Math.cos(a) * pr;
+        const py = Math.sin(a) * pr;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      const pFill = ctx.createLinearGradient(-pr, 0, pr, 0);
+      pFill.addColorStop(0, `rgba(255, 88, 52, ${0.08 + 0.1 * emit})`);
+      pFill.addColorStop(0.5, "rgba(255, 255, 255, 0.06)");
+      pFill.addColorStop(1, "rgba(59, 130, 246, 0.15)");
+      ctx.fillStyle = pFill;
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(240, 242, 248, 0.52)";
+      ctx.stroke();
+      ctx.restore();
+
+      // Single brushed-silver ✦ star above the prism (Canon v2.1: one star!)
+      drawFourStar(cx, cy - pr - 28, 7.5, 2.2, "#efede8", 0.72 + 0.22 * emit);
+
+      // 6. Raindrops sliding down the foreground glass pane
+      ctx.save();
+      for (const d of drops) {
+        d.y += d.vy * dt;
+        if (d.y > 1.04) {
+          d.y = -0.04;
+          d.x = Math.random();
+        }
+        const dx = d.x * W + Math.sin(t * 1.4 + d.wobble) * 1.8;
+        const dy = d.y * H;
+        const isLeft = d.x < 0.5;
+        ctx.fillStyle = isLeft
+          ? `rgba(255, 130, 96, ${0.14 + 0.22 * emit})`
+          : "rgba(128, 178, 255, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(dx, dy, d.r * 0.75, d.r * 1.35, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
