@@ -341,7 +341,11 @@
         <button class="xbtn on" data-stem="bass" type="button">808 Glide</button>
         <button class="xbtn on" data-stem="chords" type="button">Chrome Pop</button>
         <button class="xbtn on" data-stem="vox" type="button">Vox Chop</button>
-        <button class="xbtn" id="btnPalette" type="button">Color: Chicha</button>
+        <button class="xbtn" id="btnShockwave" type="button">⚡ Shockwave Pulse</button>
+        <button class="xbtn" id="btnReseed" type="button">🌱 Reseed Swarm</button>
+        <button class="xbtn" id="btnPlantNode" type="button">✨ Plant Node</button>
+        <button class="xbtn" id="btnClearNodes" type="button">Clear Nodes</button>
+        <button class="xbtn" id="btnPalette" type="button">🎨 Palette: Chicha</button>
         <button class="xbtn" id="btnExportWav" type="button">Render 16s (.WAV)</button>
       </div>
     </header>
@@ -397,8 +401,8 @@
       </div>
 
       <div class="deck-row">
-        <span class="status-line" id="statusLine">DRAG ANYWHERE ON THE SLIME MOLD TO FEED ATTRACTORS &amp; BEND THE CHROME FILTER · KEYS 1-4 JAM CHORDS</span>
-        <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.55)">6,400 PHYSARUM AGENTS · SOPHIE MATERIAL SYNTH · 152 BPM TAMBORZÃO</span>
+        <span class="status-line" id="statusLine">Drag to feed &amp; sculpt the swarm · Double-click to plant glowing Energy Nodes · Space to pulse</span>
+        <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.55)" id="swarmStats">6,400 PHYSARUM AGENTS · 2 ENERGY NODES · 152 BPM</span>
       </div>
     </section>
   </div>
@@ -431,10 +435,10 @@
       const agentA = new Float32Array(NUM_AGENTS);
 
       const PALETTES = {
-        chicha:   { label: 'Color: Chicha',   c1: [255, 0, 153],  c2: [200, 255, 0],  c3: [0, 240, 255] },
-        chrome:   { label: 'Color: Chrome',   c1: [82, 229, 255], c2: [255, 102, 204],c3: [248, 252, 255] },
-        positron: { label: 'Color: Positron', c1: [162, 77, 255], c2: [255, 59, 31],  c3: [255, 244, 155] },
-        cordel:   { label: 'Color: Cordel',   c1: [255, 85, 34],  c2: [255, 207, 72], c3: [248, 242, 224] },
+        chicha:   { label: '🎨 Palette: Chicha',   c1: [255, 0, 153],  c2: [200, 255, 0],  c3: [0, 240, 255] },
+        chrome:   { label: '🎨 Palette: Chrome',   c1: [82, 229, 255], c2: [255, 102, 204],c3: [248, 252, 255] },
+        positron: { label: '🎨 Palette: Positron', c1: [162, 77, 255], c2: [255, 59, 31],  c3: [255, 244, 155] },
+        cordel:   { label: '🎨 Palette: Cordel',   c1: [255, 85, 34],  c2: [255, 207, 72], c3: [248, 242, 224] },
       };
       const PAL_KEYS = Object.keys(PALETTES);
       let palIdx = 0;
@@ -443,38 +447,118 @@
       let kickEnergy = 0;
       let chromeFlash = 0;
       let pointerAttractor = null; // { x, y } in sim coords
+      let simTime = 0;
+
+      // Persistent glowing orbital Energy Nodes (max 6)
+      const MAX_NODES = 6;
+      const energyNodes = [];
+      const swarmStats = document.getElementById('swarmStats');
+
+      function updateSwarmStats() {
+        if (swarmStats) {
+          swarmStats.textContent = `6,400 PHYSARUM AGENTS · ${energyNodes.length}/${MAX_NODES} ENERGY NODES · ${bpm} BPM`;
+        }
+      }
+
+      function plantEnergyNode(simX, simY) {
+        if (energyNodes.length >= MAX_NODES) energyNodes.shift();
+        energyNodes.push({
+          x: (simX + SIM_W) % SIM_W,
+          y: (simY + SIM_H) % SIM_H,
+          phase: Math.random() * Math.PI * 2,
+          born: performance.now(),
+        });
+        // Immediate bright pheromone seed ring around newly planted node
+        const cx = Math.floor(simX);
+        const cy = Math.floor(simY);
+        for (let dy = -7; dy <= 7; dy++) {
+          for (let dx = -7; dx <= 7; dx++) {
+            const d2 = dx * dx + dy * dy;
+            if (d2 <= 49) {
+              const gx = (cx + dx + SIM_W) % SIM_W;
+              const gy = (cy + dy + SIM_H) % SIM_H;
+              trail[gy * SIM_W + gx] = Math.max(trail[gy * SIM_W + gx], 1.7 * (1 - d2 / 56));
+            }
+          }
+        }
+        chromeFlash = Math.max(chromeFlash, 0.45);
+        updateSwarmStats();
+      }
+
+      function seedDefaultNodes() {
+        energyNodes.length = 0;
+        plantEnergyNode(SIM_W * 0.34, SIM_H * 0.46);
+        plantEnergyNode(SIM_W * 0.66, SIM_H * 0.54);
+      }
 
       function seedAgents() {
+        trail.fill(0);
         const cx = SIM_W * 0.5;
         const cy = SIM_H * 0.5;
+        const rings = [
+          { x: cx, y: cy, r: Math.min(SIM_W, SIM_H) * 0.42 },
+          { x: SIM_W * 0.3, y: SIM_H * 0.44, r: Math.min(SIM_W, SIM_H) * 0.24 },
+          { x: SIM_W * 0.7, y: SIM_H * 0.56, r: Math.min(SIM_W, SIM_H) * 0.24 },
+        ];
         for (let i = 0; i < NUM_AGENTS; i++) {
+          const cluster = rings[i % rings.length];
           const ang = Math.random() * Math.PI * 2;
-          const r = Math.sqrt(Math.random()) * Math.min(SIM_W, SIM_H) * 0.42;
-          agentX[i] = cx + Math.cos(ang) * r;
-          agentY[i] = cy + Math.sin(ang) * r;
-          agentA[i] = ang + Math.PI;
+          const r = Math.sqrt(Math.random()) * cluster.r;
+          const px = (cluster.x + Math.cos(ang) * r + SIM_W) % SIM_W;
+          const py = (cluster.y + Math.sin(ang) * r + SIM_H) % SIM_H;
+          agentX[i] = px;
+          agentY[i] = py;
+          // Tangential + outward/inward swirl prevents collapsing to a single center pixel
+          agentA[i] = ang + Math.PI * 0.5 + (Math.random() - 0.5) * 1.4;
+          const idx = Math.floor(py) * SIM_W + Math.floor(px);
+          trail[idx] = Math.min(1.6, trail[idx] + 0.45);
         }
       }
 
       function shockwaveAgents(power = 1.0) {
         kickEnergy = Math.min(1.6, kickEnergy + power);
-        // Deposit central pheromone pulse ring on big drops
-        const cx = Math.floor(SIM_W * 0.5);
-        const cy = Math.floor(SIM_H * 0.5);
-        for (let a = 0; a < 48; a++) {
-          const rad = 28 + Math.random() * 44;
-          const th = (a / 48) * Math.PI * 2;
-          const px = (cx + Math.round(Math.cos(th) * rad) + SIM_W) % SIM_W;
-          const py = (cy + Math.round(Math.sin(th) * rad) + SIM_H) % SIM_H;
-          trail[py * SIM_W + px] = Math.min(1.8, trail[py * SIM_W + px] + 1.2 * power);
+        // Deposit multi-ring pheromone wave around center + active Energy Nodes
+        const centers = energyNodes.length > 0
+          ? [{ x: SIM_W * 0.5, y: SIM_H * 0.5 }, ...energyNodes]
+          : [{ x: SIM_W * 0.5, y: SIM_H * 0.5 }];
+        for (const c of centers) {
+          const cx = Math.floor(c.x);
+          const cy = Math.floor(c.y);
+          for (let a = 0; a < 36; a++) {
+            const rad = 18 + Math.random() * 40;
+            const th = (a / 36) * Math.PI * 2;
+            const px = (cx + Math.round(Math.cos(th) * rad) + SIM_W) % SIM_W;
+            const py = (cy + Math.round(Math.sin(th) * rad) + SIM_H) % SIM_H;
+            trail[py * SIM_W + px] = Math.min(2.0, trail[py * SIM_W + px] + 1.05 * power);
+          }
         }
       }
 
       function stepPhysarum() {
+        simTime += 0.016;
         const sensorAngle = (sensorAngleDeg * Math.PI) / 180;
-        const turnSpeed = sensorAngle * 0.85;
-        const sensorDist = 7 + kickEnergy * 5;
-        const moveSpeed = 1.25 + kickEnergy * 1.45;
+        const turnSpeed = Math.min(0.65, sensorAngle * 0.52);
+        const sensorDist = 7.5 + kickEnergy * 4.5;
+        const moveSpeed = 1.18 + kickEnergy * 1.25;
+
+        // Persistent Energy Nodes continuously emit pulsing orbital pheromone attractors
+        for (let n = 0; n < energyNodes.length; n++) {
+          const node = energyNodes[n];
+          const orbitAng = simTime * 1.6 + node.phase;
+          const ox = node.x + Math.cos(orbitAng) * 4.5;
+          const oy = node.y + Math.sin(orbitAng) * 4.5;
+          const px = Math.floor(ox);
+          const py = Math.floor(oy);
+          for (let dy = -3; dy <= 3; dy++) {
+            for (let dx = -3; dx <= 3; dx++) {
+              if (dx * dx + dy * dy <= 10) {
+                const gx = (px + dx + SIM_W) % SIM_W;
+                const gy = (py + dy + SIM_H) % SIM_H;
+                trail[gy * SIM_W + gx] = Math.max(trail[gy * SIM_W + gx], 1.55);
+              }
+            }
+          }
+        }
 
         // If user is touching/dragging, paint rich pheromone food at pointer!
         if (pointerAttractor) {
@@ -485,13 +569,13 @@
               if (dx * dx + dy * dy <= 25) {
                 const gx = (px + dx + SIM_W) % SIM_W;
                 const gy = (py + dy + SIM_H) % SIM_H;
-                trail[gy * SIM_W + gx] = 1.75;
+                trail[gy * SIM_W + gx] = 1.95;
               }
             }
           }
         }
 
-        // Sense, turn, move, deposit
+        // Sense, turn, move, deposit (with anti-collapse branching + organic wander)
         for (let i = 0; i < NUM_AGENTS; i++) {
           let x = agentX[i];
           let y = agentY[i];
@@ -508,14 +592,19 @@
           const lVal = trail[ly * SIM_W + lx];
           const rVal = trail[ry * SIM_W + rx];
 
-          if (fVal > lVal && fVal > rVal) {
-            // stay course
+          if (fVal > 1.82) {
+            // Overcrowded filament core -> gently branch outward so network stays lush & alive
+            a += (Math.random() - 0.5) * turnSpeed * 1.6;
+          } else if (fVal > lVal && fVal > rVal) {
+            a += (Math.random() - 0.5) * 0.06;
           } else if (fVal < lVal && fVal < rVal) {
             a += (Math.random() < 0.5 ? -turnSpeed : turnSpeed);
           } else if (lVal > rVal) {
             a -= turnSpeed;
           } else if (rVal > lVal) {
             a += turnSpeed;
+          } else {
+            a += (Math.random() - 0.5) * 0.14;
           }
 
           x = (x + Math.cos(a) * moveSpeed + SIM_W) % SIM_W;
@@ -525,39 +614,48 @@
           agentY[i] = y;
           agentA[i] = a;
 
-          const idx = Math.floor(y) * SIM_W + Math.floor(x);
-          const v = trail[idx] + 0.36;
-          trail[idx] = v > 1.6 ? 1.6 : v;
+          const ix = Math.floor(x);
+          const iy = Math.floor(y);
+          const idx = iy * SIM_W + ix;
+          const v = trail[idx] + 0.44;
+          trail[idx] = v > 2.0 ? 2.0 : v;
         }
 
-        // 3x3 Diffusion + evaporation pass
-        const decay = 0.905;
-        for (let y = 1; y < SIM_H - 1; y++) {
-          const row = y * SIM_W;
-          for (let x = 1; x < SIM_W - 1; x++) {
-            const idx = row + x;
+        // Balanced toroidal 3x3 Diffusion + gentle evaporation (keeps vascular webs luminous!)
+        const decay = 0.972;
+        for (let y = 0; y < SIM_H; y++) {
+          const ym = ((y - 1 + SIM_H) % SIM_H) * SIM_W;
+          const y0 = y * SIM_W;
+          const yp = ((y + 1) % SIM_H) * SIM_W;
+          for (let x = 0; x < SIM_W; x++) {
+            const xm = (x - 1 + SIM_W) % SIM_W;
+            const xp = (x + 1) % SIM_W;
             const sum =
-              trail[idx - SIM_W - 1] + trail[idx - SIM_W] + trail[idx - SIM_W + 1] +
-              trail[idx - 1]         + trail[idx] * 2.0   + trail[idx + 1] +
-              trail[idx + SIM_W - 1] + trail[idx + SIM_W] + trail[idx + SIM_W + 1];
-            nextTrail[idx] = (sum * 0.1) * decay;
+              trail[ym + xm] + trail[ym + x] + trail[ym + xp] +
+              trail[y0 + xm] + trail[y0 + x] * 2.0 + trail[y0 + xp] +
+              trail[yp + xm] + trail[yp + x] + trail[yp + xp];
+            nextTrail[y0 + x] = (sum * 0.1) * decay;
           }
         }
         const tmp = trail; trail = nextTrail; nextTrail = tmp;
 
-        // Colorize into maximalist Chicha/Chrome/Positron ImageData
+        // Colorize into maximalist Chicha/Chrome/Positron ImageData + measure density floor
         const pal = PALETTES[PAL_KEYS[palIdx]];
         const flash = chromeFlash;
-        for (let i = 0; i < SIM_W * SIM_H; i++) {
-          const val = Math.min(1, trail[i] * (0.95 + kickEnergy * 0.45));
+        let litCount = 0;
+        const totalCells = SIM_W * SIM_H;
+        for (let i = 0; i < totalCells; i++) {
+          const tVal = trail[i];
+          if (tVal > 0.08) litCount++;
+          const val = Math.min(1, tVal * (1.05 + kickEnergy * 0.42));
           const p = i * 4;
-          if (val < 0.03) {
-            pixels[p] = 5; pixels[p + 1] = 5; pixels[p + 2] = 8; pixels[p + 3] = 255;
+          if (val < 0.025) {
+            pixels[p] = 5; pixels[p + 1] = 5; pixels[p + 2] = 9; pixels[p + 3] = 255;
           } else if (val < 0.5) {
             const u = val * 2;
-            pixels[p]     = pal.c1[0] * u + flash * 80;
-            pixels[p + 1] = pal.c1[1] * u + flash * 80;
-            pixels[p + 2] = pal.c1[2] * u + flash * 90;
+            pixels[p]     = pal.c1[0] * u + flash * 75;
+            pixels[p + 1] = pal.c1[1] * u + flash * 75;
+            pixels[p + 2] = pal.c1[2] * u + flash * 85;
             pixels[p + 3] = 255;
           } else {
             const u = (val - 0.5) * 2;
@@ -569,11 +667,56 @@
           }
         }
 
+        // Low-density safety floor / gentle auto-pulse re-energizer (never goes blank!)
+        if (litCount < totalCells * 0.14) {
+          const rx = Math.random() * SIM_W;
+          const ry = Math.random() * SIM_H;
+          for (let i = 0; i < NUM_AGENTS; i += 6) {
+            agentA[i] += (Math.random() - 0.5) * Math.PI;
+            if (i % 18 === 0) {
+              agentX[i] = (rx + (Math.random() - 0.5) * 60 + SIM_W) % SIM_W;
+              agentY[i] = (ry + (Math.random() - 0.5) * 60 + SIM_H) % SIM_H;
+            }
+          }
+          shockwaveAgents(0.55);
+        }
+
         offCtx.putImageData(imgData, 0, 0);
         ctx.drawImage(offCanvas, 0, 0, canvas.width, canvas.height);
 
-        kickEnergy *= 0.84;
-        chromeFlash *= 0.82;
+        // Render crisp pulsing orbital halos for planted Energy Nodes
+        if (energyNodes.length > 0) {
+          const sx = canvas.width / SIM_W;
+          const sy = canvas.height / SIM_H;
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          for (let n = 0; n < energyNodes.length; n++) {
+            const node = energyNodes[n];
+            const nx = node.x * sx;
+            const ny = node.y * sy;
+            const pulse = 1 + 0.22 * Math.sin(simTime * 3.8 + node.phase);
+            const r = (16 + kickEnergy * 8) * pulse;
+            const grad = ctx.createRadialGradient(nx, ny, 1, nx, ny, r * 1.9);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            grad.addColorStop(0.28, `rgba(${pal.c3[0]}, ${pal.c3[1]}, ${pal.c3[2]}, 0.72)`);
+            grad.addColorStop(0.65, `rgba(${pal.c2[0]}, ${pal.c2[1]}, ${pal.c2[2]}, 0.22)`);
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(nx, ny, r * 1.9, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = `rgba(${pal.c3[0]}, ${pal.c3[1]}, ${pal.c3[2]}, 0.75)`;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(nx, ny, r * 0.82, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        kickEnergy *= 0.86;
+        chromeFlash *= 0.84;
       }
 
       function resizeDisplay() {
@@ -583,6 +726,7 @@
       window.addEventListener('resize', resizeDisplay);
       resizeDisplay();
       seedAgents();
+      seedDefaultNodes();
 
       /* ====================================================================
          2. SOPHIE Material Synthesis + 152 BPM Tamborzão × Footwork Engine
@@ -1158,6 +1302,36 @@
         btnPalette.textContent = PALETTES[key].label;
       });
 
+      document.getElementById('btnShockwave').addEventListener('click', () => {
+        shockwaveAgents(1.55);
+        chromeFlash = 1.0;
+        if (ac && masterBus) {
+          fireBubblePop();
+        }
+        statusLine.textContent = '⚡ SHOCKWAVE PULSE FIRED ACROSS SWARM';
+      });
+
+      document.getElementById('btnReseed').addEventListener('click', () => {
+        seedAgents();
+        shockwaveAgents(1.1);
+        chromeFlash = 0.7;
+        statusLine.textContent = '🌱 SWARM RESEEDED · 6,400 AGENTS BLOOMING';
+      });
+
+      document.getElementById('btnPlantNode').addEventListener('click', () => {
+        const nx = SIM_W * (0.2 + Math.random() * 0.6);
+        const ny = SIM_H * (0.2 + Math.random() * 0.6);
+        plantEnergyNode(nx, ny);
+        shockwaveAgents(0.8);
+        statusLine.textContent = `✨ ENERGY NODE PLANTED (${energyNodes.length}/${MAX_NODES}) · DOUBLE-CLICK CANVAS TO PLACE MORE`;
+      });
+
+      document.getElementById('btnClearNodes').addEventListener('click', () => {
+        energyNodes.length = 0;
+        updateSwarmStats();
+        statusLine.textContent = 'ENERGY NODES CLEARED · SELF-SUSTAINING SWARM ACTIVE';
+      });
+
       const fxBubble = document.getElementById('fxBubble');
       const fxClang = document.getElementById('fxClang');
       const fxStutter = document.getElementById('fxStutter');
@@ -1178,6 +1352,7 @@
       document.getElementById('bpmSlider').addEventListener('input', (e) => {
         bpm = Number(e.target.value);
         document.getElementById('bpmVal').textContent = String(bpm);
+        updateSwarmStats();
       });
 
       document.getElementById('matSlider').addEventListener('input', (e) => {
@@ -1206,6 +1381,14 @@
 
       canvas.addEventListener('pointerdown', (e) => { updatePointer(e); });
       canvas.addEventListener('pointermove', (e) => { if (e.buttons > 0) updatePointer(e); });
+      canvas.addEventListener('dblclick', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        plantEnergyNode(nx * SIM_W, ny * SIM_H);
+        shockwaveAgents(0.9);
+        statusLine.textContent = `✨ ENERGY NODE PLANTED (${energyNodes.length}/${MAX_NODES}) · LIVING WEB FORMING`;
+      });
 
       window.addEventListener('keydown', (e) => {
         if (e.repeat) return;
@@ -1219,7 +1402,13 @@
           stutterActive = true; fxStutter.classList.add('fired');
         } else if (e.code === 'Space') {
           e.preventDefault();
-          fxDrop.dispatchEvent(new Event('pointerdown'));
+          if (playing) {
+            fxDrop.dispatchEvent(new Event('pointerdown'));
+          } else {
+            shockwaveAgents(1.55);
+            chromeFlash = 1.0;
+            statusLine.textContent = '⚡ SHOCKWAVE PULSE · CLICK IGNITE 152 BPM FOR FULL AUDIO';
+          }
         }
       });
 

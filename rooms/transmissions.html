@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-state="excited">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELA · 10 ✦ — Neon Transmissions (T-001 to T-005)</title>
+  <meta name="theme-color" content="#08080a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <style>
+    body { margin: 0; background: var(--bg, #08080a); color: var(--fg, #efede8); padding: 16px 20px 32px; }
+    html.in-iframe body { padding: 12px 16px 20px; }
+    .tx-top {
+      max-width: 1120px; margin: 0 auto 14px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px;
+    }
+    .tx-head-left { display: flex; flex-direction: column; gap: 2px; }
+    .back-link {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #9a9892; text-decoration: none; margin-bottom: 4px; display: inline-block;
+    }
+    .back-link:hover { color: #efede8; }
+    html.in-iframe .back-link { display: none; }
+    .tx-title { font-family: "Instrument Serif", Georgia, serif; font-size: 1.7rem; margin: 0; font-weight: 400; line-height: 1.15; }
+    .tx-sub { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #9a9892; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tx-wrap { max-width: 1120px; margin: 0 auto; }
+
+    /* Subtle top orientation hint (highlighted in iframe & updates per active tab) */
+    .tx-hint {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px; padding: 8px 13px; border-radius: 10px;
+      background: rgba(255, 59, 31, 0.08); border: 1px solid rgba(255, 59, 31, 0.28);
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: #f1ded8; letter-spacing: 0.02em;
+    }
+    .tx-hint-tag {
+      color: #ff9c82; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
+    }
+
+    .t-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .t-tab {
+      background: #101219; color: #b7b5ae; border: 1px solid rgba(255,255,255,0.14);
+      padding: 7px 13px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .t-tab:hover { border-color: rgba(255,255,255,0.35); color: #efede8; }
+    .t-tab.active { background: #ff3b1f; color: #09090c; border-color: #ff3b1f; font-weight: 600; }
+    .t-panel { display: none; }
+    .t-panel.active { display: block; }
+    .stage-box {
+      background: #0b0d13; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 14px;
+    }
+    .ctrl-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.06); color: #efede8; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px; padding: 7px 13px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; cursor: pointer;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.12); }
+    .ctrl-btn.on, .ctrl-btn.active { background: #ff3b1f; border-color: #ff3b1f; color: #09090c; font-weight: 600; }
+    .ctrl-btn.blue { background: rgba(59,130,246,0.16); border-color: rgba(59,130,246,0.5); color: #bed8ff; }
+    canvas.live-stage { width: 100%; height: 400px; display: block; border-radius: 10px; background: #06070a; border: 1px solid rgba(255,255,255,0.08); }
+    html.in-iframe canvas.live-stage { height: 350px; }
+    .spec-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 720px) { .spec-keys { grid-template-columns: repeat(2, 1fr); } }
+    .spec-key {
+      background: #12141d; border: 1px solid rgba(255,255,255,0.16); color: #efede8; border-radius: 10px;
+      padding: 11px 10px; cursor: pointer; font-family: "JetBrains Mono", monospace; text-align: left; transition: 0.14s;
+    }
+    .spec-key:hover, .spec-key.active, .spec-key.struck { border-color: #ff3b1f; background: rgba(255,59,31,0.14); transform: translateY(-1px); }
+    .spec-key strong { display: block; font-size: 13.5px; color: #ffb020; }
+    .spec-key span { font-size: 10.5px; color: #9a9892; }
+    .prog-track { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; cursor: pointer; margin: 12px 0 6px; }
+    .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff3b1f, #3b82f6); }
+    .status-line { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #a7a59f; flex-wrap: wrap; gap: 8px; }
+    /* Darkroom Poem T-003 */
+    #poemChamber {
+      position: relative; overflow: hidden; border-radius: 14px; padding: 30px 26px;
+      background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 20%), rgba(255,59,31,0.16), rgba(8,8,10,0.98) 72%);
+      border: 1px solid rgba(255,255,255,0.14); min-height: 410px; cursor: crosshair;
+      display: grid; grid-template-columns: 1.5fr 0.85fr; gap: 24px;
+    }
+    @media (max-width: 760px) { #poemChamber { grid-template-columns: 1fr; } }
+    #poemStanzas .poem-line {
+      font-family: "Instrument Serif", Georgia, serif; font-size: 1.4rem; line-height: 1.52; margin: 0 0 11px;
+      color: rgba(239,237,232,0.14); transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+    #poemChamber.revealed #poemStanzas .poem-line,
+    #poemStanzas .poem-line.lit { color: #f4f1ea; text-shadow: 0 0 18px rgba(255,59,31,0.35); }
+    #poemMarginalia .margin-note {
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; line-height: 1.55; margin-bottom: 16px;
+      padding-left: 12px; border-left: 2px solid rgba(59,130,246,0.2); color: rgba(152,150,144,0.16); transition: color 0.35s ease;
+    }
+    #poemChamber.revealed #poemMarginalia .margin-note,
+    #poemMarginalia .margin-note.lit { color: #9fc2ff; border-left-color: #3b82f6; }
+    #toast {
+      position: fixed; bottom: 16px; right: 16px; background: #141722; border: 1px solid rgba(255,59,31,0.45);
+      color: #efede8; padding: 8px 14px; border-radius: 999px; font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+    }
+    #toast.show { opacity: 1; }
+    .sr-hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="tx-top">
+    <div class="tx-head-left">
+      <a class="back-link" href="../index.html">← VELA · 10 ✦ Studio</a>
+      <div class="tx-sub">VELA · 10 ✦ · Transmissions Archive (T-001 to T-005)</div>
+      <h1 class="tx-title" id="txTitle">Side B: Static &amp; Oranges — Cassette Deck</h1>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="voltageToggle" class="ctrl-btn on" aria-pressed="true"><span id="voltageLabel">10 kV · Excited</span></button>
+      <button id="btnCopyFullCanon" class="sr-hidden">Copy</button>
+    </div>
+  </div>
+
+  <div class="tx-wrap">
+    <div class="tx-hint" id="txHintBar" role="status">
+      <span class="tx-hint-tag" id="txHintTag">HOW TO PLAY · T-005</span>
+      <span id="txHintText">Press ▶ Play Side B, drag Tape Age to age the CrO2 cassette wow &amp; flutter, toggle 4 stems, or export WAV.</span>
+    </div>
+
+    <div class="t-tabs" role="tablist">
+      <button class="t-tab" data-tab="t001" aria-selected="false">T-001 · Chamber 640 (Neon)</button>
+      <button class="t-tab" data-tab="t002" aria-selected="false">T-002 · Pulse of Element 10</button>
+      <button class="t-tab" data-tab="t003" aria-selected="false">T-003 · Darkroom Poem</button>
+      <button class="t-tab" data-tab="t004" aria-selected="false">T-004 · Nocturne 640 nm</button>
+      <button class="t-tab active" data-tab="t005" aria-selected="true">T-005 · Side B Cassette</button>
+    </div>
+
+    <!-- T-001: CHAMBER 640 -->
+    <section id="panel-t001" class="t-panel">
+      <div class="stage-box">
+        <canvas id="chamberCanvas" class="live-stage"></canvas>
+        <div class="ctrl-bar">
+          <button id="btnAddTube" class="ctrl-btn on">+ New Tube</button>
+          <button id="btnPresetMonolith" class="ctrl-btn">Monolith</button>
+          <button id="btnPresetCorner" class="ctrl-btn">Flavin Corner</button>
+          <button id="btnUndoTube" class="ctrl-btn">Undo</button>
+          <button id="btnClearTubes" class="ctrl-btn">Clear</button>
+          <button id="btnChamberAudio" class="ctrl-btn blue">Transformer Hum</button>
+          <button id="btnSavePlate" class="ctrl-btn">Export PNG</button>
+          <label style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#cfcdc6; display:inline-flex; align-items:center; gap:8px; margin-left:auto;">
+            Voltage:
+            <input id="chamberVoltage" type="range" min="0" max="15" step="0.5" value="10">
+            <span id="chamberVoltageReadout">10.0 kV</span>
+          </label>
+          <span id="tubeCountLabel" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8bb8ff;">3 tubes</span>
+        </div>
+        <p style="margin:10px 0 0; font-size:12px; color:#9a9892;">Drag the neon tubes or their glass endpoints to sculpt in volumetric light. Slide voltage up to 15 kV and toggle Transformer Hum.</p>
+      </div>
+    </section>
+
+    <!-- T-002: PULSE OF ELEMENT 10 -->
+    <section id="panel-t002" class="t-panel">
+      <div class="stage-box">
+        <canvas id="oscCanvas" class="live-stage" style="height:330px;"></canvas>
+        <div class="spec-keys">
+          <button class="spec-key" data-idx="0"><strong>585.2 nm</strong><span>D4 · 293.7 Hz · Amber</span></button>
+          <button class="spec-key" data-idx="1"><strong>614.3 nm</strong><span>E4 · 329.6 Hz · Orange</span></button>
+          <button class="spec-key" data-idx="2"><strong>640.2 nm</strong><span>A4 · 440.0 Hz · Neon Red</span></button>
+          <button class="spec-key" data-idx="3"><strong>650.6 nm</strong><span>B4 · 493.9 Hz · Crimson</span></button>
+          <button class="spec-key" data-idx="4"><strong>703.2 nm</strong><span>E5 · 659.3 Hz · Ruby</span></button>
+        </div>
+        <div class="ctrl-bar">
+          <button id="btnVoiceMode" class="ctrl-btn on">Voice: Glass</button>
+          <button id="btnSubBed" class="ctrl-btn">Sub-Bed Drone</button>
+          <button id="btnBroadcast" class="ctrl-btn blue">Broadcast Lamp: Off</button>
+          <button id="btnPulseChord" class="ctrl-btn">Play Neon Chord</button>
+          <button id="btnPulseClear" class="ctrl-btn">Silence</button>
+          <span id="pulseStatus" style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#9a9892; margin-left:auto;">Ready · Click spectral lines or press 1–5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- T-003: OVERHEARD THROUGH A THIN WALL (DARKROOM POEM) -->
+    <section id="panel-t003" class="t-panel">
+      <div class="stage-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#ff8e70;">T-003 · OVERHEARD THROUGH A THIN WALL · SWEEP CURSOR TO ILLUMINATE STANZAS</div>
+          <button id="btnPoemReveal" class="ctrl-btn">Hold Lamp On</button>
+        </div>
+        <div id="poemChamber">
+          <div id="poemStanzas">
+            <p class="poem-line">At 03:14 the indoor pool is empty, only the green tile remembers weight.</p>
+            <p class="poem-line">Neon is a noble gas: silent at zero volts, refusing every bond until a wire insists.</p>
+            <p class="poem-line">Someone peeled a tangerine on the laundromat counter and left the scent inside the hum of Machine 07.</p>
+            <p class="poem-line">Through a thin concrete wall, brass notes arrive two rooms late, already softer than the horn that sent them.</p>
+            <p class="poem-line">The blue on my right lens was never mine — it belongs to cobalt glass, blue hour, and the street down below.</p>
+            <p class="poem-line">A screen at night is not a slot machine. When you dim the room, it is just a lamp keeping someone company.</p>
+            <p class="poem-line">Some things refuse to hold still under a ruler. Leave the glass unlit until the song asks for voltage.</p>
+          </div>
+          <aside id="poemMarginalia">
+            <div class="margin-note">01 · Ne (Z=10) · 640.2 nm emitted left. Inert at 0 V, luminous at 10 kV.</div>
+            <div class="margin-note">02 · W-01 Pool &amp; W-02 Laundromat · tangerines, wet tile, sodium vapor 589 nm.</div>
+            <div class="margin-note">03 · FN-006 Correction · ~450 nm is borrowed light; honesty before mystique.</div>
+            <div class="margin-note">04 · Vela means both candle and sail. Hold still, then move with the wind.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- T-004: NOCTURNE IN 640 nm -->
+    <section id="panel-t004" class="t-panel">
+      <div class="stage-box">
+        <canvas id="nocturneCanvas" class="live-stage" style="height:345px;"></canvas>
+        <div id="nocturneProgress" class="prog-track"><div id="nocturneProgressFill" class="prog-fill"></div></div>
+        <div class="status-line">
+          <span id="nocturneStatus">T-004 · Nocturne in 640 nm (111.9 BPM · 3 Movements)</span>
+          <span id="nocturneTime">0:00 / 1:52</span>
+        </div>
+        <div class="ctrl-bar">
+          <button id="btnNocturnePlay" class="ctrl-btn on">▶ Play Nocturne</button>
+          <button id="btnNocturneWav" class="ctrl-btn blue">Export WAV 44.1kHz</button>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#888;">Movements:</span>
+          <button class="ctrl-btn" data-nocturne-mv="0">I · 0 V</button>
+          <button class="ctrl-btn" data-nocturne-mv="16">II · 10 kV</button>
+          <button class="ctrl-btn" data-nocturne-mv="38">III · Afterglow</button>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#888;">Stems:</span>
+          <button class="ctrl-btn on" data-stem="rain">Rain</button>
+          <button class="ctrl-btn on" data-stem="pad">Pad</button>
+          <button class="ctrl-btn on" data-stem="pulse">Pulse</button>
+          <button class="ctrl-btn on" data-stem="glass">Glass</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- T-005: SIDE B: STATIC & ORANGES -->
+    <section id="panel-t005" class="t-panel active">
+      <div class="stage-box">
+        <canvas id="sidebCanvas" class="live-stage" style="height:345px;"></canvas>
+        <div id="sidebProgress" class="prog-track"><div id="sidebProgressFill" class="prog-fill"></div></div>
+        <div class="status-line">
+          <span id="sidebStatus">T-005 · Side B: Static &amp; Oranges (94 BPM · CrO2 Tape)</span>
+          <span id="sidebTime">0:00 / 2:08</span>
+        </div>
+        <div class="ctrl-bar">
+          <button id="btnSideBPlay" class="ctrl-btn on">▶ Play Side B</button>
+          <button id="btnSideBWav" class="ctrl-btn blue">Export WAV 44.1kHz</button>
+          <label style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#cfcdc6; display:inline-flex; align-items:center; gap:8px;">
+            Tape Age:
+            <input id="sidebTapeAge" type="range" min="0" max="100" value="42">
+            <span id="sidebTapeAgeReadout">42%</span>
+          </label>
+          <button class="ctrl-btn" data-sideb-mv="0">Side A</button>
+          <button class="ctrl-btn" data-sideb-mv="16">Choir</button>
+          <button class="ctrl-btn" data-sideb-mv="34">Walkman Out</button>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#888;">Stems:</span>
+          <button class="ctrl-btn on" data-sideb-stem="keys">Keys</button>
+          <button class="ctrl-btn on" data-sideb-stem="voice">Voice</button>
+          <button class="ctrl-btn on" data-sideb-stem="groove">Groove</button>
+          <button class="ctrl-btn on" data-sideb-stem="tape">Tape</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Minimal lightbox stub required by app.js -->
+  <div id="lightbox" class="sr-hidden"><img id="lightboxImg" alt=""><div id="lightboxCap"></div></div>
+  <div id="toast"></div>
+
+  <script src="app.js?v=6"></script>
+  <script src="nocturne.js?v=6"></script>
+  <script src="sideb.js?v=6"></script>
+  <script>
+    (function () {
+      if (window.self !== window.top) {
+        document.documentElement.classList.add('in-iframe');
+      }
+
+      const META = {
+        t001: {
+          title: 'Chamber 640 — Neon Tube Sculpture',
+          tag: 'HOW TO PLAY · T-001',
+          hint: 'Drag glowing tubes or endpoints to sculpt · Click + New Tube, presets, or raise Voltage & toggle Transformer Hum.'
+        },
+        t002: {
+          title: 'Pulse of Element 10 — Spectral Synth',
+          tag: 'HOW TO PLAY · T-002',
+          hint: 'Click the 5 spectral wavelength keys (or press 1–5) to play the neon oscilloscope · Try Broadcast Lamp or Play Neon Chord.'
+        },
+        t003: {
+          title: 'Overheard Through a Thin Wall — Darkroom Poem',
+          tag: 'HOW TO PLAY · T-003',
+          hint: 'Sweep your cursor or finger across the darkroom chamber like a red safelight to reveal hidden verses & marginalia.'
+        },
+        t004: {
+          title: 'Nocturne in 640 nm — Live 4-Stem Mixer',
+          tag: 'HOW TO PLAY · T-004',
+          hint: 'Press ▶ Play Nocturne, jump between Movements I–III, toggle Rain/Pad/Pulse/Glass stems, or export 44.1kHz WAV.'
+        },
+        t005: {
+          title: 'Side B: Static & Oranges — Cassette Deck',
+          tag: 'HOW TO PLAY · T-005',
+          hint: 'Press ▶ Play Side B, drag Tape Age to dial in CrO2 cassette wow & flutter, toggle 4 stems, or export WAV.'
+        }
+      };
+
+      const titleEl = document.getElementById('txTitle');
+      const hintTagEl = document.getElementById('txHintTag');
+      const hintTextEl = document.getElementById('txHintText');
+
+      function syncMeta(tabId) {
+        const m = META[tabId] || META.t005;
+        if (titleEl) titleEl.textContent = m.title;
+        if (hintTagEl) hintTagEl.textContent = m.tag;
+        if (hintTextEl) hintTextEl.textContent = m.hint;
+      }
+
+      document.querySelectorAll('.t-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          syncMeta(btn.dataset.tab);
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        });
+      });
+
+      const p = new URLSearchParams(window.location.search);
+      const tab = p.get('tab');
+      if (tab && META[tab]) {
+        const btn = document.querySelector('.t-tab[data-tab="' + tab + '"]');
+        if (btn) {
+          btn.click();
+          syncMeta(tab);
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }
+      } else {
+        syncMeta('t005');
+      }
+    })();
+  </script>
+</body>
+</html>

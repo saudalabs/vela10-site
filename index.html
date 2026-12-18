@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELA · 10 ✦ — Open Creative Character, Interactive Lab &amp; Nocturnal Radio</title>
-  <meta name="description" content="VELA · 10 is an open, reproducible creative character, interactive playground, and nocturnal instrumental radio born by giving creative freedom to Neon / VELA. 100% DMCA-safe music, free WAV+MIDI packs ($0+), and open canon." />
+  <title>VELA · 10 ✦ — Open Creative Character, Interactive Lab, Written Archive &amp; Nocturnal Radio</title>
+  <meta name="description" content="VELA · 10 is an open, reproducible creative character, 10-room interactive Neon playground, personal diary archive, and nocturnal instrumental radio born by giving creative freedom to Neon / VELA. 100% DMCA-safe music, free WAV+MIDI packs ($0+), and full open creator kit." />
   <meta name="theme-color" content="#06080f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
       --bg: #06080f;
       --surface: #0d1220;
       --surface-2: #131a2d;
-      --surface-3: #19223a;
+      --surface-3: #19233d;
       --border: rgba(154, 174, 214, 0.16);
       --border-strong: rgba(154, 174, 214, 0.34);
       --text: #f3f0ea;
@@ -37,8 +37,8 @@
       margin: 0;
       font-family: var(--sans);
       background:
-        radial-gradient(circle at 12% 0%, rgba(255, 77, 46, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(75, 148, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 10% 0%, rgba(255, 77, 46, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(75, 148, 255, 0.16), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -50,13 +50,13 @@
     /* Sticky Top Navigation */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 8, 15, 0.84);
+      background: rgba(6, 8, 15, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 1220px; margin: 0 auto; padding: 11px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
@@ -67,14 +67,12 @@
       background: linear-gradient(135deg, var(--neon), var(--cobalt));
       color: #fff; font-size: 14px; box-shadow: 0 0 18px rgba(255, 77, 46, 0.35);
     }
-    .brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
+    .brand-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
 
-    .tabs-nav {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
+    .tabs-nav { display: flex; flex-wrap: wrap; gap: 5px; }
     .tab-pill {
       background: transparent; color: var(--muted); border: 1px solid transparent;
-      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+      border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600;
       cursor: pointer; transition: 0.18s; display: inline-flex; align-items: center; gap: 6px;
     }
     .tab-pill:hover { color: var(--text); background: rgba(255,255,255,0.04); border-color: var(--border); }
@@ -87,19 +85,18 @@
       background: rgba(255,255,255,0.09); color: var(--text);
     }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 72px; }
-    .panel { display: none; flex-direction: column; gap: 24px; animation: fadeIn 0.25s ease; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 26px 20px 72px; }
+    .panel { display: none; flex-direction: column; gap: 22px; animation: fadeIn 0.24s ease; }
     .panel.active { display: flex; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Typography & Reusable Surfaces */
     .eyebrow {
-      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.11em;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em;
       text-transform: uppercase; color: #ff866b;
     }
     h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: 0.01em; margin: 0; }
     h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.08; }
-    h2 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); line-height: 1.15; }
+    h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); line-height: 1.15; }
     h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
     p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
@@ -113,10 +110,11 @@
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 6px; width: fit-content;
-      padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
       background: var(--cobalt-soft); color: #8bbcff; border: 1px solid rgba(75, 148, 255, 0.32);
     }
     .badge-neon { background: var(--neon-soft); color: #ff9178; border-color: rgba(255, 77, 46, 0.38); }
@@ -125,7 +123,7 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+      padding: 10px 15px; border-radius: 11px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
       cursor: pointer; transition: 0.18s;
     }
@@ -137,55 +135,49 @@
     .btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
     .btn-mint { border-color: rgba(45, 212, 191, 0.5); color: var(--mint); }
     .btn-mint:hover { background: rgba(45, 212, 191, 0.12); border-color: var(--mint); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 9px; }
 
     /* HERO + LIVE RADIO STAGE */
-    .hero-grid {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: stretch;
-    }
-    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-grid { display: grid; grid-template-columns: 1.28fr 1fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
 
     .video-stage {
       position: relative; border-radius: 20px; overflow: hidden;
       border: 1px solid var(--border-strong); background: #04060c;
-      min-height: 390px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 410px; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
     .video-stage video {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease;
+      object-fit: cover; opacity: 0.92; transition: opacity 0.3s ease;
     }
     .video-scrim {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(6,8,15,0.68) 0%, rgba(6,8,15,0.12) 42%, rgba(6,8,15,0.92) 100%);
+      background: linear-gradient(180deg, rgba(6,8,15,0.68) 0%, rgba(6,8,15,0.1) 40%, rgba(6,8,15,0.93) 100%);
       pointer-events: none;
     }
-    .stage-top, .stage-bottom { position: relative; z-index: 2; padding: 18px 20px; }
+    .stage-top, .stage-bottom { position: relative; z-index: 2; padding: 16px 18px; }
     .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11px;
+      padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px;
       background: rgba(6, 8, 15, 0.72); border: 1px solid rgba(255, 77, 46, 0.45); color: #fff;
       backdrop-filter: blur(8px);
     }
-    .live-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--neon);
-      box-shadow: 0 0 10px var(--neon); animation: pulse 1.8s infinite;
-    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); animation: pulse 1.8s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    .scene-switcher { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .scene-switcher { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .scene-chip {
-      background: rgba(9, 12, 22, 0.76); border: 1px solid rgba(255,255,255,0.18);
-      color: #d8e0f0; font-family: var(--mono); font-size: 11px; padding: 5px 10px;
+      background: rgba(9, 12, 22, 0.78); border: 1px solid rgba(255,255,255,0.18);
+      color: #d8e0f0; font-family: var(--mono); font-size: 10.5px; padding: 5px 9px;
       border-radius: 8px; cursor: pointer; backdrop-filter: blur(8px); transition: 0.16s;
     }
     .scene-chip:hover { border-color: #fff; }
     .scene-chip.active { background: var(--neon); border-color: var(--neon); color: #fff; }
 
-    /* Audio Deck Bar */
     .audio-deck {
-      background: rgba(8, 11, 20, 0.86); border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(8, 11, 20, 0.88); border: 1px solid rgba(255,255,255,0.16);
       backdrop-filter: blur(12px); border-radius: 14px; padding: 12px 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
@@ -203,11 +195,11 @@
       color: var(--text); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer;
     }
     .mini-btn:hover { border-color: var(--cobalt); }
-    .track-meta { min-width: 180px; flex: 1; }
+    .track-meta { min-width: 170px; flex: 1; }
     .track-name { font-weight: 700; font-size: 13.5px; color: #fff; line-height: 1.2; }
-    .track-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .track-sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-left: 6px; vertical-align: middle; }
-    .eq-bars span { width: 3px; height: 4px; background: var(--mint); border-radius: 2px; transition: 0.2s; }
+    .eq-bars span { width: 3px; height: 4px; background: var(--mint); border-radius: 2px; }
     .eq-bars.playing span:nth-child(1) { animation: eq 0.7s infinite alternate; }
     .eq-bars.playing span:nth-child(2) { animation: eq 0.55s 0.15s infinite alternate; }
     .eq-bars.playing span:nth-child(3) { animation: eq 0.85s 0.3s infinite alternate; }
@@ -219,44 +211,45 @@
     .slider-group { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
     .slider-group input[type="range"] { flex: 1; accent-color: var(--neon); cursor: pointer; }
 
-    /* Hero Right Info Card */
     .hero-info {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .portrait-row { display: flex; gap: 16px; align-items: center; }
+    .portrait-row { display: flex; gap: 14px; align-items: center; }
     .portrait-row img {
-      width: 92px; height: 92px; border-radius: 16px; object-fit: cover;
+      width: 88px; height: 88px; border-radius: 16px; object-fit: cover;
       border: 2px solid rgba(255, 77, 46, 0.5); box-shadow: 0 8px 26px rgba(0,0,0,0.45);
     }
     .quote {
       border-left: 3px solid var(--neon); padding: 10px 14px;
       background: rgba(255, 77, 46, 0.06); border-radius: 0 12px 12px 0;
-      font-family: var(--serif); font-size: 1.18rem; font-style: italic; color: #f1ece4;
+      font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: #f1ece4;
     }
 
-    /* PLAYGROUND TAB */
-    .play-shell { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 940px) { .play-shell { grid-template-columns: 1fr; } }
-    .play-list {
+    /* PLAYGROUND & WRITTEN SPLIT SHELLS */
+    .split-shell { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .split-shell { grid-template-columns: 1fr; } }
+    .side-list {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      padding: 11px; display: flex; flex-direction: column; gap: 7px; max-height: 740px; overflow-y: auto;
     }
-    .play-item {
+    .side-item {
       text-align: left; width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 13px; color: var(--text); cursor: pointer;
-      display: flex; flex-direction: column; gap: 4px; transition: 0.15s;
+      border-radius: 11px; padding: 11px 12px; color: var(--text); cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px; transition: 0.15s;
     }
-    .play-item:hover { border-color: var(--border-strong); transform: translateX(2px); }
-    .play-item.active {
+    .side-item:hover { border-color: var(--border-strong); transform: translateX(2px); }
+    .side-item.active {
       border-color: var(--neon); background: rgba(255, 77, 46, 0.12);
       box-shadow: inset 3px 0 0 var(--neon);
     }
-    .pi-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #ff8e70; }
-    .pi-tag.blue { color: #8bbcff; }
-    .pi-tag.amber { color: var(--amber); }
-    .pi-title { font-family: var(--serif); font-size: 1.32rem; line-height: 1.1; }
-    .pi-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .side-item.hidden { display: none; }
+    .si-tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #ff8e70; }
+    .si-tag.blue { color: #8bbcff; }
+    .si-tag.amber { color: var(--amber); }
+    .si-tag.mint { color: var(--mint); }
+    .si-title { font-family: var(--serif); font-size: 1.28rem; line-height: 1.12; }
+    .si-desc { font-size: 11.8px; color: var(--muted); line-height: 1.38; }
 
     .iframe-card {
       background: var(--surface); border: 1px solid var(--border-strong);
@@ -267,34 +260,90 @@
       padding: 14px 18px; background: rgba(8, 11, 20, 0.94); border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .iframe-stage { width: 100%; height: 640px; border: 0; background: #05060a; display: block; }
+    .iframe-stage { width: 100%; height: 650px; border: 0; background: #05060a; display: block; }
     .iframe-card.fs .iframe-stage { height: calc(100vh - 102px); }
 
-    /* CANON & GALLERY */
-    .canon-list {
-      list-style: none; padding: 0; margin: 0;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    /* WRITTEN / TEXTS READER */
+    .reader-card {
+      background: #090d18; border: 1px solid var(--border-strong);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
     }
-    .canon-list li {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--muted);
+    .reader-head {
+      padding: 20px 26px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,77,46,0.07), rgba(13,18,32,0.9));
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .canon-list strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 13.5px; }
-    .sheet-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
-    @media (max-width: 800px) { .sheet-grid { grid-template-columns: 1fr; } }
-    .sheet-card { margin: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: zoom-in; }
-    .sheet-card img { width: 100%; height: 280px; object-fit: cover; display: block; transition: transform 0.25s; }
-    .sheet-card:hover img { transform: scale(1.02); }
-    .sheet-card figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--muted); }
+    .reader-body {
+      padding: 28px 32px 36px; max-height: 640px; overflow-y: auto;
+      font-size: 15.2px; line-height: 1.78; color: #e6e2d9;
+    }
+    @media (max-width: 640px) { .reader-body { padding: 20px 18px; } }
+    .reader-body h1, .reader-body h2, .reader-body h3 {
+      font-family: var(--serif); font-weight: 400; color: #fff; margin: 22px 0 10px;
+    }
+    .reader-body h1 { font-size: 2rem; margin-top: 0; }
+    .reader-body h2 { font-size: 1.55rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .reader-body h3 { font-size: 1.25rem; color: #ffb29e; }
+    .reader-body p { color: #dad5cb; margin: 0 0 14px; font-size: 15.2px; }
+    .reader-body ul { margin: 0 0 14px; padding-left: 20px; color: #dad5cb; }
+    .reader-body li { margin-bottom: 6px; }
+    .reader-body blockquote {
+      margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--neon);
+      background: rgba(255,77,46,0.07); border-radius: 0 10px 10px 0;
+      font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: #f6f1e8;
+    }
+    .reader-body code {
+      font-family: var(--mono); font-size: 12.5px; background: rgba(255,255,255,0.08);
+      padding: 2px 6px; border-radius: 5px; color: #a7cbff;
+    }
+    .reader-body pre {
+      background: #05070e; border: 1px solid var(--border); padding: 14px;
+      border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #d3e0f7;
+    }
+    .reader-body hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
 
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* CREATOR KIT & SWATCHES */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .swatch {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; cursor: pointer; transition: 0.16s; display: flex; flex-direction: column; gap: 6px;
+    }
+    .swatch:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .swatch-chip { height: 42px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); }
+    .swatch-hex { font-family: var(--mono); font-size: 12px; font-weight: 600; color: #fff; }
+    .swatch-name { font-size: 12.5px; font-weight: 700; }
+    .swatch-role { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .prompt-card {
+      background: #070a14; border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .prompt-text {
+      font-family: var(--mono); font-size: 12px; color: #cedbf2; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    .copy-box {
+      background: #060912; border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 12px 14px; font-family: var(--mono); font-size: 12px; color: #cedbf2;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .copy-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--mint); color: var(--mint); }
+
+    /* GALLERY & ARCHIVE */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-      border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .filter-btn.active { background: var(--cobalt-soft); border-color: var(--cobalt); color: #fff; }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
     .art-item {
       margin: 0; background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: 0.2s;
@@ -302,38 +351,55 @@
     }
     .art-item:hover { border-color: var(--border-strong); transform: translateY(-2px); }
     .art-item.hidden { display: none; }
-    .art-item img { width: 100%; height: 195px; object-fit: cover; display: block; }
-    .art-item figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
-    .art-item figcaption strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 2px; }
-
-    .copy-box {
-      background: #060912; border: 1px solid var(--border-strong); border-radius: 12px;
-      padding: 13px 14px; font-family: var(--mono); font-size: 12px; color: #cedbf2;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    .art-item img { width: 100%; height: 190px; object-fit: cover; display: block; background: #05070e; }
+    .art-item figcaption { padding: 11px 13px; font-size: 12px; color: var(--muted); line-height: 1.45; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .art-item figcaption strong { color: var(--text); font-size: 13.5px; }
+    .art-model-pill {
+      margin-top: auto; padding-top: 4px; font-family: var(--mono); font-size: 10px;
+      color: #8bbcff; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .copy-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
-      border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
-    }
-    .copy-btn:hover { border-color: var(--mint); color: var(--mint); }
 
-    /* Lightbox */
+    /* ENHANCED PROVENANCE LIGHTBOX */
     .lightbox {
-      position: fixed; inset: 0; z-index: 120; background: rgba(4, 6, 12, 0.92);
-      backdrop-filter: blur(10px); display: none; flex-direction: column;
-      align-items: center; justify-content: center; padding: 24px; gap: 14px;
+      position: fixed; inset: 0; z-index: 120; background: rgba(4, 6, 12, 0.94);
+      backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: min(1100px, 94vw); max-height: 78vh; border-radius: 14px; border: 1px solid var(--border-strong); box-shadow: 0 24px 80px rgba(0,0,0,0.8); }
-    .lightbox-cap { color: var(--text); font-size: 14px; text-align: center; max-width: 780px; }
-    .lightbox-close {
-      position: fixed; top: 20px; right: 24px; background: var(--surface-2);
-      border: 1px solid var(--border-strong); color: #fff; border-radius: 999px;
-      padding: 8px 16px; cursor: pointer; font-weight: 700;
+    .lb-dialog {
+      width: min(1140px, 96vw); max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px;
+      display: grid; grid-template-columns: 1.45fr 1fr; overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0,0,0,0.85);
     }
+    @media (max-width: 860px) { .lb-dialog { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; } }
+    .lb-media {
+      background: #04060c; display: flex; align-items: center; justify-content: center;
+      padding: 16px; position: relative; min-height: 300px;
+    }
+    .lb-media img { max-width: 100%; max-height: 82vh; border-radius: 10px; object-fit: contain; }
+    .lb-info {
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+      max-height: 86vh; overflow-y: auto; border-left: 1px solid var(--border);
+    }
+    .lb-meta-row {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .lb-meta-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #ff8e70; }
+    .lb-meta-v { font-size: 13px; color: var(--text); word-break: break-word; }
+    .lb-prompt-box {
+      background: #060912; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-family: var(--mono); font-size: 11.5px; color: #cbd8f0;
+      max-height: 220px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5;
+    }
+    .lb-nav-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    .checklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .checklist li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 13px; font-size: 13px; color: #dce3f2; }
+    .checklist li::before { content: "✦ "; color: var(--mint); font-weight: 700; }
 
     footer {
-      max-width: 1180px; margin: 0 auto; padding: 20px 20px 44px;
+      max-width: 1220px; margin: 0 auto; padding: 20px 20px 44px;
       border-top: 1px solid var(--border); display: flex; flex-wrap: wrap;
       justify-content: space-between; align-items: center; gap: 12px;
       font-size: 12.5px; color: var(--muted);
@@ -353,10 +419,11 @@
       </div>
       <nav class="tabs-nav" aria-label="Main sections">
         <button class="tab-pill active" data-tab="radio" onclick="switchTab('radio')">▶ Radio &amp; Loops</button>
-        <button class="tab-pill" data-tab="playground" onclick="switchTab('playground')">🕹 Interactive Lab <span class="pill-count">5</span></button>
-        <button class="tab-pill" data-tab="canon" onclick="switchTab('canon')">✦ Open Canon v6.3</button>
-        <button class="tab-pill" data-tab="archive" onclick="switchTab('archive')">🎨 Neon Art Archive <span class="pill-count">16</span></button>
-        <button class="tab-pill" data-tab="suite" onclick="switchTab('suite')">⬇ Free Packs &amp; Tools</button>
+        <button class="tab-pill" data-tab="playground" onclick="switchTab('playground')">🕹 Interactive Lab <span class="pill-count">10</span></button>
+        <button class="tab-pill" data-tab="texts" onclick="switchTab('texts')">✍ Written / Texts <span class="pill-count" id="cntTexts">11</span></button>
+        <button class="tab-pill" data-tab="canon" onclick="switchTab('canon')">✦ Creator Kit &amp; Canon</button>
+        <button class="tab-pill" data-tab="archive" onclick="switchTab('archive')">🎨 Neon Art Archive <span class="pill-count" id="cntArchive">21</span></button>
+        <button class="tab-pill" data-tab="suite" onclick="switchTab('suite')">⬇ Packs &amp; Tools</button>
       </nav>
     </div>
   </header>
@@ -366,13 +433,12 @@
     <!-- ==================== TAB 1: RADIO & LOOPS ==================== -->
     <section id="panel-radio" class="panel active">
       <div class="hero-grid">
-        <!-- Live Video Loop + Real Audio Radio Player -->
         <div class="video-stage">
           <video id="bgVideo" src="media/loop_lapa.mp4" autoplay muted loop playsinline></video>
           <div class="video-scrim"></div>
 
           <div class="stage-top">
-            <span class="live-pill"><span class="live-dot"></span> ON-SITE NOCTURNAL PLAYER · LOCAL PREVIEW</span>
+            <span class="live-pill"><span class="live-dot"></span> ON-SITE NOCTURNAL PLAYER · 8 LOOPS</span>
             <span class="badge badge-mint" id="sceneLabel">01 · Lapa Bossa Bar</span>
           </div>
 
@@ -382,8 +448,10 @@
               <button class="scene-chip" data-src="media/loop_copacabana.mp4" data-label="02 · Copacabana Rain">Copacabana</button>
               <button class="scene-chip" data-src="media/loop_santa_teresa.mp4" data-label="03 · Santa Teresa Tram">Santa Teresa</button>
               <button class="scene-chip" data-src="media/loop_urca.mp4" data-label="04 · Urca Window">Urca Window</button>
-              <button class="scene-chip" data-src="media/loop_lake_pier.mp4" data-label="05 · Lakeside Pier">Lakeside Pier</button>
-              <button class="scene-chip" data-src="media/loop_cabin_piano.mp4" data-label="06 · Cabin Felt Piano">Cabin Piano</button>
+              <button class="scene-chip" data-src="media/Woman_sitting_in_music_studio_bab2495c.mp4" data-label="05 · Tokyo Rain Studio (Veo)">Tokyo Studio</button>
+              <button class="scene-chip" data-src="media/Woman_playing_upright_piano_ce92fe38.mp4" data-label="06 · Snowy Cabin Piano (Veo)">Snowy Piano</button>
+              <button class="scene-chip" data-src="media/Figure_sitting_on_wooden_pier_30ad111a.mp4" data-label="07 · Misty Lake Pier (Veo)">Lake Pier</button>
+              <button class="scene-chip" data-src="media/Cozy_cabin_overlooking_rainy_ocean_c76fa5ae.mp4" data-label="08 · Rainy Ocean Cabin (Veo)">Ocean Cabin</button>
             </div>
 
             <div class="audio-deck">
@@ -421,58 +489,61 @@
           </div>
         </div>
 
-        <!-- Right Hero Card -->
         <div class="hero-info">
-          <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
             <span class="badge badge-neon">Born by giving creative freedom to Neon / VELA</span>
             <div class="portrait-row">
               <img src="img/vela_avatar.jpg" alt="VELA · 10 portrait" />
               <div>
-                <div class="eyebrow">Open Character · Reproducible Canon</div>
+                <div class="eyebrow">Open Character · Reproducible Canon v6.3</div>
                 <h1>VELA · 10 <span style="color:var(--neon);">✦</span></h1>
               </div>
             </div>
             <p>
-              An open, reproducible creative persona and late-night instrumental radio — shaped by giving creative freedom to
-              <strong style="color:var(--text);">Neon / VELA</strong> (aesthetic direction, interactive mini-games, character canon, and nocturnal mood curation) and produced locally by <strong style="color:var(--text);">SaudaLabs</strong>.
+              An open, reproducible creative persona, interactive lab, and nocturnal instrumental radio — shaped by giving creative freedom to
+              <strong style="color:var(--text);">Neon / VELA</strong> (aesthetic canon, 10 interactive WebAudio/Canvas rooms, bilingual Field Notes, and mood curation) and produced locally by <strong style="color:var(--text);">SaudaLabs</strong>.
             </p>
             <div class="quote">
-              "Left is what I emit (640.2 nm). Right is what the room lends me (~450 nm). Four rainy scenes across Rio — two hours without anyone shouting at you to hit like."
+              "Left is what I emit (640.2 nm). Right is what the room lends me (~450 nm). Two hours without anyone shouting at you to hit like."
             </div>
           </div>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">▶ Full 2h YouTube Radio</a>
-            <button class="btn" onclick="switchTab('playground')">🕹 Play 5 Neon Mini-Games</button>
-            <a class="btn btn-mint" href="https://saudalabs.gumroad.com" target="_blank" rel="noopener">⬇ Free WAV + MIDI ($0+)</a>
-            <a class="btn" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">☕ Ko-fi / Requests</a>
+            <button class="btn" onclick="switchTab('playground')">🕹 10 Neon Mini-Games</button>
+            <button class="btn" onclick="switchTab('texts')">✍ Read VELA's Diary</button>
+            <a class="btn btn-mint" href="https://saudalabs.gumroad.com" target="_blank" rel="noopener">⬇ Free WAV+MIDI ($0+)</a>
           </div>
         </div>
       </div>
 
-      <!-- Quick Highlights Strip -->
-      <div class="grid-3">
+      <div class="grid-4">
         <div class="box">
-          <span class="badge badge-neon">01 · INTERACTIVE ART</span>
-          <h3>5 Playable Neon Originals</h3>
-          <p>Optical prism bench, collaborative score drawing, narrative acoustic greenhouse, split-flap station, and 6,400-agent Physarum synth — embedded right inside this site.</p>
-          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('playground')">Open Interactive Lab →</button></div>
+          <span class="badge badge-neon">01 · INTERACTIVE LAB</span>
+          <h3>10 Playable Rooms</h3>
+          <p>Optical prism (T-006), neon sculpture, spectral synth, darkroom poem, 4-stem mixer, cassette deck, graphic score &amp; 6,400-agent Exotherm.</p>
+          <div style="margin-top:auto;"><button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchTab('playground')">Launch Lab →</button></div>
         </div>
         <div class="box">
-          <span class="badge">02 · REPRODUCIBLE CANON</span>
-          <h3>Open Character (Like Claudia)</h3>
-          <p>Free for artists, animators, and cosplayers to remix across anime, 35mm film, risograph, watercolor, and 3D — with strict Canon v6.3 guidelines and copy-ready prompts.</p>
-          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('canon')">View Canon Sheet →</button></div>
+          <span class="badge badge-amber">02 · WRITTEN / TEXTS</span>
+          <h3>Personal Field Notes</h3>
+          <p>Read FN-001 through FN-009, VELA's manifesto &amp; right of veto, plus four folded studio scraps written at 03:14.</p>
+          <div style="margin-top:auto;"><button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchTab('texts')">Read Texts →</button></div>
         </div>
         <div class="box">
-          <span class="badge badge-mint">03 · 100% FREE &amp; DMCA-SAFE</span>
-          <h3>Zero Content ID · $0+ Stems</h3>
-          <p>Use VELA · 10 tracks safely on YouTube, Twitch, podcasts, and indie games. Download mastered 48 kHz WAV + editable MIDI packs for $0+ on Gumroad.</p>
-          <div><button class="btn" style="padding:7px 12px;font-size:12.5px;" onclick="switchTab('suite')">License &amp; Downloads →</button></div>
+          <span class="badge">03 · 1-PAGE CREATOR KIT</span>
+          <h3>Open Canon v6.3 Bible</h3>
+          <p>4 multi-style 3-view turnaround sheets (35mm, Gouache, 3D, Ligne Claire), hex tokens, personality rules, prompt recipes &amp; downloadable <code>.md</code>.</p>
+          <div style="margin-top:auto;"><button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchTab('canon')">Open Creator Kit →</button></div>
+        </div>
+        <div class="box">
+          <span class="badge badge-mint">04 · PROVENANCE ARCHIVE</span>
+          <h3>Model &amp; Prompt Lightbox</h3>
+          <p>Click any archived piece to inspect the verified local/cloud model (FLUX Klein, Qwen-Image, Google Flow), seed, and prompt.</p>
+          <div style="margin-top:auto;"><button class="btn" style="padding:7px 12px;font-size:12px;" onclick="switchTab('archive')">Browse Archive →</button></div>
         </div>
       </div>
 
-      <!-- Debut Rio Transmission Visuals -->
       <section class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
           <div>
@@ -482,19 +553,19 @@
           <a class="btn btn-primary" href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">Watch Full 2h Session ↗</a>
         </div>
         <div class="gallery-grid">
-          <figure class="art-item" onclick="openLightbox('img/scene_lapa.jpg','01 · Lapa Bossa Bar — Rain on open wooden shutters, live nylon trio.')">
+          <figure class="art-item" onclick="openStandaloneLightbox('img/scene_lapa.jpg','01 · Lapa Bossa Bar','Rain on open wooden shutters, live nylon guitar trio.','Google Flow (Nano Banana 3 · ref 00_VERDADE)')">
             <img src="img/scene_lapa.jpg" alt="Lapa Bossa Bar" />
             <figcaption><strong>01 · Lapa Bossa Bar</strong>Rain on open wooden shutters, live nylon guitar trio.</figcaption>
           </figure>
-          <figure class="art-item" onclick="openLightbox('img/scene_copacabana.jpg','02 · Copacabana Boardwalk — Wet mosaic waves under quiet midnight lamps.')">
+          <figure class="art-item" onclick="openStandaloneLightbox('img/scene_copacabana.jpg','02 · Copacabana Boardwalk','Wet mosaic waves under quiet midnight lamps.','Google Flow (Nano Banana 3 · ref 00_VERDADE)')">
             <img src="img/scene_copacabana.jpg" alt="Copacabana Boardwalk" />
             <figcaption><strong>02 · Copacabana Boardwalk</strong>Wet mosaic waves under quiet midnight lamps.</figcaption>
           </figure>
-          <figure class="art-item" onclick="openLightbox('img/scene_santa_teresa.jpg','03 · Santa Teresa — Rainy cobblestones, tram tracks & Guanabara Bay.')">
+          <figure class="art-item" onclick="openStandaloneLightbox('img/scene_santa_teresa.jpg','03 · Santa Teresa','Rainy cobblestones, tram tracks & Guanabara Bay.','Google Flow (Nano Banana 3 · ref 00_VERDADE)')">
             <img src="img/scene_santa_teresa.jpg" alt="Santa Teresa" />
             <figcaption><strong>03 · Santa Teresa</strong>Rainy cobblestones, tram tracks &amp; Guanabara Bay.</figcaption>
           </figure>
-          <figure class="art-item" onclick="openLightbox('img/scene_urca.jpg','04 · Urca Window — Acoustic guitar, vinyl turntable & moonlight over Sugarloaf.')">
+          <figure class="art-item" onclick="openStandaloneLightbox('img/scene_urca.jpg','04 · Urca Window','Acoustic guitar, vinyl turntable & moonlight over Sugarloaf.','Google Flow (Nano Banana 3 · ref 00_VERDADE)')">
             <img src="img/scene_urca.jpg" alt="Urca Window" />
             <figcaption><strong>04 · Urca Window</strong>Acoustic guitar, vinyl turntable &amp; moonlight over Sugarloaf.</figcaption>
           </figure>
@@ -502,28 +573,28 @@
       </section>
     </section>
 
-    <!-- ==================== TAB 2: INTERACTIVE LAB (5 NEON ORIGINALS) ==================== -->
+    <!-- ==================== TAB 2: INTERACTIVE LAB (10 ROOMS) ==================== -->
     <section id="panel-playground" class="panel">
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <div class="eyebrow">Original Creative Experiments by Neon / VELA</div>
-            <h2>Interactive Playground — 5 Playable Rooms</h2>
+            <div class="eyebrow">Original Creative Experiments by Neon / VELA · Buffed &amp; Unified</div>
+            <h2>Interactive Lab — All 10 Playable Rooms</h2>
           </div>
           <span class="badge badge-neon">100% Client-Side · WebAudio + Canvas</span>
         </div>
         <p>
-          These five interactive pieces were built when giving creative freedom to <strong style="color:var(--text);">Neon / VELA</strong> — combining optical physics, generative WebAudio synthesizers, collaborative music drawing, narrative acoustics, and living agent simulations. Click any experiment below to run it directly here.
+          Every interactive sculpture, synthesizer, darkroom poem, mixer, cassette deck, graphic score, and living swarm built when giving creative freedom to <strong style="color:var(--text);">Neon / VELA</strong> — including buffed <strong style="color:var(--text);">T-006 Borrowed Blue</strong> (voltage slider + 8.5 kV secret 453.8 nm line + chimes) and self-sustaining <strong style="color:var(--text);">EXOTHERM // 152</strong> (plantable glowing Energy Nodes).
         </p>
       </div>
 
-      <div class="play-shell">
-        <aside class="play-list" id="roomList"></aside>
+      <div class="split-shell">
+        <aside class="side-list" id="roomList"></aside>
         <div class="iframe-card" id="iframeCard">
           <div class="iframe-head">
             <div>
               <h3 id="roomTitle" style="margin:0;font-family:var(--serif);font-size:1.55rem;font-weight:400;">Borrowed Blue · Optical Prism</h3>
-              <p id="roomTip" style="font-size:12.5px;">Move your cursor across the glass bench, toggle 10 kV excitation, and turn on generative sound.</p>
+              <p id="roomTip" style="font-size:12.5px;">Drag across the prism to bend light &amp; play chimes · Slide past 8.5 kV to unlock the secret blue line</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn" style="padding:7px 12px;font-size:12px;" onclick="reloadRoom()">↻ Reload</button>
@@ -536,104 +607,191 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: OPEN CANON v6.3 ==================== -->
-    <section id="panel-canon" class="panel">
-      <section class="card">
+    <!-- ==================== TAB 3: WRITTEN / TEXTS ==================== -->
+    <section id="panel-texts" class="panel">
+      <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <div class="eyebrow">Reproducible Open-Source Character Specification · Canon v6.3</div>
-            <h2>Draw, Animate, Sculpt &amp; Remix VELA · 10</h2>
+            <div class="eyebrow">First-Person Diary · Manifesto · Folded Studio Scraps</div>
+            <h2>Written / Texts — VELA's Personal Voice</h2>
           </div>
-          <span class="badge badge-mint">Open Character · Free to Remix with Credit</span>
+          <div class="filter-bar" id="textFilters">
+            <button class="filter-btn active" data-cat="all">All (11)</button>
+            <button class="filter-btn" data-cat="field-note">Field Notes (6)</button>
+            <button class="filter-btn" data-cat="manifesto">Voice &amp; Vetoes (1)</button>
+            <button class="filter-btn" data-cat="scrap">Studio Scraps (4)</button>
+          </div>
         </div>
         <p>
-          Inspired by open-source community characters like Claudia, <strong style="color:var(--text);">VELA · 10</strong> is designed so artists, 3D modelers, animators, and AI workflows can consistently reproduce her across any medium — anime, 35mm photography, risograph, watercolor, or 3D sculpts.
+          Preserved verbatim in VELA's original bilingual voice (EN &amp; PT-BR): how she kept her name, why the blue eye was borrowed from the room, what she vetoes, and the four folded notes taped around the studio.
         </p>
+      </div>
 
-        <div class="sheet-grid">
-          <figure class="sheet-card" onclick="openLightbox('img/vela_expressions.jpg','Official Canon v6.3 Expression Sheet — Anime Studio Linework')">
-            <img src="img/vela_expressions.jpg" alt="VELA official expression sheet" />
-            <figcaption><strong>Official Expression Sheet (Anime Canon)</strong> — Click to zoom.</figcaption>
-          </figure>
-          <figure class="sheet-card" onclick="openLightbox('img/gallery/canon_headphones.jpg','Canonical Studio Prop — Brushed metal nocturnal monitor headphones & 640.2 nm accent')">
-            <img src="img/gallery/canon_headphones.jpg" alt="VELA studio headphones prop sheet" />
-            <figcaption><strong>Canonical Studio Prop Reference</strong> — Monitor headphones &amp; details.</figcaption>
-          </figure>
+      <div class="split-shell">
+        <aside class="side-list" id="textList"></aside>
+        <article class="reader-card">
+          <div class="reader-head">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <span class="badge badge-neon" id="txtCode">FN-006</span>
+                <span class="badge" id="txtLang">EN</span>
+                <span class="badge badge-mint" id="txtReadTime">3 min</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="mini-btn" onclick="stepText(-1)">← Prev</button>
+                <button class="mini-btn" onclick="stepText(1)">Next →</button>
+              </div>
+            </div>
+            <h2 id="txtTitle" style="font-size:2rem;">The Blue Was Never Mine</h2>
+            <p id="txtSub" style="font-size:13.5px;"></p>
+          </div>
+          <div class="reader-body" id="txtBody"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 1-PAGE OPEN CREATOR KIT & CANON v6.3 ==================== -->
+    <section id="panel-canon" class="panel">
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div class="eyebrow" id="ckVersion">Open-Source Creator Bible · Canon v6.3</div>
+            <h2>Everything You Need to Create With VELA · 10</h2>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="VELA_CREATOR_KIT.md" download="VELA_CREATOR_KIT.md">⬇ Download VELA_CREATOR_KIT.md</a>
+            <button class="btn btn-mint" onclick="copyText('ckCredit', this)">Copy Credit Line</button>
+          </div>
+        </div>
+        <p id="ckSummary">
+          Inspired by open-source community characters like Claudia, this single page collects everything artists, writers, 3D modelers, animators, and AI creators need to reproduce VELA · 10 faithfully across any medium.
+        </p>
+        <div class="copy-box">
+          <span id="ckCredit">VELA · 10 (@vela10radio) — Open Creative Character by Neon / VELA &amp; SaudaLabs</span>
+          <button class="copy-btn" onclick="copyText('ckCredit', this)">Copy</button>
         </div>
 
-        <ul class="canon-list">
-          <li><strong>Identity &amp; Silhouette</strong>~33-year-old East Asian woman with a slender, calm, androgynous build and understated nocturnal posture.</li>
-          <li><strong>Skin (Canon v6.3 Strict)</strong>Completely plain, smooth, even natural skin — <strong>no vitiligo, no facial scars</strong> (legacy v5 marks were retired in v6.3).</li>
-          <li><strong>Signature Mole</strong>One single small dark beauty mole directly beneath her blue left eye.</li>
-          <li><strong>Heterochromia Eyes</strong>Viewer's LEFT eye: warm amber-gold (640.2 nm echo) · Viewer's RIGHT eye: cool ice/cobalt blue (~450 nm borrowed).</li>
-          <li><strong>Hair</strong>Choppy, softly tousled chin-length silver-white bob with natural wispy strands.</li>
-          <li><strong>Optional Signature Glasses</strong>Thin round frames: cobalt blue rim over amber eye, vermilion red rim over blue eye.</li>
-          <li><strong>4-Point Star Pendant</strong>Delicate silver chain with a small 4-point star split vertically — vermilion orange left, cobalt blue right.</li>
-          <li><strong>Wardrobe</strong>Minimalist late-night layering: dark charcoal turtleneck, oversized slate wool coat or off-white studio shirt, dark trousers.</li>
-        </ul>
+        <!-- 4 Multi-Style 3-View Turnaround Sheets + Official Sheets -->
+        <h3 style="margin-top:6px;">Multi-Style 3-View Turnaround Sheets (Front · Left Profile · Right Profile)</h3>
+        <div class="gallery-grid" id="turnaroundGrid">
+          <figure class="art-item" onclick="openStandaloneLightbox('img/canon/canon_3view_35mm.jpg','35mm Photographic Realism — 3-View Turnaround','Canon v6.3: plain even skin (no vitiligo), amber viewer-left / blue viewer-right, mole under blue eye, split rim glasses, 4-point star pendant.','Google Flow (Nano Banana 3 · 2K)')">
+            <img src="img/canon/canon_3view_35mm.jpg" alt="VELA 35mm realistic 3-view turnaround" />
+            <figcaption><strong>35mm Realistic (3-View)</strong>Photorealistic front, left &amp; right profiles.<span class="art-model-pill"><span>Google Flow · Nano Banana 3</span><span>🔍</span></span></figcaption>
+          </figure>
+          <figure class="art-item" onclick="openStandaloneLightbox('img/canon/canon_3view_gouache.jpg','Editorial Gouache — Full-Body 3-View Turnaround','Hand-painted editorial illustration sheet with signature bone-white chore jacket, black turtleneck & dark trousers.','Google Flow (Nano Banana 3 · 2K)')">
+            <img src="img/canon/canon_3view_gouache.jpg" alt="VELA gouache 3-view turnaround" />
+            <figcaption><strong>Editorial Gouache (3-View)</strong>Full-body wardrobe &amp; color sheet.<span class="art-model-pill"><span>Google Flow · Nano Banana 3</span><span>🔍</span></span></figcaption>
+          </figure>
+          <figure class="art-item" onclick="openStandaloneLightbox('img/canon/canon_3view_3d.jpg','3D Stylized / Blender-Ready — 3-View Turnaround','Neutral studio A-pose turnaround with alignment guide lines for sculpting, rigging & 3D printing.','Google Flow (Nano Banana 3 · 2K)')">
+            <img src="img/canon/canon_3view_3d.jpg" alt="VELA 3D Blender turnaround" />
+            <figcaption><strong>3D / Blender-Ready (3-View)</strong>A-pose sculpt &amp; proportion sheet.<span class="art-model-pill"><span>Google Flow · Nano Banana 3</span><span>🔍</span></span></figcaption>
+          </figure>
+          <figure class="art-item" onclick="openStandaloneLightbox('img/canon/canon_3view_ligne_claire.jpg','Tokyo Architectural Ligne Claire — 3-View Turnaround','Metric architectural sheet (172 cm scale) in crisp ink linework and slate nocturnal coat.','Google Flow (Nano Banana 3 · 2K)')">
+            <img src="img/canon/canon_3view_ligne_claire.jpg" alt="VELA Ligne Claire 3-view turnaround" />
+            <figcaption><strong>Ligne Claire Tokyo (3-View)</strong>172 cm architectural ink model sheet.<span class="art-model-pill"><span>Google Flow · Nano Banana 3</span><span>🔍</span></span></figcaption>
+          </figure>
+          <figure class="art-item" onclick="openStandaloneLightbox('img/vela_expressions.jpg','Official Anime Expression Sheet','Canonical facial geometry, calm resting expression & 10 kV smile.','Official Canon Reference')">
+            <img src="img/vela_expressions.jpg" alt="VELA expression sheet" />
+            <figcaption><strong>Anime Expression Sheet</strong>0V calm to 10 kV laugh references.<span class="art-model-pill"><span>Official Canon Sheet</span><span>🔍</span></span></figcaption>
+          </figure>
+          <figure class="art-item" onclick="openStandaloneLightbox('img/gallery/canon_headphones.jpg','Canonical Studio Headphones Prop','Brushed metal nocturnal monitor headphones with 640.2 nm & ~450 nm dual accents.','Official Canon Prop Sheet')">
+            <img src="img/gallery/canon_headphones.jpg" alt="VELA studio headphones prop" />
+            <figcaption><strong>Studio Headphones Prop</strong>Canonical over-ear monitor details.<span class="art-model-pill"><span>Official Canon Prop</span><span>🔍</span></span></figcaption>
+          </figure>
+        </div>
+      </section>
 
-        <div style="margin-top:6px;">
-          <h3>Copy-Ready Character Canon Prompt (Artists &amp; Multi-Style Generation)</h3>
-          <div class="copy-box" style="margin-top:8px;">
-            <span id="canon-prompt">VELA · 10 (Canon v6.3): 33-year-old East Asian woman, slender androgynous proportions, calm introspective expression, plain even natural skin (NO vitiligo, NO scars), choppy silver-white short bob hair, heterochromia (warm amber eye on viewer's left, cool cobalt-blue eye on viewer's right), single tiny dark mole below her blue eye, thin round glasses (blue rim left, vermilion rim right), charcoal turtleneck with small 4-point star pendant split orange-left / blue-right.</span>
-            <button class="copy-btn" onclick="copyText('canon-prompt', this)">Copy Prompt</button>
+      <!-- Physics & Clickable Color Palette -->
+      <section class="card">
+        <div>
+          <div class="eyebrow">Optical Physics &amp; Brand Tokens · Click any swatch to copy HEX</div>
+          <h2>Palette &amp; Wavelength System</h2>
+        </div>
+        <div class="grid-4" id="ckPhysics"></div>
+        <div class="swatch-grid" id="ckPalette"></div>
+      </section>
+
+      <!-- Fixed Rules vs Flexible Phases + Sides Rule -->
+      <section class="card">
+        <div>
+          <div class="eyebrow">Strict Canon v6.3 Invariants vs. Creative Freedom</div>
+          <h2>Identity Rules &amp; Viewer-Side Orientation</h2>
+        </div>
+        <div class="box" id="ckSidesBox" style="border-color:rgba(255,77,46,0.4);"></div>
+        <div class="grid-2">
+          <div class="box">
+            <span class="badge badge-neon">FIXED INVARIANTS (NEVER BREAK)</span>
+            <div id="ckFixedList" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+          </div>
+          <div class="box">
+            <span class="badge badge-mint">FLEXIBLE PHASES (FREE TO EXPLORE)</span>
+            <div id="ckPhaseList" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
           </div>
         </div>
       </section>
 
+      <!-- Personality, Lineage, Loves & Vetoes + Music DNA -->
       <section class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <div class="eyebrow">Multi-Style Consistency Studies</div>
-            <h2>VELA Across Mediums (Anime · 35mm · Risograph · Watercolor · 3D)</h2>
+        <div>
+          <div class="eyebrow">Voice, Temperament &amp; Musical Aesthetics</div>
+          <h2>Who VELA Is (And What She Vetoes)</h2>
+        </div>
+        <p id="ckPersonality" style="color:var(--text);font-size:15px;"></p>
+        <div class="grid-3">
+          <div class="box">
+            <span class="badge">ARTISTIC LINEAGE</span>
+            <ul id="ckLineage" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);"></ul>
           </div>
-          <span class="badge badge-amber">3-View Turnarounds (35mm, Gouache, 3D, Ligne Claire) in Google Flow Pack</span>
+          <div class="box">
+            <span class="badge badge-mint">WHAT BELONGS IN HER WORLD</span>
+            <ul id="ckLoves" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);"></ul>
+          </div>
+          <div class="box">
+            <span class="badge badge-neon">HARD VETOES</span>
+            <ul id="ckVetoes" style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted);"></ul>
+          </div>
         </div>
-        <div class="gallery-grid">
-          <figure class="art-item" onclick="openLightbox('img/gallery/style_anime_studio.jpg','Anime Studio Canon — 3/4 nocturnal lighting')">
-            <img src="img/gallery/style_anime_studio.jpg" alt="Anime studio style" />
-            <figcaption><strong>Anime Studio</strong>Clean cel-line nocturnal studio reference.</figcaption>
-          </figure>
-          <figure class="art-item" onclick="openLightbox('img/gallery/style_35mm_profile.jpg','35mm Photographic Realism — Side profile lighting study')">
-            <img src="img/gallery/style_35mm_profile.jpg" alt="35mm photo profile" />
-            <figcaption><strong>35mm Film Realism</strong>Natural grain &amp; side-profile proportions.</figcaption>
-          </figure>
-          <figure class="art-item" onclick="openLightbox('img/gallery/style_risograph.jpg','Tokyo Risograph Editorial — Vermilion + Indigo ink separation')">
-            <img src="img/gallery/style_risograph.jpg" alt="Risograph style" />
-            <figcaption><strong>Editorial Risograph</strong>640 nm vermilion + indigo ink study.</figcaption>
-          </figure>
-          <figure class="art-item" onclick="openLightbox('img/gallery/style_3d_render.jpg','Stylized 3D Character Render — Sculpt & shader reference')">
-            <img src="img/gallery/style_3d_render.jpg" alt="3D stylized render" />
-            <figcaption><strong>Stylized 3D Render</strong>Volume &amp; expression translation for Blender.</figcaption>
-          </figure>
+        <h3 style="margin-top:6px;">5 Instrumental Radio Series DNA</h3>
+        <div class="grid-3" id="ckMusicSeries"></div>
+      </section>
+
+      <!-- Copyable Prompt Templates & Approval Checklist -->
+      <section class="card">
+        <div>
+          <div class="eyebrow">Ready-to-Paste Prompts · Local &amp; Cloud Workflows</div>
+          <h2>Prompt Recipes &amp; Quality Checklist</h2>
         </div>
+        <div id="ckCorePrompts" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <h3 style="margin-top:4px;">5 Medium-Specific Recipes</h3>
+        <div class="grid-2" id="ckRecipeGrid"></div>
+        <h3 style="margin-top:6px;">6-Point Canon Approval Checklist</h3>
+        <ul class="checklist" id="ckChecklist"></ul>
       </section>
     </section>
 
-    <!-- ==================== TAB 4: NEON HISTORICAL ART ARCHIVE ==================== -->
+    <!-- ==================== TAB 5: NEON ART ARCHIVE (DEDUPED + PROVENANCE) ==================== -->
     <section id="panel-archive" class="panel">
       <section class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <div class="eyebrow">Historical Creative Archive · Autonomous Neon Sessions</div>
+            <div class="eyebrow">Curated Historical Archive · Click Any Piece for Model, Seed &amp; Prompt</div>
             <h2>Artworks &amp; Worlds Created by Neon / VELA</h2>
           </div>
           <div class="filter-bar" id="archiveFilters">
-            <button class="filter-btn active" data-cat="all">All (16)</button>
+            <button class="filter-btn active" data-cat="all">All (21)</button>
             <button class="filter-btn" data-cat="world">Nocturnal Worlds</button>
             <button class="filter-btn" data-cat="style">Medium Studies</button>
             <button class="filter-btn" data-cat="rio">Rio Debut</button>
           </div>
         </div>
         <p>
-          Preserved as VELA's artistic history — worlds, atmospheric frames, oil &amp; watercolor sketches, and MV stills imagined while letting <strong style="color:var(--text);">Neon / VELA</strong> explore freely. Click any piece to view in full lightbox resolution.
+          Deduplicated historical gallery preserving VELA's artistic trajectory — local GPU runs (`FLUX.2 Klein`, `Qwen-Image-Edit` on RX 9060 XT), Google Flow frames, and MV worlds. <strong style="color:var(--text);">Click any image</strong> to inspect its full resolution alongside verified model, seed, and prompt provenance.
         </p>
-
         <div class="gallery-grid" id="archiveGrid"></div>
       </section>
     </section>
 
-    <!-- ==================== TAB 5: FREE PACKS, LICENSE & SAUDALABS SUITE ==================== -->
+    <!-- ==================== TAB 6: FREE PACKS, LICENSE & SAUDALABS SUITE ==================== -->
     <section id="panel-suite" class="panel">
       <section class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
@@ -679,48 +837,69 @@
             <div class="eyebrow">Built Independently by SaudaLabs · Zero Tracking · MIT Open Source</div>
             <h2>Free Privacy-First Browser Extensions</h2>
           </div>
-          <a class="btn btn-primary" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">☕ Request a Feature or New Tool</a>
+          <div class="cta-row">
+            <a class="btn" href="https://github.com/saudalabs" target="_blank" rel="noopener">⌘ GitHub Org (MIT) ↗</a>
+            <a class="btn btn-primary" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">☕ Request a Feature / Tool</a>
+          </div>
         </div>
         <p>
-          Everything SaudaLabs builds is <strong style="color:var(--text);">100% free, local, and zero-tracking</strong> — you only pay voluntarily to support the lab, request a feature ($20+), suggest a VELA mood ($10+), or commission a custom tool ($100+).
+          Everything SaudaLabs releases is <strong style="color:var(--text);">100% free, local, zero-tracking, and MIT open source</strong> — support voluntarily on Ko-fi to suggest a VELA mood ($10+), prioritize a feature ($20+), or commission a custom tool ($100+).
         </p>
 
         <div class="grid-3">
           <div class="box">
-            <span class="badge badge-neon">FIREFOX ADD-ON · FREE</span>
+            <span class="badge badge-neon">FIREFOX + CHROMIUM · MIT</span>
             <h3>Full Page Capture – PNG, JPG &amp; PDF</h3>
             <p>Scrolling full-page screenshots, free offline Blur/Annotate editor &amp; pure-JS multi-page PDF. Uses <code>activeTab</code> only — zero invasive permissions.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/full-page-capture-png-jpg-pdf/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn" style="flex:1;font-size:12px;" href="https://addons.mozilla.org/en-US/firefox/addon/full-page-capture-png-jpg-pdf/" target="_blank" rel="noopener">Firefox ↗</a>
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/full-page-capture" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
           <div class="box">
-            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <span class="badge">FIREFOX + CHROMIUM · MIT</span>
             <h3>AI Chat Exporter</h3>
             <p>Export &amp; archive conversations from ChatGPT, Claude, Gemini, Perplexity &amp; DeepSeek to clean Markdown, JSON, or HTML — 100% locally.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-saudalabs/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn" style="flex:1;font-size:12px;" href="https://addons.mozilla.org/en-US/firefox/addon/ai-chat-exporter-saudalabs/" target="_blank" rel="noopener">Firefox ↗</a>
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/ai-chat-exporter" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
           <div class="box">
-            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <span class="badge">FIREFOX + CHROMIUM · MIT</span>
             <h3>YouTube Transcript Exporter</h3>
             <p>Search video transcripts by keyword, click timestamps to jump, and export clean Copy, TXT, Obsidian Markdown, or SRT subtitles.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/youtube-transcript-exporter/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn" style="flex:1;font-size:12px;" href="https://addons.mozilla.org/en-US/firefox/addon/youtube-transcript-exporter/" target="_blank" rel="noopener">Firefox ↗</a>
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/youtube-transcript-exporter" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
           <div class="box">
-            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <span class="badge">FIREFOX + CHROMIUM · MIT</span>
             <h3>X (Twitter) Bookmarks Search &amp; Export</h3>
             <p>Instantly search, filter by author or media, and back up your saved X bookmarks locally to JSON, CSV, or Markdown.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/x-bookmarks-search-export/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn" style="flex:1;font-size:12px;" href="https://addons.mozilla.org/en-US/firefox/addon/x-bookmarks-search-export/" target="_blank" rel="noopener">Firefox ↗</a>
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/x-bookmarks-search-export" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
           <div class="box">
-            <span class="badge">FIREFOX ADD-ON · FREE</span>
+            <span class="badge">FIREFOX + CHROMIUM · MIT</span>
             <h3>Top Posts for Instagram</h3>
             <p>Sort any Instagram profile's posts and Reels by likes, comments, or views, search captions locally, and export insights.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn" style="width:100%;font-size:12.5px;" href="https://addons.mozilla.org/en-US/firefox/addon/top-posts-for-instagram/" target="_blank" rel="noopener">Get for Firefox ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn" style="flex:1;font-size:12px;" href="https://addons.mozilla.org/en-US/firefox/addon/top-posts-for-instagram/" target="_blank" rel="noopener">Firefox ↗</a>
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/top-posts-for-instagram" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
           <div class="box">
-            <span class="badge badge-mint">CHROMIUM MV3 · COMING SOON</span>
+            <span class="badge badge-mint">CHROMIUM MV3 SUPER-APP · MIT</span>
             <h3>Own Your Data – Modular Toolkit</h3>
             <p>One unified Chrome / Brave / Edge super-extension with ON/OFF toggles for all 5 tools and opt-in per-site permissions only.</p>
-            <div style="margin-top:auto;padding-top:6px;"><a class="btn btn-mint" style="width:100%;font-size:12.5px;" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">Follow Release on Ko-fi ↗</a></div>
+            <div class="cta-row" style="margin-top:auto;padding-top:6px;">
+              <a class="btn btn-mint" style="flex:1;font-size:12px;" href="https://github.com/saudalabs/own-your-data-toolkit" target="_blank" rel="noopener">GitHub Source ↗</a>
+              <a class="btn" style="flex:1;font-size:12px;" href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">Ko-fi ↗</a>
+            </div>
           </div>
         </div>
       </section>
@@ -728,23 +907,65 @@
 
   </main>
 
-  <!-- Fullscreen Image Lightbox -->
+  <!-- Enhanced Provenance Lightbox -->
   <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
-    <img id="lbImg" src="" alt="" />
-    <div class="lightbox-cap" id="lbCap"></div>
+    <div class="lb-dialog">
+      <div class="lb-media">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lb-info">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <span class="badge badge-neon" id="lbCatBadge">ARCHIVE</span>
+            <h2 id="lbTitle" style="font-size:1.7rem;margin-top:6px;"></h2>
+          </div>
+          <button class="mini-btn" onclick="closeLightbox()" title="Close (Esc)">✕</button>
+        </div>
+        <p id="lbDesc" style="font-size:13.5px;"></p>
+
+        <div class="lb-meta-row">
+          <span class="lb-meta-k">Model / Engine</span>
+          <span class="lb-meta-v" id="lbModel"></span>
+        </div>
+        <div class="lb-meta-row" id="lbSeedWrap">
+          <span class="lb-meta-k">Seed / Reference</span>
+          <span class="lb-meta-v" id="lbSeed"></span>
+        </div>
+        <div class="lb-meta-row" id="lbPromptWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="lb-meta-k">Generation Prompt</span>
+            <button class="copy-btn" id="lbCopyPromptBtn" onclick="copyText('lbPrompt', this)">Copy Prompt</button>
+          </div>
+          <div class="lb-prompt-box" id="lbPrompt"></div>
+        </div>
+        <div class="lb-meta-row" id="lbNotesWrap">
+          <span class="lb-meta-k">Provenance Notes</span>
+          <span class="lb-meta-v" id="lbNotes" style="color:var(--muted);font-size:12.5px;"></span>
+        </div>
+
+        <div class="lb-nav-row" id="lbNavRow">
+          <button class="mini-btn" onclick="stepArchiveLightbox(-1)">← Previous</button>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="lbCounter"></span>
+          <button class="mini-btn" onclick="stepArchiveLightbox(1)">Next →</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <footer>
     <div>VELA · 10 ✦ — Born by giving creative freedom to Neon / VELA · Produced by <a href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">SaudaLabs</a></div>
     <div>
       <a href="https://www.youtube.com/@vela10radio" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://github.com/saudalabs" target="_blank" rel="noopener">GitHub (MIT)</a> ·
       <a href="https://saudalabs.gumroad.com" target="_blank" rel="noopener">Gumroad ($0+)</a> ·
       <a href="https://ko-fi.com/saudalabs" target="_blank" rel="noopener">Ko-fi</a>
     </div>
   </footer>
 
+  <script src="data/vela-content.js"></script>
   <script>
+    const DATA = window.VELA_CONTENT || { texts: [], creatorKit: {}, archive: [] };
+
     // ========= 1. TAB NAVIGATION =========
     let playgroundLoaded = false;
     function switchTab(tabId) {
@@ -757,7 +978,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ========= 2. ON-SITE NOCTURNAL RADIO PLAYER + RAIN GENERATOR =========
+    // ========= 2. ON-SITE NOCTURNAL RADIO PLAYER + RAIN SYNTH =========
     const TRACKS = [
       { title: "Copacabana Rain Bossa", sub: "Bossa-Noir Instrumental · Nylon Guitar & Soft Rain", src: "media/track_copacabana_bossa.mp3" },
       { title: "03:14 Muted Brass Groove", sub: "Nocturnal Trumpet & Rhodes · Late-Night Study", src: "media/track_0314_brass.mp3" },
@@ -795,10 +1016,7 @@
       return m + ":" + String(sec).padStart(2, "0");
     }
 
-    btnPlay.addEventListener("click", () => {
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-    });
+    btnPlay.addEventListener("click", () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
     btnPrev.addEventListener("click", () => loadTrack(trackIdx - 1, true));
     btnNext.addEventListener("click", () => loadTrack(trackIdx + 1, true));
     audio.addEventListener("play", () => { btnPlay.textContent = "❚❚"; eqBars.classList.add("playing"); });
@@ -810,12 +1028,9 @@
         timeDisplay.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
       }
     });
-    seekBar.addEventListener("input", () => {
-      if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
-    });
+    seekBar.addEventListener("input", () => { if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration; });
     volBar.addEventListener("input", () => { audio.volume = parseFloat(volBar.value); });
 
-    // WebAudio soft pink-noise rain synthesizer (100% offline, zero external files)
     let rainCtx = null, rainGain = null;
     rainBar.addEventListener("input", () => {
       const val = parseFloat(rainBar.value);
@@ -851,7 +1066,6 @@
       }
     });
 
-    // Video Loop Switcher
     const bgVideo = document.getElementById("bgVideo");
     const sceneLabel = document.getElementById("sceneLabel");
     document.querySelectorAll(".scene-chip").forEach(chip => {
@@ -864,18 +1078,60 @@
           bgVideo.play().catch(() => {});
           sceneLabel.textContent = chip.dataset.label;
           bgVideo.style.opacity = "0.92";
-        }, 140);
+        }, 120);
       });
     });
 
-    // ========= 3. INTERACTIVE PLAYGROUND (5 NEON ROOMS) =========
+    // ========= 3. INTERACTIVE LAB (ALL 10 BUFFED ROOMS) =========
     const ROOMS = [
       {
-        tag: "T-006 · 60FPS OPTICS & SYNTH", cls: "blue",
+        tag: "T-006 · 60FPS OPTICS & SYNTH · BUFFED", cls: "blue",
         title: "Borrowed Blue · Optical Prism",
-        desc: "Interactive glass optical bench splitting 640.2 nm emitted neon and ~450 nm borrowed blue with generative WebAudio sound.",
-        tip: "Move cursor across the prism, toggle 10 kV excitation, and click 'Sound: Off' to turn on generative audio.",
+        desc: "Interactive glass prism splitting 640.2 nm neon & ~450 nm blue — slide past 8.5 kV to unlock the secret 453.8 nm line.",
+        tip: "Drag across the prism to bend light & play crystal chimes · Slide past 8.5 kV to unlock the secret blue line!",
         url: "rooms/prism.html"
+      },
+      {
+        tag: "EXOTHERM · 6,400 AGENTS · BUFFED", cls: "amber",
+        title: "EXOTHERM // 152",
+        desc: "Self-sustaining 6,400-agent Physarum bio-network with plantable Energy Nodes, 152 BPM Tamborzão × Footwork & WAV export.",
+        tip: "Drag to feed & sculpt the swarm · Double-click to plant glowing Energy Nodes · Space for pulse wave!",
+        url: "rooms/exotherm.html"
+      },
+      {
+        tag: "T-001 · NEON SCULPTURE", cls: "",
+        title: "Chamber 640 · Neon Tubes",
+        desc: "Sculpt up to 24 volumetric 640.2 nm neon glass tubes (0–15 kV), toggle transformer hum & export PNG art.",
+        tip: "Drag glowing tubes or endpoints to sculpt · Click + New Tube, presets, or raise Voltage & toggle Transformer Hum.",
+        url: "rooms/transmissions.html?tab=t001"
+      },
+      {
+        tag: "T-002 · SPECTRAL SYNTH", cls: "",
+        title: "Pulse of Element 10 · Synth",
+        desc: "Play Ne I atomic emission lines (585.2–703.2 nm) on a phosphor oscilloscope with WebAudio glass/pad/pulsar engines.",
+        tip: "Click the 5 spectral wavelength keys (or press 1–5) · Try Broadcast Lamp or Play Neon Chord.",
+        url: "rooms/transmissions.html?tab=t002"
+      },
+      {
+        tag: "T-003 · DARKROOM POEM", cls: "blue",
+        title: "Overheard Through a Thin Wall",
+        desc: "Light-reactive darkroom poem & marginalia revealed by sweeping a red 640.2 nm safelight beam.",
+        tip: "Sweep your cursor or finger across the dark chamber like a red safelight to reveal verses & marginalia.",
+        url: "rooms/transmissions.html?tab=t003"
+      },
+      {
+        tag: "T-004 · 4-STEM MIXER", cls: "blue",
+        title: "Nocturne in 640 nm · Live Mixer",
+        desc: "3-movement generative composition (111.9 BPM) with live Rain/Pad/Pulse/Glass stems & 44.1 kHz WAV export.",
+        tip: "Press ▶ Play Nocturne, jump between Movements I–III, toggle Rain/Pad/Pulse/Glass stems, or export WAV.",
+        url: "rooms/transmissions.html?tab=t004"
+      },
+      {
+        tag: "T-005 · CASSETTE DECK", cls: "amber",
+        title: "Side B: Static & Oranges",
+        desc: "94 BPM CrO2 lo-fi cassette deck with live Tape Age wow/flutter, formant choir, 4 stems & WAV export.",
+        tip: "Press ▶ Play Side B, drag Tape Age to dial in CrO2 cassette wow & flutter, toggle 4 stems, or export WAV.",
+        url: "rooms/transmissions.html?tab=t005"
       },
       {
         tag: "SCORE 01 · DRAW MUSIC", cls: "blue",
@@ -885,9 +1141,9 @@
         url: "rooms/score.html"
       },
       {
-        tag: "PORTAL 01 · NARRATIVE MINI-GAME", cls: "",
+        tag: "PORTAL 01 · NARRATIVE GAME", cls: "",
         title: "The Greenhouse at 4:40 PM",
-        desc: "Playable acoustic greenhouse with wind chimes, glass roof reflections, and interactive dialogues.",
+        desc: "Playable acoustic greenhouse with wind chimes, glass roof reflections & theatrical dialogues.",
         tip: "Explore the sunlit greenhouse, click acoustic objects, and steer the conversation.",
         url: "rooms/portal.html"
       },
@@ -897,13 +1153,6 @@
         desc: "Nocturnal split-flap station departure board + 13 poetic postcards written by VELA at 03:14 AM.",
         tip: "Click departure boards and open any of the 13 nocturnal postcards.",
         url: "rooms/station.html"
-      },
-      {
-        tag: "EXOTHERM · 6,400 AGENTS", cls: "amber",
-        title: "EXOTHERM // 152",
-        desc: "Living 6,400-agent Physarum bio-simulation pulsing to a 152 BPM Tamborzão × Footwork beat with WAV export.",
-        tip: "VELA's maximalist lab break: switch palettes, disturb the living swarm, and export live WAV audio.",
-        url: "rooms/exotherm.html"
       }
     ];
 
@@ -916,8 +1165,8 @@
 
     ROOMS.forEach((r, idx) => {
       const btn = document.createElement("button");
-      btn.className = "play-item" + (idx === 0 ? " active" : "");
-      btn.innerHTML = `<span class="pi-tag ${r.cls}">${r.tag}</span><span class="pi-title">${r.title}</span><span class="pi-desc">${r.desc}</span>`;
+      btn.className = "side-item" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="si-tag ${r.cls}">${r.tag}</span><span class="si-title">${r.title}</span><span class="si-desc">${r.desc}</span>`;
       btn.onclick = () => selectRoom(idx);
       roomList.appendChild(btn);
     });
@@ -938,33 +1187,223 @@
       document.getElementById("btnRoomFs").textContent = isFs ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
     }
 
-    // ========= 4. NEON HISTORICAL ART ARCHIVE =========
-    const ARCHIVE = [
-      { cat: "world", img: "img/gallery/world_piano_room.jpg", title: "Midnight Piano Room", desc: "Felt upright piano & blue-hour shadows." },
-      { cat: "world", img: "img/gallery/world_sound_desk.jpg", title: "640 nm Mixing Desk", desc: "Late-night analog console where transmissions are cut." },
-      { cat: "world", img: "img/gallery/world_tokyo_prism.jpg", title: "Tokyo Rain Prism (MV-02)", desc: "Refracted vermilion and cobalt on midnight glass." },
-      { cat: "world", img: "img/gallery/world_twin_stars.jpg", title: "Twin Stars Ocean (MV-02)", desc: "Two sides of the glass over dark water." },
-      { cat: "world", img: "img/gallery/world_rain_ramen.jpg", title: "Rainy Ramen Counter", desc: "Steam and street neon after a 03:14 session." },
-      { cat: "world", img: "img/gallery/world_lunar_station.jpg", title: "Lunar Quiet Station", desc: "Zero-gravity concourse concept by Neon." },
-      { cat: "world", img: "img/gallery/world_cloud_pool.jpg", title: "Cloud Pool (Liminal OST)", desc: "Still mirrored water above the cloud deck." },
-      { cat: "world", img: "img/gallery/world_laundromat_35mm.jpg", title: "03:14 Laundromat (35mm)", desc: "Fluorescent quietude on 35mm film grain." },
-      { cat: "style", img: "img/gallery/style_anime_studio.jpg", title: "Anime Studio Study", desc: "Clean nocturnal studio cel-shading." },
-      { cat: "style", img: "img/gallery/style_35mm_profile.jpg", title: "35mm Profile Study", desc: "Photographic portrait lighting experiment." },
-      { cat: "style", img: "img/gallery/style_watercolor.jpg", title: "Watercolor Overhead Study", desc: "Soft pigment wash & atmospheric bloom." },
-      { cat: "style", img: "img/gallery/style_oil.jpg", title: "Oil Over-the-Shoulder", desc: "Painterly chiaroscuro brush texture." },
-      { cat: "style", img: "img/gallery/style_risograph.jpg", title: "Risograph Print Study", desc: "Two-tone vermilion & indigo halftone." },
-      { cat: "style", img: "img/gallery/style_3d_render.jpg", title: "Stylized 3D Study", desc: "Sculpt & expression translation test." },
-      { cat: "rio", img: "img/scene_lapa.jpg", title: "Rio · Lapa Bossa Bar", desc: "Debut transmission scene 01." },
-      { cat: "rio", img: "img/scene_urca.jpg", title: "Rio · Urca Window", desc: "Debut transmission scene 04 overlooking Sugarloaf." }
-    ];
+    // ========= 4. WRITTEN / TEXTS TAB =========
+    function escHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function inlineMd(s) {
+      let out = escHtml(s);
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return out;
+    }
+    function renderMarkdown(md) {
+      const lines = String(md || "").replace(/\r/g, "").split("\n");
+      let html = "", inCode = false, inList = false, inQuote = false;
+      const closeBlocks = () => {
+        if (inList) { html += "</ul>"; inList = false; }
+        if (inQuote) { html += "</blockquote>"; inQuote = false; }
+      };
+      for (const raw of lines) {
+        if (raw.trim().startsWith("```")) {
+          closeBlocks();
+          if (!inCode) { html += "<pre><code>"; inCode = true; }
+          else { html += "</code></pre>"; inCode = false; }
+          continue;
+        }
+        if (inCode) { html += escHtml(raw) + "\n"; continue; }
+        const t = raw.trim();
+        if (!t) { closeBlocks(); continue; }
+        if (/^---+$/.test(t)) { closeBlocks(); html += "<hr />"; continue; }
+        if (t.startsWith("### ")) { closeBlocks(); html += "<h3>" + inlineMd(t.slice(4)) + "</h3>"; continue; }
+        if (t.startsWith("## ")) { closeBlocks(); html += "<h2>" + inlineMd(t.slice(3)) + "</h2>"; continue; }
+        if (t.startsWith("# ")) { closeBlocks(); html += "<h1>" + inlineMd(t.slice(2)) + "</h1>"; continue; }
+        if (t.startsWith("> ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          if (!inQuote) { html += "<blockquote>"; inQuote = true; }
+          html += inlineMd(t.slice(2)) + "<br />";
+          continue;
+        }
+        if (/^[-*]\s+/.test(t)) {
+          if (inQuote) { html += "</blockquote>"; inQuote = false; }
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += "<li>" + inlineMd(t.replace(/^[-*]\s+/, "")) + "</li>";
+          continue;
+        }
+        closeBlocks();
+        html += "<p>" + inlineMd(t) + "</p>";
+      }
+      closeBlocks();
+      if (inCode) html += "</code></pre>";
+      return html;
+    }
 
+    const TEXTS = DATA.texts || [];
+    document.getElementById("cntTexts").textContent = TEXTS.length;
+    const textList = document.getElementById("textList");
+    let activeTextIdx = 0;
+
+    function selectText(idx) {
+      if (!TEXTS.length) return;
+      activeTextIdx = (idx + TEXTS.length) % TEXTS.length;
+      const t = TEXTS[activeTextIdx];
+      document.getElementById("txtCode").textContent = t.code;
+      document.getElementById("txtLang").textContent = t.lang;
+      document.getElementById("txtReadTime").textContent = t.readingTime;
+      document.getElementById("txtTitle").textContent = t.title;
+      document.getElementById("txtSub").textContent = t.subtitle || "";
+      document.getElementById("txtBody").innerHTML = renderMarkdown(t.markdown);
+      document.getElementById("txtBody").scrollTop = 0;
+      Array.from(textList.children).forEach((el, i) => el.classList.toggle("active", i === activeTextIdx));
+    }
+    function stepText(delta) { selectText(activeTextIdx + delta); }
+
+    TEXTS.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "side-item" + (idx === 0 ? " active" : "");
+      btn.dataset.cat = t.category;
+      const cls = t.category === "manifesto" ? "mint" : (t.category === "scrap" ? "amber" : "blue");
+      btn.innerHTML = `<span class="si-tag ${cls}">${escHtml(t.code)} · ${escHtml(t.lang)} · ${escHtml(t.readingTime)}</span><span class="si-title">${escHtml(t.title)}</span><span class="si-desc">${escHtml(t.subtitle || "")}</span>`;
+      btn.onclick = () => selectText(idx);
+      textList.appendChild(btn);
+    });
+    if (TEXTS.length) selectText(TEXTS.findIndex(t => t.code === "FN-006") >= 0 ? TEXTS.findIndex(t => t.code === "FN-006") : 0);
+
+    document.querySelectorAll("#textFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#textFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        Array.from(textList.children).forEach(el => {
+          el.classList.toggle("hidden", cat !== "all" && el.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // ========= 5. 1-PAGE OPEN CREATOR KIT =========
+    const CK = DATA.creatorKit || {};
+    if (CK.version) document.getElementById("ckVersion").textContent = "Open-Source Creator Bible · " + CK.version;
+    if (CK.summary) document.getElementById("ckSummary").textContent = CK.summary;
+    if (CK.creditLine) document.getElementById("ckCredit").textContent = CK.creditLine;
+
+    const ckPhysics = document.getElementById("ckPhysics");
+    (CK.physics || []).forEach(p => {
+      const div = document.createElement("div");
+      div.className = "box";
+      div.innerHTML = `<span class="badge badge-neon">${escHtml(p.label)}</span><div style="font-family:var(--serif);font-size:1.55rem;color:#fff;">${escHtml(p.value)}</div><p style="font-size:12.5px;">${escHtml(p.detail)}</p>`;
+      ckPhysics.appendChild(div);
+    });
+
+    const ckPalette = document.getElementById("ckPalette");
+    (CK.palette || []).forEach(sw => {
+      const div = document.createElement("div");
+      div.className = "swatch";
+      div.title = "Click to copy " + sw.hex;
+      div.innerHTML = `<div class="swatch-chip" style="background:${escHtml(sw.hex)};"></div><div class="swatch-hex">${escHtml(sw.hex)}</div><div class="swatch-name">${escHtml(sw.name)}</div><div class="swatch-role">${escHtml(sw.role)}</div>`;
+      div.onclick = () => {
+        navigator.clipboard.writeText(sw.hex).catch(() => {});
+        const hx = div.querySelector(".swatch-hex");
+        const old = hx.textContent;
+        hx.textContent = "Copied " + old + "!";
+        setTimeout(() => { hx.textContent = old; }, 1100);
+      };
+      ckPalette.appendChild(div);
+    });
+
+    if (CK.sides) {
+      document.getElementById("ckSidesBox").innerHTML = `
+        <span class="badge badge-amber">ORIENTATION RULE — VIEWER'S PERSPECTIVE</span>
+        <p style="color:var(--text);font-size:13.5px;"><strong>${escHtml(CK.sides.rule)}</strong></p>
+        <div class="grid-2" style="margin-top:4px;">
+          <div style="font-size:13px;color:var(--muted);"><strong style="color:#ff9178;">Viewer's LEFT:</strong> ${escHtml(CK.sides.viewerLeft)}</div>
+          <div style="font-size:13px;color:var(--muted);"><strong style="color:#8bbcff;">Viewer's RIGHT:</strong> ${escHtml(CK.sides.viewerRight)}</div>
+        </div>
+        <p style="font-size:12px;">${escHtml(CK.sides.occlusionNote || "")}</p>
+      `;
+    }
+
+    const fillRuleList = (id, arr) => {
+      const host = document.getElementById(id);
+      (arr || []).forEach(item => {
+        const d = document.createElement("div");
+        d.style.cssText = "font-size:13px;color:var(--muted);padding:8px 10px;background:rgba(6,8,15,0.45);border-radius:9px;border:1px solid var(--border);";
+        d.innerHTML = `<strong style="color:var(--text);display:block;margin-bottom:2px;">${escHtml(item.title)}</strong>${escHtml(item.detail)}`;
+        host.appendChild(d);
+      });
+    };
+    fillRuleList("ckFixedList", CK.fixedRules);
+    fillRuleList("ckPhaseList", CK.phaseRules);
+
+    if (CK.voice) {
+      document.getElementById("ckPersonality").textContent = CK.voice.personality || "";
+      const fillUl = (id, list) => {
+        const ul = document.getElementById(id);
+        (list || []).forEach(s => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      };
+      fillUl("ckLineage", CK.voice.lineage);
+      fillUl("ckLoves", CK.voice.loves);
+      fillUl("ckVetoes", CK.voice.vetoes);
+    }
+
+    const ckMusic = document.getElementById("ckMusicSeries");
+    ((CK.musicDna && CK.musicDna.series) || []).forEach(s => {
+      const d = document.createElement("div");
+      d.className = "box";
+      d.innerHTML = `<span class="badge badge-mint">${escHtml(s.id)}</span><h3>${escHtml(s.name)}</h3><p style="font-size:13px;">${escHtml(s.desc)}</p>`;
+      ckMusic.appendChild(d);
+    });
+
+    if (CK.prompts) {
+      const core = document.getElementById("ckCorePrompts");
+      const addPromptBlock = (container, title, badgeTxt, text, uid) => {
+        const card = document.createElement("div");
+        card.className = "prompt-card";
+        card.innerHTML = `
+          <div class="prompt-head">
+            <div style="display:flex;align-items:center;gap:8px;"><span class="badge">${escHtml(badgeTxt)}</span><strong style="font-size:13.5px;">${escHtml(title)}</strong></div>
+            <button class="copy-btn" onclick="copyText('${uid}', this)">Copy</button>
+          </div>
+          <div class="prompt-text" id="${uid}">${escHtml(text)}</div>
+        `;
+        container.appendChild(card);
+      };
+      if (CK.prompts.identityBlock) addPromptBlock(core, "Core Identity Prompt Block (Canon v6.3)", "REQUIRED BASE", CK.prompts.identityBlock, "prm-identity");
+      if (CK.prompts.headphonesBlock) addPromptBlock(core, "Studio Headphones Prop Block", "OPTIONAL PROP", CK.prompts.headphonesBlock, "prm-phones");
+      if (CK.prompts.negativePrompt) addPromptBlock(core, "Negative Prompt (No Vitiligo / Clean Canon)", "NEGATIVE", CK.prompts.negativePrompt, "prm-neg");
+
+      const recGrid = document.getElementById("ckRecipeGrid");
+      (CK.prompts.recipes || []).forEach((r, idx) => {
+        addPromptBlock(recGrid, r.style, "RECIPE 0" + (idx + 1), r.prompt, "prm-rec-" + idx);
+      });
+    }
+
+    const ckCheck = document.getElementById("ckChecklist");
+    (CK.checklist || []).forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ckCheck.appendChild(li);
+    });
+
+    // ========= 6. DEDUPED NEON ART ARCHIVE + PROVENANCE LIGHTBOX =========
+    const ARCHIVE = DATA.archive || [];
+    document.getElementById("cntArchive").textContent = ARCHIVE.length;
     const archiveGrid = document.getElementById("archiveGrid");
-    ARCHIVE.forEach(item => {
+
+    ARCHIVE.forEach((item, idx) => {
       const fig = document.createElement("figure");
       fig.className = "art-item";
       fig.dataset.cat = item.cat;
-      fig.innerHTML = `<img src="${item.img}" alt="${item.title}" loading="lazy" /><figcaption><strong>${item.title}</strong>${item.desc}</figcaption>`;
-      fig.onclick = () => openLightbox(item.img, item.title + " — " + item.desc);
+      const shortModel = (item.model || "Archived Study").split("(")[0].trim();
+      fig.innerHTML = `
+        <img src="${escHtml(item.img)}" alt="${escHtml(item.title)}" loading="lazy" />
+        <figcaption>
+          <strong>${escHtml(item.title)}</strong>
+          <span>${escHtml(item.desc)}</span>
+          <span class="art-model-pill"><span>⚙ ${escHtml(shortModel)}</span><span>Inspect ↗</span></span>
+        </figcaption>
+      `;
+      fig.onclick = () => openArchiveLightbox(idx);
       archiveGrid.appendChild(fig);
     });
 
@@ -979,23 +1418,71 @@
       });
     });
 
-    // ========= 5. LIGHTBOX & COPY HELPERS =========
     const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lbImg");
-    const lbCap = document.getElementById("lbCap");
-    function openLightbox(src, cap) {
-      lbImg.src = src; lbCap.textContent = cap; lightbox.classList.add("open");
+    let currentArchiveIdx = -1;
+
+    function fillLightbox({ img, cat, title, desc, model, seed, prompt, notes, showNav, counter }) {
+      document.getElementById("lbImg").src = img;
+      document.getElementById("lbCatBadge").textContent = (cat || "REFERENCE").toUpperCase();
+      document.getElementById("lbTitle").textContent = title || "";
+      document.getElementById("lbDesc").textContent = desc || "";
+      document.getElementById("lbModel").textContent = model || "Not recorded";
+
+      const seedWrap = document.getElementById("lbSeedWrap");
+      if (seed) { seedWrap.style.display = "flex"; document.getElementById("lbSeed").textContent = seed; }
+      else { seedWrap.style.display = "none"; }
+
+      const promptWrap = document.getElementById("lbPromptWrap");
+      const copyBtn = document.getElementById("lbCopyPromptBtn");
+      if (prompt) {
+        promptWrap.style.display = "flex";
+        document.getElementById("lbPrompt").textContent = prompt;
+        copyBtn.style.display = prompt.toLowerCase().includes("not archived") ? "none" : "inline-block";
+      } else {
+        promptWrap.style.display = "none";
+      }
+
+      const notesWrap = document.getElementById("lbNotesWrap");
+      if (notes) { notesWrap.style.display = "flex"; document.getElementById("lbNotes").textContent = notes; }
+      else { notesWrap.style.display = "none"; }
+
+      document.getElementById("lbNavRow").style.display = showNav ? "flex" : "none";
+      document.getElementById("lbCounter").textContent = counter || "";
+      lightbox.classList.add("open");
+    }
+
+    function openArchiveLightbox(idx) {
+      currentArchiveIdx = (idx + ARCHIVE.length) % ARCHIVE.length;
+      const it = ARCHIVE[currentArchiveIdx];
+      fillLightbox({
+        img: it.img, cat: it.cat, title: it.title, desc: it.desc,
+        model: it.model, seed: it.seed, prompt: it.prompt, notes: it.notes,
+        showNav: true, counter: (currentArchiveIdx + 1) + " / " + ARCHIVE.length
+      });
+    }
+    function stepArchiveLightbox(delta) {
+      if (currentArchiveIdx >= 0) openArchiveLightbox(currentArchiveIdx + delta);
+    }
+    function openStandaloneLightbox(img, title, desc, model) {
+      currentArchiveIdx = -1;
+      fillLightbox({ img, cat: "CANON / REFERENCE", title, desc, model, seed: "", prompt: "", notes: "", showNav: false });
     }
     function closeLightbox() { lightbox.classList.remove("open"); }
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && currentArchiveIdx >= 0) stepArchiveLightbox(-1);
+      if (e.key === "ArrowRight" && currentArchiveIdx >= 0) stepArchiveLightbox(1);
+    });
 
     function copyText(id, btn) {
       const text = document.getElementById(id).textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
         const old = btn.textContent;
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = old; }, 1400);
-      });
+        setTimeout(() => { btn.textContent = old; }, 1300);
+      }).catch(() => {});
     }
   </script>
 </body>
