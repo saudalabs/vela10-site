@@ -104,13 +104,14 @@
       align-items: flex-end;
       padding: clamp(28px, 6vw, 72px);
       background: #141210;
-      transition: opacity 1.1s var(--ease), visibility 1.1s;
+      cursor: pointer;
+      transition: opacity 0.45s var(--ease), visibility 0.45s;
     }
 
     .title-curtain.hidden {
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
+      visibility: hidden;
     }
 
     .title-bg {
@@ -132,7 +133,7 @@
 
     .title-card {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       max-width: 640px;
     }
 
@@ -169,6 +170,8 @@
     }
 
     .enter-btn {
+      position: relative;
+      z-index: 4;
       display: inline-flex;
       align-items: center;
       gap: 12px;
@@ -594,7 +597,9 @@
 
       function initAudio() {
         if (ac) {
-          if (ac.state === 'suspended') ac.resume();
+          if (ac.state === 'suspended') ac.resume().catch(() => {});
+          if (masterGain) masterGain.gain.setTargetAtTime(soundEnabled ? 0.78 : 0.0001, ac.currentTime, 0.03);
+          if (!musicTimer) startMusicLoop();
           return;
         }
         const Ctor = window.AudioContext || window.webkitAudioContext;
@@ -1389,24 +1394,59 @@
         showBeat(0);
       }
 
-      /* Controls */
-      document.getElementById('btnEnter').addEventListener('click', () => {
-        initAudio();
+      function stopPortalAudio() {
+        clearInterval(musicTimer);
+        musicTimer = null;
+        if (rainNode) {
+          try { rainNode.stop(); } catch {}
+          rainNode = null;
+        }
+        if (masterGain && ac) {
+          try {
+            masterGain.gain.cancelScheduledValues(ac.currentTime);
+            masterGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.03);
+          } catch {}
+        }
+        if (ac && ac.state === 'running') {
+          try { ac.suspend(); } catch {}
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE') stopPortalAudio();
+      });
+      window.addEventListener('pagehide', stopPortalAudio);
+
+      function enterGreenhouse() {
+        if (titleCurtain.classList.contains('hidden')) return;
+        try { initAudio(); } catch (err) { console.warn(err); }
         titleCurtain.classList.add('hidden');
         breezeHint.classList.add('show');
-        setTimeout(() => showBeat(0), 650);
+        setTimeout(() => showBeat(0), 180);
+      }
+
+      /* Controls */
+      document.getElementById('btnEnter').addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterGreenhouse();
       });
+      titleCurtain.addEventListener('click', enterGreenhouse);
 
       document.getElementById('btnSoundToggle').addEventListener('click', (e) => {
         soundEnabled = !soundEnabled;
         e.target.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        if (soundEnabled && !ac) {
+          try { initAudio(); } catch (err) { console.warn(err); }
+        }
         if (masterGain && ac) {
+          if (soundEnabled && ac.state === 'suspended') ac.resume().catch(() => {});
+          if (soundEnabled && !musicTimer) startMusicLoop();
           masterGain.gain.setTargetAtTime(soundEnabled ? 0.78 : 0.0001, ac.currentTime, 0.06);
         }
       });
 
       document.getElementById('btnRestart').addEventListener('click', () => {
-        initAudio();
+        try { initAudio(); } catch (err) { console.warn(err); }
         titleCurtain.classList.add('hidden');
         resetExperience();
       });

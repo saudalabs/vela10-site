@@ -1027,6 +1027,25 @@
       tickClock();
       setInterval(tickClock, 1000);
 
+      function stopStationAudio() {
+        audioOn = false;
+        clearTimeout(yoshimuraTimer);
+        yoshimuraTimer = null;
+        if (btnConcourseAudio) {
+          btnConcourseAudio.classList.remove('on');
+          btnConcourseAudio.textContent = 'Concourse Audio: Off';
+        }
+        if (audioHint) audioHint.textContent = 'AUDIO MUTED';
+        if (ac && ac.state === 'running') {
+          try { ac.suspend(); } catch {}
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE') stopStationAudio();
+      });
+      window.addEventListener('pagehide', stopStationAudio);
+
       initBoard();
       resetAutoFlip();
     })();

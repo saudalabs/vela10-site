@@ -655,6 +655,13 @@
     if (resetPos) currentSec = 0;
     btnPlay.classList.remove('on');
     btnPlay.textContent = 'Play Side B';
+    if (liveAC && liveAC.state === 'running') {
+      setTimeout(() => {
+        if (!playing && liveAC && liveAC.state === 'running') {
+          try { liveAC.suspend(); } catch {}
+        }
+      }, 180);
+    }
   }
 
   function startPlayback(fromSec = currentSec) {
@@ -664,7 +671,7 @@
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return;
     if (!liveAC) liveAC = new AudioCtor();
-    if (liveAC.state === 'suspended') liveAC.resume();
+    if (liveAC.state === 'suspended') liveAC.resume().catch(() => {});
 
     if (!analyser) {
       analyser = liveAC.createAnalyser();
@@ -684,7 +691,7 @@
 
   if (window.VELA_AUDIO) {
     window.VELA_AUDIO.register('t005', () => {
-      if (playing) {
+      if (playing || activeGraph) {
         stopPlayback(false);
         statusEl.textContent = `Paused · ${getMvInfo(currentSec).label}`;
       }

@@ -735,6 +735,29 @@
         ctx.restore();
       }
 
+      function stopPrismAudio() {
+        audioOn = false;
+        if (btnAudio) {
+          btnAudio.textContent = '🔊 Turn Sound On';
+          btnAudio.classList.remove('on');
+        }
+        if (audioCtx && masterGain) {
+          try {
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.0001, now, 0.04);
+          } catch {}
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          try { audioCtx.suspend(); } catch {}
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE') stopPrismAudio();
+      });
+      window.addEventListener('pagehide', stopPrismAudio);
+
       let last = performance.now();
       function frame(now) {
         const dt = Math.min(0.05, (now - last) / 1000);

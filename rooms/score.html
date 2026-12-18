@@ -487,7 +487,8 @@
           const nd = noiseBuf.getChannelData(0);
           for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
         }
-        if (ac.state === 'suspended') ac.resume();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        if (masterGain) masterGain.gain.setTargetAtTime(0.72, ac.currentTime, 0.02);
         return ac;
       }
 
@@ -1239,6 +1240,27 @@
         }
         fileImportJson.value = '';
       });
+
+      function stopScoreAudio() {
+        playing = false;
+        stopAllRibbons();
+        if (btnPlay) btnPlay.textContent = '▶ Play Score';
+        if (ac && masterGain) {
+          try {
+            const now = ac.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.0001, now, 0.03);
+          } catch {}
+        }
+        if (ac && ac.state === 'running') {
+          try { ac.suspend(); } catch {}
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE') stopScoreAudio();
+      });
+      window.addEventListener('pagehide', stopScoreAudio);
 
       loadPresetCardew();
       requestAnimationFrame(render);

@@ -46,6 +46,9 @@
     }
     .t-tab:hover { border-color: rgba(255,255,255,0.35); color: #efede8; }
     .t-tab.active { background: #ff3b1f; color: #09090c; border-color: #ff3b1f; font-weight: 600; }
+    html:not(.embed-poem) .t-tab[data-tab="t003"] { display: none; }
+    html.embed-poem .t-tabs,
+    html.embed-poem .tx-hint { display: none !important; }
     .t-panel { display: none; }
     .t-panel.active { display: block; }
     .stage-box {
@@ -107,7 +110,7 @@
     <div class="tx-head-left">
       <a class="back-link" href="../index.html">← VELA · 10 ✦ Studio</a>
       <div class="tx-sub">VELA · 10 ✦ · Transmissions Archive (T-001 to T-005)</div>
-      <h1 class="tx-title" id="txTitle">Side B: Static &amp; Oranges — Cassette Deck</h1>
+      <h1 class="tx-title" id="txTitle">Chamber 640 — Neon Tube Sculpture</h1>
     </div>
     <div style="display:flex; gap:8px; align-items:center;">
       <button id="voltageToggle" class="ctrl-btn on" aria-pressed="true"><span id="voltageLabel">10 kV · Excited</span></button>
@@ -117,20 +120,20 @@
 
   <div class="tx-wrap">
     <div class="tx-hint" id="txHintBar" role="status">
-      <span class="tx-hint-tag" id="txHintTag">HOW TO PLAY · T-005</span>
-      <span id="txHintText">Press ▶ Play Side B, drag Tape Age to age the CrO2 cassette wow &amp; flutter, toggle 4 stems, or export WAV.</span>
+      <span class="tx-hint-tag" id="txHintTag">HOW TO PLAY · T-001</span>
+      <span id="txHintText">Drag glowing tubes or endpoints to sculpt · Click + New Tube, presets, or raise Voltage &amp; toggle Transformer Hum.</span>
     </div>
 
     <div class="t-tabs" role="tablist">
-      <button class="t-tab" data-tab="t001" aria-selected="false">T-001 · Chamber 640 (Neon)</button>
+      <button class="t-tab active" data-tab="t001" aria-selected="true">T-001 · Chamber 640 (Neon)</button>
       <button class="t-tab" data-tab="t002" aria-selected="false">T-002 · Pulse of Element 10</button>
       <button class="t-tab" data-tab="t003" aria-selected="false">T-003 · Darkroom Poem</button>
       <button class="t-tab" data-tab="t004" aria-selected="false">T-004 · Nocturne 640 nm</button>
-      <button class="t-tab active" data-tab="t005" aria-selected="true">T-005 · Side B Cassette</button>
+      <button class="t-tab" data-tab="t005" aria-selected="false">T-005 · Side B Cassette</button>
     </div>
 
     <!-- T-001: CHAMBER 640 -->
-    <section id="panel-t001" class="t-panel">
+    <section id="panel-t001" class="t-panel active">
       <div class="stage-box">
         <canvas id="chamberCanvas" class="live-stage"></canvas>
         <div class="ctrl-bar">
@@ -227,7 +230,7 @@
     </section>
 
     <!-- T-005: SIDE B: STATIC & ORANGES -->
-    <section id="panel-t005" class="t-panel active">
+    <section id="panel-t005" class="t-panel">
       <div class="stage-box">
         <canvas id="sidebCanvas" class="live-stage" style="height:345px;"></canvas>
         <div id="sidebProgress" class="prog-track"><div id="sidebProgressFill" class="prog-fill"></div></div>
@@ -265,8 +268,12 @@
   <script src="sideb.js?v=6"></script>
   <script>
     (function () {
+      const p = new URLSearchParams(window.location.search);
       if (window.self !== window.top) {
         document.documentElement.classList.add('in-iframe');
+      }
+      if (p.get('embed') === 'poem') {
+        document.documentElement.classList.add('embed-poem');
       }
 
       const META = {
@@ -302,7 +309,7 @@
       const hintTextEl = document.getElementById('txHintText');
 
       function syncMeta(tabId) {
-        const m = META[tabId] || META.t005;
+        const m = META[tabId] || META.t001;
         if (titleEl) titleEl.textContent = m.title;
         if (hintTagEl) hintTagEl.textContent = m.tag;
         if (hintTextEl) hintTextEl.textContent = m.hint;
@@ -310,13 +317,22 @@
 
       document.querySelectorAll('.t-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (window.VELA_STOP_ALL_AUDIO) window.VELA_STOP_ALL_AUDIO();
           syncMeta(btn.dataset.tab);
           requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
         });
       });
 
-      const p = new URLSearchParams(window.location.search);
-      const tab = p.get('tab');
+      window.addEventListener('pagehide', () => {
+        if (window.VELA_STOP_ALL_AUDIO) window.VELA_STOP_ALL_AUDIO();
+      });
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE' && window.VELA_STOP_ALL_AUDIO) {
+          window.VELA_STOP_ALL_AUDIO();
+        }
+      });
+
+      const tab = p.get('tab') || (p.get('embed') === 'poem' ? 't003' : 't001');
       if (tab && META[tab]) {
         const btn = document.querySelector('.t-tab[data-tab="' + tab + '"]');
         if (btn) {
@@ -325,7 +341,7 @@
           requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
         }
       } else {
-        syncMeta('t005');
+        syncMeta('t001');
       }
     })();
   </script>

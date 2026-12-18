@@ -21,7 +21,19 @@
         }
       });
     },
+    stopAll() {
+      audioStoppers.forEach((fn) => {
+        try { fn(); } catch {}
+      });
+    },
   };
+  window.VELA_STOP_ALL_AUDIO = () => {
+    window.VELA_AUDIO.stopAll();
+  };
+  window.addEventListener('pagehide', () => window.VELA_STOP_ALL_AUDIO());
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'VELA_MUTE') window.VELA_STOP_ALL_AUDIO();
+  });
 
   /* ------------------------------------------------------------------------
      Utility: Toast & Clipboard
@@ -173,13 +185,13 @@ NEVER-LIST:
     t004: document.getElementById('panel-t004'),
     t005: document.getElementById('panel-t005'),
   };
-  let activeTab = 't005';
+  let activeTab = 't001';
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const id = tab.dataset.tab;
       activeTab = id;
-      window.VELA_AUDIO.claim(id);
+      if (window.VELA_STOP_ALL_AUDIO) window.VELA_STOP_ALL_AUDIO();
       tabs.forEach((t) => {
         const isCurrent = t.dataset.tab === id;
         t.classList.toggle('active', isCurrent);
@@ -231,9 +243,11 @@ NEVER-LIST:
   let dust = [];
   let dragState = null; // { tubeIdx, mode: 'move'|'a'|'b', offsetX, offsetY }
 
-  // Harmonic Transformer Drone Nodes
+  // Harmonic Transformer Drone & Interactive Glass Spark Nodes
   let humActive = false;
   let humNodes = null;
+  let dragBuzzNodes = null;
+  let lastVoltagePingMs = 0;
 
   function initDust() {
     dust = Array.from({ length: 46 }, () => ({
@@ -341,7 +355,97 @@ NEVER-LIST:
     }
   }
 
+  function playTubeSparkPing(intensity = 1, pitchNorm = 0.5) {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const normV = Math.max(0.15, Math.min(1, chamberVoltage / 15));
+    const scale = [293.66, 329.63, 440.0, 493.88, 659.25];
+    const baseFreq = scale[Math.min(scale.length - 1, Math.max(0, Math.floor(pitchNorm * scale.length)))]
+      * (0.94 + normV * 0.12);
+
+    const osc = ctx.createOscillator();
+    const over = ctx.createOscillator();
+    const env = ctx.createGain();
+    const overG = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(baseFreq, now);
+    over.type = 'triangle';
+    over.frequency.setValueAtTime(baseFreq * 2.003, now);
+
+    const peak = Math.min(0.065, Math.max(0.02, 0.045 * intensity * (0.45 + normV * 0.65)));
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(peak, now + 0.008);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+
+    overG.gain.value = 0.22;
+    osc.connect(env);
+    over.connect(overG).connect(env);
+    env.connect(ctx.destination);
+
+    osc.start(now);
+    over.start(now);
+    osc.stop(now + 0.42);
+    over.stop(now + 0.42);
+  }
+
+  function startDragGlassBuzz() {
+    if (dragBuzzNodes) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const normV = Math.max(0.15, (chamberVoltage - 1.5) / 13.5);
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.setTargetAtTime(0.032 * Math.min(1, normV + 0.2), now, 0.04);
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 260 + normV * 240;
+
+    const o1 = ctx.createOscillator();
+    o1.type = 'sine';
+    o1.frequency.value = 60;
+
+    const o2 = ctx.createOscillator();
+    o2.type = 'triangle';
+    o2.frequency.value = 180;
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.16;
+
+    o1.connect(lp);
+    o2.connect(g2).connect(lp);
+    lp.connect(master).connect(ctx.destination);
+    o1.start(now);
+    o2.start(now);
+    dragBuzzNodes = { master, lp, o1, o2 };
+  }
+
+  function updateDragGlassBuzz(normY) {
+    if (!dragBuzzNodes || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const cutoff = 220 + (1 - Math.max(0, Math.min(1, normY))) * 320;
+    dragBuzzNodes.lp.frequency.setTargetAtTime(cutoff, now, 0.05);
+  }
+
+  function stopDragGlassBuzz() {
+    if (!dragBuzzNodes || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const old = dragBuzzNodes;
+    dragBuzzNodes = null;
+    try {
+      old.master.gain.cancelScheduledValues(now);
+      old.master.gain.setTargetAtTime(0.0001, now, 0.03);
+    } catch {}
+    setTimeout(() => {
+      try { old.o1.stop(); old.o2.stop(); } catch {}
+    }, 160);
+  }
+
   window.VELA_AUDIO.register('t001', () => {
+    stopDragGlassBuzz();
     if (humActive) toggleHumAudio();
   });
 
@@ -406,16 +510,22 @@ NEVER-LIST:
       if (Math.hypot(pt.px - ax, pt.py - ay) < 22) {
         dragState = { idx: i, mode: 'a' };
         chamberCanvas.setPointerCapture(e.pointerId);
+        playTubeSparkPing(0.85, 1 - pt.y);
+        startDragGlassBuzz();
         return;
       }
       if (Math.hypot(pt.px - bx, pt.py - by) < 22) {
         dragState = { idx: i, mode: 'b' };
         chamberCanvas.setPointerCapture(e.pointerId);
+        playTubeSparkPing(0.85, 1 - pt.y);
+        startDragGlassBuzz();
         return;
       }
       if (distToSegment(pt.px, pt.py, ax, ay, bx, by) < 18) {
         dragState = { idx: i, mode: 'move', lastX: pt.x, lastY: pt.y };
         chamberCanvas.setPointerCapture(e.pointerId);
+        playTubeSparkPing(0.95, 1 - pt.y);
+        startDragGlassBuzz();
         return;
       }
     }
@@ -466,10 +576,13 @@ NEVER-LIST:
       dragState.lastX = pt.x;
       dragState.lastY = pt.y;
     }
+    updateDragGlassBuzz(pt.y);
   });
 
-  chamberCanvas.addEventListener('pointerup', () => { dragState = null; });
-  chamberCanvas.addEventListener('pointercancel', () => { dragState = null; });
+  chamberCanvas.addEventListener('pointerup', () => { dragState = null; stopDragGlassBuzz(); });
+  chamberCanvas.addEventListener('pointercancel', () => { dragState = null; stopDragGlassBuzz(); });
+  window.addEventListener('pointerup', () => { dragState = null; stopDragGlassBuzz(); });
+  window.addEventListener('blur', () => { dragState = null; stopDragGlassBuzz(); });
 
   chamberCanvas.addEventListener('dblclick', (e) => {
     if (tubes.length >= MAX_TUBES) {
@@ -485,6 +598,7 @@ NEVER-LIST:
       seed: Math.random() * 10,
     });
     updateChamberLabels();
+    playTubeSparkPing(1.0, 1 - pt.y);
     showToast(`Tube ${tubes.length} hung`);
   });
 
@@ -503,6 +617,7 @@ NEVER-LIST:
       seed: Math.random() * 10,
     });
     updateChamberLabels();
+    playTubeSparkPing(1.0, 0.72);
   });
 
   btnUndoTube.addEventListener('click', () => {
@@ -522,8 +637,15 @@ NEVER-LIST:
   btnChamberAudio.addEventListener('click', toggleHumAudio);
 
   chamberVoltageInput.addEventListener('input', () => {
+    const prevV = chamberVoltage;
     chamberVoltage = parseFloat(chamberVoltageInput.value);
     updateChamberLabels();
+    const nowMs = performance.now();
+    const crossedIgnite = prevV < 2.4 && chamberVoltage >= 2.4;
+    if (crossedIgnite || nowMs - lastVoltagePingMs > 95) {
+      lastVoltagePingMs = nowMs;
+      playTubeSparkPing(crossedIgnite ? 1.1 : 0.7, chamberVoltage / 15);
+    }
   });
 
   btnSavePlate.addEventListener('click', () => {
@@ -773,6 +895,7 @@ NEVER-LIST:
   let oh = 380;
   let activeVoices = []; // visual + synth decay particles
   let broadcastTimer = null;
+  let chordTimers = [];
   let broadcastOn = false;
   let synthOut = null;
   let synthPostMute = null;
@@ -822,6 +945,8 @@ NEVER-LIST:
   function silencePulseCompletely() {
     stopBroadcast();
     stopSubBed();
+    chordTimers.forEach(clearTimeout);
+    chordTimers = [];
     activeVoices = [];
     if (synthPostMute && audioCtx) {
       const now = audioCtx.currentTime;
@@ -1056,8 +1181,12 @@ NEVER-LIST:
   });
 
   btnPulseChord.addEventListener('click', () => {
+    chordTimers.forEach(clearTimeout);
+    chordTimers = [];
     [0, 2, 1, 3, 4].forEach((idx, n) => {
-      setTimeout(() => strikeNeonLine(idx), n * 130);
+      chordTimers.push(setTimeout(() => {
+        if (activeTab === 't002') strikeNeonLine(idx);
+      }, n * 130));
     });
   });
 

@@ -449,6 +449,25 @@
       let pointerAttractor = null; // { x, y } in sim coords
       let simTime = 0;
 
+      // Shared Audio & Sequencer State (declared before init calls to avoid TDZ)
+      let ac = null;
+      let masterBus = null;
+      let masterFilter = null;
+      let clubReverb = null;
+      let noiseBuf = null;
+      let playing = false;
+      let bpm = 152;
+      let materialPos = 0.48; // 0 = rubber/bubble, 0.5 = liquid chrome, 1 = industrial metal
+      let currentChord = 0;
+      let autoChords = true;
+      let stepIdx = 0;
+      let barIdx = 0;
+      let nextNoteTime = 0;
+      let schedTimer = null;
+      let dropMuteBars = 0;
+      let stutterActive = false;
+      const stems = { drums: true, bass: true, chords: true, vox: true };
+
       // Persistent glowing orbital Energy Nodes (max 6)
       const MAX_NODES = 6;
       const energyNodes = [];
@@ -746,25 +765,6 @@
       const CHORD_STEPS  = [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0]; // Euphoric bubblegum-chrome stabs
       const VOX_STEPS    = [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]; // Chopped formant vocal hooks
 
-      let ac = null;
-      let masterBus = null;
-      let masterFilter = null;
-      let clubReverb = null;
-      let noiseBuf = null;
-      let playing = false;
-      let bpm = 152;
-      let materialPos = 0.48; // 0 = rubber/bubble, 0.5 = liquid chrome, 1 = industrial metal
-      let currentChord = 0;
-      let autoChords = true;
-      let stepIdx = 0;
-      let barIdx = 0;
-      let nextNoteTime = 0;
-      let schedTimer = null;
-      let dropMuteBars = 0;
-      let stutterActive = false;
-
-      const stems = { drums: true, bass: true, chords: true, vox: true };
-
       function makeSatCurve(drive = 2.6) {
         const n = 1024;
         const c = new Float32Array(n);
@@ -777,7 +777,8 @@
 
       function initAudio() {
         if (ac) {
-          if (ac.state === 'suspended') ac.resume();
+          if (ac.state === 'suspended') ac.resume().catch(() => {});
+          if (masterBus) masterBus.gain.setTargetAtTime(0.85, ac.currentTime, 0.02);
           return ac;
         }
         const Ctor = window.AudioContext || window.webkitAudioContext;
@@ -1417,6 +1418,33 @@
           stutterActive = false; fxStutter.classList.remove('fired');
         }
       });
+
+      function stopExothermAudio() {
+        playing = false;
+        if (schedTimer) {
+          clearInterval(schedTimer);
+          schedTimer = null;
+        }
+        stutterActive = false;
+        dropMuteBars = 0;
+        if (fxStutter) fxStutter.classList.remove('fired');
+        if (btnStart) btnStart.textContent = '▶ IGNITE 152 BPM';
+        if (statusLine && ac) statusLine.textContent = 'PAUSED · CLICK IGNITE TO RESUME';
+        if (masterBus && ac) {
+          try {
+            masterBus.gain.cancelScheduledValues(ac.currentTime);
+            masterBus.gain.setTargetAtTime(0.0001, ac.currentTime, 0.03);
+          } catch {}
+        }
+        if (ac && ac.state === 'running') {
+          try { ac.suspend(); } catch {}
+        }
+      }
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VELA_MUTE') stopExothermAudio();
+      });
+      window.addEventListener('pagehide', stopExothermAudio);
 
       function animate() {
         stepPhysarum();

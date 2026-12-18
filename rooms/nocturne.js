@@ -556,7 +556,7 @@
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return;
     if (!liveAC) liveAC = new AudioCtor();
-    if (liveAC.state === 'suspended') liveAC.resume();
+    if (liveAC.state === 'suspended') liveAC.resume().catch(() => {});
 
     if (!analyser) {
       analyser = liveAC.createAnalyser();
@@ -583,11 +583,18 @@
     if (resetPos) currentSongSec = 0;
     btnPlay.classList.remove('on');
     btnPlay.textContent = 'Play Nocturne';
+    if (liveAC && liveAC.state === 'running') {
+      setTimeout(() => {
+        if (!playing && liveAC && liveAC.state === 'running') {
+          try { liveAC.suspend(); } catch {}
+        }
+      }, 200);
+    }
   }
 
   if (window.VELA_AUDIO) {
     window.VELA_AUDIO.register('t004', () => {
-      if (playing) {
+      if (playing || activeGraph) {
         stopPlayback(false);
         statusEl.textContent = `Paused · ${getMovementInfo(currentSongSec).label}`;
       }

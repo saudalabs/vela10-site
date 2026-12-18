@@ -328,7 +328,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_sound_desk.jpg",
       "title": "640 nm Mixing Desk",
       "desc": "Late-night analog console & live stage window where transmissions are mixed.",
-      "model": "Cloud generation (pre-v6 Canon v4 ramen-style reference) + local beauty-mark pass (vela_pinta.py)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + vela_pinta.py",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/cena_mesa_de_som.jpg).",
       "notes": "Kept as the single canonical representative of this studio/headphone pose series (rain-ramen and lunar-station clones removed). Used in Release 06."
@@ -339,7 +339,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_piano_room.jpg",
       "title": "Midnight Piano Room",
       "desc": "Felt upright piano, nylon guitar & shooting stars outside a wooden studio window.",
-      "model": "Cloud generation (pre-v6 session) + local beauty-mark pass (vela_pinta.py)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + vela_pinta.py",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/cena_sala_piano.jpg).",
       "notes": "Used in Release 05 (Hearth Felt Piano) & Release 10."
@@ -372,7 +372,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_tokyo_prism.jpg",
       "title": "Tokyo Rain Prism (MV-02)",
       "desc": "Refracted vermilion lanterns and cobalt signs on midnight wet asphalt.",
-      "model": "Cloud generation (MV-02 production plate) + local beauty-mark pass (vela_pinta.py)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + vela_pinta.py",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv02-03-tokyo-rain-prism.jpg).",
       "notes": "MV-02 Verse 1B & Release 01 plate; animated with Depth-Anything-V2 3D parallax in render_mv02.py."
@@ -383,7 +383,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_street_amber.jpg",
       "title": "589 nm Sodium Street (MV-01)",
       "desc": "Walking down a quiet brick backstreet under warm sodium-vapor streetlights.",
-      "model": "Cloud generation (MV-01 production plate)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv01-02-street-amber.jpg).",
       "notes": "MV-01 Pre-Chorus 1 plate & Release 06 scene."
@@ -394,7 +394,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_rooftop_dawn.jpg",
       "title": "Rooftop Dawn Break (MV-01)",
       "desc": "Morning light breaking over the sleeping city after an overnight 03:14 session.",
-      "model": "Cloud generation (MV-01 finale plate)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv01-08-rooftop-dawn.jpg).",
       "notes": "MV-01 Final Chorus & Outro plate; also used in Release 04."
@@ -405,7 +405,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_twin_stars.jpg",
       "title": "Twin Stars Seawall (MV-02)",
       "desc": "Oil-painted coastal seawall with nylon guitar under cobalt and vermilion stars.",
-      "model": "Cloud generation (MV-02 bridge plate)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv02-07-twin-stars-ocean.jpg).",
       "notes": "MV-02 Acoustic Bossa Bridge & Pilot 02 plate."
@@ -416,7 +416,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_cloud_pool.jpg",
       "title": "Empty Indoor Pool (0 V)",
       "desc": "Liminal indoor tiled pool lit by soft caustics and a single warm underwater lamp.",
-      "model": "Cloud generation (model not recorded in LABELS.csv)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/vela-world-pool.jpg).",
       "notes": "Lead artwork for Series 04 / Release 04 (Liminal Cloud-Synth OST)."
@@ -427,7 +427,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/world_laundromat_35mm.jpg",
       "title": "03:14 Laundromat (35mm)",
       "desc": "Fluorescent quietude, portable cassette deck & peeled tangerine on 35mm film grain.",
-      "model": "Cloud generation + horizontal mirror fix + local beauty-mark pass (vela_pinta.py)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + horizontal mirror + vela_pinta.py",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/reais_35mm/vela-world-laundromat.jpg).",
       "notes": "Mirrored to correct heterochromia side; background signage appears reversed as noted in LABELS.csv."
@@ -438,7 +438,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/vela-portal-sunlit.jpg",
       "title": "Sunlit Greenhouse (Portal 01)",
       "desc": "Acoustic greenhouse at 4:40 PM — reference setting for Interactive Room P-01.",
-      "model": "Cloud generation (model not recorded in LABELS.csv)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/reais_35mm/vela-portal-sunlit.jpg).",
       "notes": "Title curtain backdrop for Portal 01 (The Greenhouse at 4:40 PM) & Release 03."
@@ -460,10 +460,10 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_35mm_profile.jpg",
       "title": "35mm Profile Study",
       "desc": "Side-profile portrait by a rainy café window at dusk (Kodak Portra 800 look).",
-      "model": "Qwen-Image-Edit-2511 (GGUF Q3_K_M + Lightning 4-step) · Local ComfyUI (AMD RX 9060 XT)",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
       "seed": "12090",
       "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: strict side profile view, she faces the right edge of the frame so the side of her face with the blue rim and the amber eye faces the camera, head-and-shoulders, by a rainy café window at dusk, black tank top. A real photograph (not anime, not illustration, not 3D): photorealistic candid 35mm film photo, Kodak Portra 800, 50mm f/1.4, natural skin texture, real human woman, film grain, no text.",
-      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (source: 02_foto35mm_perfil_qwen_s12090.jpg; LABELS.csv notes painterly rendering)."
+      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 02_foto35mm_perfil_qwen_s12090.jpg; LABELS.csv notes painterly rendering)."
     },
     {
       "id": "style_watercolor",
@@ -471,10 +471,10 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_watercolor.jpg",
       "title": "Watercolor Overhead Study",
       "desc": "High-angle loose watercolor on textured paper surrounded by sheet music & cables.",
-      "model": "Qwen-Image-Edit-2511 (GGUF Q3_K_M + Lightning 4-step) · Local ComfyUI (AMD RX 9060 XT)",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
       "seed": "12091",
       "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: high-angle view from above, she sits cross-legged on a wooden floor surrounded by sheet music and cables, looking up at the viewer, cream linen shirt with sleeves rolled up, both hands resting on her knees. Soft loose watercolor illustration on textured paper, gentle washes, no text.",
-      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (source: 04_aquarela_plongee_qwen_s12091.jpg)."
+      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 04_aquarela_plongee_qwen_s12091.jpg)."
     },
     {
       "id": "style_oil",
@@ -482,10 +482,10 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_oil.jpg",
       "title": "Oil Over-the-Shoulder",
       "desc": "Three-quarter back view glancing over the shoulder against an evening sea.",
-      "model": "Qwen-Image-Edit-2511 (GGUF Q3_K_M + Lightning 4-step) · Local ComfyUI (AMD RX 9060 XT)",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
       "seed": "12090",
       "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: view from behind at three-quarters, she looks back over her shoulder toward the viewer so the blue rim and amber eye are visible, black halter top leaving shoulders bare, evening sea in the background. Classical oil painting, visible brush strokes, warm glazes, no text.",
-      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (source: 05_oleo_costas_ombro_qwen_s12090.jpg)."
+      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 05_oleo_costas_ombro_qwen_s12090.jpg)."
     },
     {
       "id": "style_risograph",
@@ -493,7 +493,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_risograph.jpg",
       "title": "Risograph Print Study",
       "desc": "Two-tone vermilion & cobalt-indigo halftone portrait with 4-point star motifs.",
-      "model": "Cloud generation + local beauty-mark pass (vela_pinta.py)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + vela_pinta.py",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/06_estilo_risografia.jpg).",
       "notes": "Featured in Release 08 (Winter Conservatory Ambient)."
@@ -504,7 +504,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_prism_cage.jpg",
       "title": "Kept the Prism (Ink & Halftone)",
       "desc": "Stepping through a shattered glass prism rendered in crisp vermilion & cobalt halftone.",
-      "model": "Cloud generation (MV-02 Pre-Chorus plate)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv02-06-prism-cage.jpg).",
       "notes": "Iconic MV-02 artwork (\"I kept the prism, threw away the cage\"); also used in Release 03."
@@ -515,10 +515,10 @@ window.VELA_CONTENT = {
       "img": "img/gallery/style_3d_render.jpg",
       "title": "Stylized 3D Study",
       "desc": "Close-up 3D animated character render with soft subsurface skin & dual rim light.",
-      "model": "Qwen-Image-Edit-2511 (GGUF Q3_K_M + Lightning 4-step) · Local ComfyUI (AMD RX 9060 XT)",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
       "seed": "800",
       "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: close-up, head tilted, laughing naturally with eyes half closed, three-quarter front view, wearing a bone-white chore jacket. Stylized high-quality 3D animated film render, soft subsurface skin shading, studio rim light in orange and blue, no text.",
-      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (source: 08_3d_render_rindo_qwen_s800.jpg)."
+      "notes": "Recovered from shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 08_3d_render_rindo_qwen_s800.jpg)."
     },
     {
       "id": "canon_headphones",
@@ -526,7 +526,7 @@ window.VELA_CONTENT = {
       "img": "img/gallery/canon_headphones.jpg",
       "title": "Canonical Monitor Headphones",
       "desc": "Brushed silver aluminum over-ear reference with horizontal bicolor ✦ ear-cup emblem.",
-      "model": "Cloud generation (Official Prop Reference)",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
       "seed": "Not recorded",
       "prompt": "Original prompt not archived in local log (source asset: canon/referencias_oficiais/03_fone_produto.jpg).",
       "notes": "Official hardware prop sheet defining opaque brushed-metal cups and centered ✦ emblem."
@@ -552,6 +552,215 @@ window.VELA_CONTENT = {
       "seed": "N/A (Cloud UI)",
       "prompt": "Original image prompt not archived in local log (animated via Google Flow with static locked-off camera prompt; source: canon/flow/flow_r07_urca_violao_a.jpg).",
       "notes": "Scene 04 of Release 07 (Rio After Midnight · 2h Instrumental Bossa Nova)."
+    },
+    {
+      "id": "sdxl_glass_furnace",
+      "cat": "sdxl",
+      "img": "img/gallery/sdxl_glass_furnace.jpg",
+      "title": "Glass Furnace Workshop · NOITE_V6",
+      "desc": "Glowing vermilion glassblowing furnace, analog dub desk & tape echo inside a dark brick warehouse in cobalt moonlight.",
+      "model": "SDXL (Local ComfyUI · NOITE_V6 · AMD RX 9060 XT)",
+      "seed": "91000",
+      "prompt": "Studio Ghibli and Makoto Shinkai nocturnal anime background painting, wide 16:9, no people, zero text, masterpiece. glowing vermilion glassblowing furnace inside a dark brick warehouse at night, old analog dub mixing desk and tape echo machine on a wooden bench, rain on tall windows, cobalt blue moonlight. Painterly atmospheric lighting, high detail.",
+      "notes": "Recovered from WORKFLOW/radio/lote_noturno_v6/_scripts/noite_v6.py (sd_xl_base_1.0.safetensors, 28 steps, CFG 6.5, 1344x768; source: cenarios_e_objetos/cen01_glass_furnace_dub.jpg)."
+    },
+    {
+      "id": "sdxl_rain_kiln_alley",
+      "cat": "sdxl",
+      "img": "img/gallery/sdxl_rain_kiln_alley.jpg",
+      "title": "Rain Kiln Alley · NOITE_V6",
+      "desc": "Narrow 3 AM rainy alleyway outside a glowing vermilion glass workshop with cobalt neon puddles.",
+      "model": "SDXL (Local ComfyUI · NOITE_V6 · AMD RX 9060 XT)",
+      "seed": "91093",
+      "prompt": "Studio Ghibli and Makoto Shinkai nocturnal anime background painting, wide 16:9, no people, zero text, masterpiece. narrow rainy alley at 3 AM with a small glass workshop glowing vermilion through fogged windows, cobalt neon reflections in puddles. Painterly atmospheric lighting, high detail.",
+      "notes": "Recovered from WORKFLOW/radio/lote_noturno_v6/_scripts/noite_v6.py (sd_xl_base_1.0.safetensors, 28 steps, CFG 6.5, 1344x768; source: cenarios_e_objetos/cen04_rain_kiln_alley.jpg)."
+    },
+    {
+      "id": "sdxl_prism_rooftop",
+      "cat": "sdxl",
+      "img": "img/gallery/sdxl_prism_rooftop.jpg",
+      "title": "Prism Rooftop Dusk · NOITE_V6",
+      "desc": "Blue-hour rooftop prism glass sculpture splitting light into 640 nm orange & 450 nm blue beams above city lights.",
+      "model": "SDXL (Local ComfyUI · NOITE_V6 · AMD RX 9060 XT)",
+      "seed": "91124",
+      "prompt": "Studio Ghibli and Makoto Shinkai nocturnal anime background painting, wide 16:9, no people, zero text, masterpiece. rooftop at blue hour with a prism glass sculpture splitting light into orange and blue beams, city lights below, cables and a small speaker. Painterly atmospheric lighting, high detail.",
+      "notes": "Recovered from WORKFLOW/radio/lote_noturno_v6/_scripts/noite_v6.py (sd_xl_base_1.0.safetensors, 28 steps, CFG 6.5, 1344x768; source: cenarios_e_objetos/cen05_prism_rooftop.jpg)."
+    },
+    {
+      "id": "sdxl_cooling_shelf",
+      "cat": "sdxl",
+      "img": "img/gallery/sdxl_cooling_shelf.jpg",
+      "title": "Glass Cooling Shelf · NOITE_V6",
+      "desc": "Rows of freshly blown borosilicate vessels cooling in soft amber glow and deep cobalt shadows.",
+      "model": "SDXL (Local ComfyUI · NOITE_V6 · AMD RX 9060 XT)",
+      "seed": "91155",
+      "prompt": "Studio Ghibli and Makoto Shinkai nocturnal anime background painting, wide 16:9, no people, zero text, masterpiece. rows of freshly blown glass vessels cooling on shelves, soft orange glow, deep blue shadows, calm still life, cinematic. Painterly atmospheric lighting, high detail.",
+      "notes": "Recovered from WORKFLOW/radio/lote_noturno_v6/_scripts/noite_v6.py (sd_xl_base_1.0.safetensors, 28 steps, CFG 6.5, 1344x768; source: cenarios_e_objetos/cen06_cooling_shelf.jpg)."
+    },
+    {
+      "id": "chamber_visitor_vila",
+      "cat": "world",
+      "img": "img/gallery/chamber_visitor_vila.jpg",
+      "title": "Chamber 640 · Neon Sign 'VI LA'",
+      "desc": "Seven hand-drawn 640.2 nm neon tubes energized at 15.0 kV inside VELA's very first interactive web sculpture.",
+      "model": "Chamber 640 WebApp (Original Interactive Neon Sculpture)",
+      "seed": "N/A (Interactive Canvas)",
+      "prompt": "Interactive neon tube sculpture drawn in T-001 Chamber 640 (source: cenarios_e_objetos/visitor-001-vila.png).",
+      "notes": "Historical first-project export preserved from Chamber 640 (T-001)."
+    },
+    {
+      "id": "chamber_visitor_neon",
+      "cat": "world",
+      "img": "img/gallery/chamber_visitor_neon.jpg",
+      "title": "Chamber 640 · Neon Sign 'NEON'",
+      "desc": "Early 15.0 kV neon tube lettering piece exported directly from the original Chamber 640 room.",
+      "model": "Chamber 640 WebApp (Original Interactive Neon Sculpture)",
+      "seed": "N/A (Interactive Canvas)",
+      "prompt": "Interactive neon tube sculpture drawn in T-001 Chamber 640 (source: cenarios_e_objetos/visitor-002-neon.png).",
+      "notes": "Historical first-project export preserved from Chamber 640 (T-001)."
+    },
+    {
+      "id": "chamber_visitor_smile",
+      "cat": "world",
+      "img": "img/gallery/chamber_visitor_smile.jpg",
+      "title": "Chamber 640 · Neon Sign 'VELA :)'",
+      "desc": "Playful smiling neon tube signature from the inaugural Chamber 640 sculpture bench.",
+      "model": "Chamber 640 WebApp (Original Interactive Neon Sculpture)",
+      "seed": "N/A (Interactive Canvas)",
+      "prompt": "Interactive neon tube sculpture drawn in T-001 Chamber 640 (source: cenarios_e_objetos/visitor-003-vela-smile.png).",
+      "notes": "Historical first-project export preserved from Chamber 640 (T-001)."
+    },
+    {
+      "id": "world_moonlit_pavilion",
+      "cat": "world",
+      "img": "img/gallery/world_moonlit_pavilion.jpg",
+      "title": "Moonlit Bay Pavilion",
+      "desc": "Floating timber-and-glass tea pavilion lit by vermilion paper lanterns over a mirror-still cobalt bay.",
+      "model": "SDXL Base 1.0 + Lightning 4-Step LoRA (Local ComfyUI · AMD RX 9060 XT)",
+      "seed": "70640",
+      "prompt": "Poetic atmospheric Studio Ghibli and Makoto Shinkai nocturnal digital painting, wide 16:9 composition, zero text. A surreal floating dark-timber and glass tea pavilion drifting gently on a calm mirror-like midnight bay between misty dark tropical silhouette mountains and distant glowing vermilion and cobalt harbor lights across the water. Warm vermilion paper lanterns reflecting on still deep cobalt water. Small figure of a young woman with chin-length sleek black hair, loose cream linen overshirt, and silver over-ear headphones seated peacefully on the wooden deck beside a classical nylon acoustic guitar and warm desk lamp.",
+      "notes": "Recovered from ARQUIVO_HISTORICO/radio_scripts_antigos/produce_wave3_vol2.py (6 steps, CFG 1.8, 1344x768; source: cenarios_e_objetos/surreal-07-moonlit-bay-pavilion.jpg)."
+    },
+    {
+      "id": "world_nocturne_cover",
+      "cat": "world",
+      "img": "img/gallery/world_nocturne_cover.jpg",
+      "title": "Nocturne Window Glass Cover",
+      "desc": "Early square nocturnal cover study — rain-streaked windowpane catching warm neon tube reflections.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: cenarios_e_objetos/vela-nocturne-cover.jpg).",
+      "notes": "Early square nocturnal cover preserved in cenarios_e_objetos/."
+    },
+    {
+      "id": "world_tokyo_rain_alley",
+      "cat": "world",
+      "img": "img/gallery/world_tokyo_rain_alley.jpg",
+      "title": "Tokyo Rain Alley · Release 01",
+      "desc": "Wet Tokyo backstreet at midnight in Release 01, wearing studio monitor headphones with ✦ emblem.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv) + horizontal mirror + vela_pinta.py",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/05_beco_chuva_fone.jpg).",
+      "notes": "Lead plate for Release 01 (03:14 AM · Neon Brass-Hop) & Short 01; mirrored to match canon eye sides with local beauty-mark pass."
+    },
+    {
+      "id": "style_35mm_coffee_hands",
+      "cat": "style",
+      "img": "img/gallery/style_35mm_coffee_hands.jpg",
+      "title": "35mm Window & Coffee Mug · Qwen-Image",
+      "desc": "Photorealistic 35mm morning window portrait holding a ceramic coffee mug in a grey knit sweater.",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
+      "seed": "800",
+      "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: close-up of her face and both hands holding a ceramic coffee mug in front of her chest, slightly high angle, backs of both hands visible. Grey knit sweater, morning window light. A real photograph (not anime, not illustration, not 3D): photorealistic 35mm film photo, natural skin texture, no text.",
+      "notes": "Recovered from ARQUIVO_HISTORICO/gerador_local_v5_vitiligo/shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 06_foto35mm_maos_caneca_qwen_s800.jpg)."
+    },
+    {
+      "id": "style_riso_closeup",
+      "cat": "style",
+      "img": "img/gallery/style_riso_closeup.jpg",
+      "title": "Risograph Close-Up · Qwen-Image",
+      "desc": "Extreme low-angle close-up adjusting split-prism glasses in 3-ink cobalt, vermilion & black risograph.",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
+      "seed": "12090",
+      "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: extreme close-up portrait from slightly below, she adjusts her glasses with one hand, black turtleneck. Risograph print style in three inks (cobalt blue, vermilion orange, black) on off-white paper, halftone grain, slight misregistration, no text.",
+      "notes": "Recovered from ARQUIVO_HISTORICO/gerador_local_v5_vitiligo/shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 10_risografia_closeup_qwen_s12090.jpg)."
+    },
+    {
+      "id": "style_anime_rain_street",
+      "cat": "style",
+      "img": "img/gallery/style_anime_rain_street.jpg",
+      "title": "Low-Angle Neon Street · Qwen-Image",
+      "desc": "Dramatic low-angle full-body anime key visual on a wet neon Tokyo backstreet at night.",
+      "model": "Qwen-Image (Local ComfyUI · AMD RX 9060 XT)",
+      "seed": "12091",
+      "prompt": "East Asian woman (~33), calm candid expression, silver-white choppy bob, two-color glasses (cobalt blue rim / vermilion orange rim), heterochromia (amber eye in blue rim, blue-grey eye in orange rim), tiny mole under outer corner of blue-grey eye, thin silver chain with 4-pointed star pendant, plain even natural skin. New image: dramatic low-angle full-body shot from below, she stands on a wet neon-lit Tokyo backstreet at night looking down at the camera, black hooded technical jacket open over a black tank top, pendant visible, hands relaxed at her sides. Cinematic anime key visual, rain reflections, no text.",
+      "notes": "Recovered from ARQUIVO_HISTORICO/gerador_local_v5_vitiligo/shots_v3q.json + vela_canon_qwen.py (Qwen-Image-Edit-2511 GGUF Q3_K_M + Lightning 4-step; source: 03_anime_contraplongee_rua_qwen_s12091.jpg)."
+    },
+    {
+      "id": "world_cracked_glass",
+      "cat": "world",
+      "img": "img/gallery/world_cracked_glass.jpg",
+      "title": "Cracked Glass · MV-01",
+      "desc": "Shattered vermilion glass tube inside a concrete studio room from MV-01 Verse 2.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv01-03-cracked-glass.jpg).",
+      "notes": "MV-01 Verse 2A & Chorus 2B plate; also used in Release 09."
+    },
+    {
+      "id": "world_bridge_window",
+      "cat": "world",
+      "img": "img/gallery/world_bridge_window.jpg",
+      "title": "Rainy Bridge Window Watercolor · MV-01",
+      "desc": "Pre-dawn rain-streaked window overlooking an illuminated city bridge in soft watercolor wash.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv01-05-bridge-window.jpg).",
+      "notes": "MV-01 Bridge A watercolor plate; also used in Film-01 (Escape the Glass) & Release 03."
+    },
+    {
+      "id": "world_zero_volts_glass",
+      "cat": "world",
+      "img": "img/gallery/world_zero_volts_glass.jpg",
+      "title": "Zero Volts Glass Pavilion · MV-02",
+      "desc": "Quiet architectural glass pavilion in rain — the 0 V inert state from MV-02 Verse 1A & Bridge.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/desenhos_e_estilos/mv02-05-zero-volts-glass.jpg).",
+      "notes": "MV-02 Verse 1A & Bridge A architectural watercolor plate; also used in Release 04 & Release 08."
+    },
+    {
+      "id": "world_dawn_morning_35mm",
+      "cat": "world",
+      "img": "img/gallery/world_dawn_morning_35mm.jpg",
+      "title": "35mm Dawn Bedroom · MV-01",
+      "desc": "Sunlight hitting the desk waveform & peeled tangerine after the 03:14 session on 35mm film.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/reais_35mm/mv01-06-dawn-morning.jpg).",
+      "notes": "MV-01 Outro 35mm plate; also used in Release 08."
+    },
+    {
+      "id": "world_rio_boardwalk_35mm",
+      "cat": "world",
+      "img": "img/gallery/world_rio_boardwalk_35mm.jpg",
+      "title": "35mm Copacabana Boardwalk · MV-02",
+      "desc": "Golden-hour 35mm photograph on Copacabana's Portuguese-stone boardwalk from MV-02.",
+      "model": "Early VELA Studio Archive (Local GPU / Mixed Workflow — exact checkpoint not logged in LABELS.csv)",
+      "seed": "Not recorded",
+      "prompt": "Original prompt not archived in local log (source asset: canon/reais_35mm/mv02-02-rio-boardwalk.jpg).",
+      "notes": "MV-02 Chorus 1B & Verse 2C 35mm plate; also used in Pilot 02."
+    },
+    {
+      "id": "style_gemini_studio",
+      "cat": "style",
+      "img": "img/gallery/style_gemini_studio.jpg",
+      "title": "Nocturnal Monitor Studio · Canon v6.2",
+      "desc": "Semi-realistic digital studio portrait with short silver bob, rimless bicolor glasses & vertical ✦ emblem.",
+      "model": "Gemini (Nano Banana) + vela_pinta.py",
+      "seed": "N/A (Cloud UI)",
+      "prompt": "Original prompt not archived in local log (generated via Gemini Nano Banana; source: canon/desenhos_e_estilos/Gemini_Generated_Image_9.jpg).",
+      "notes": "Canon v6.2 example with studio monitors, headphones around neck, and local beauty-mark pass."
     }
   ]
 };
